@@ -1,0 +1,47 @@
+<mat-vertical-stepper linear>
+	<mat-step [stepControl]="productForm" label="Product title &amp; brand" optional="true">
+		<form [formGroup]="productForm" fxLayoutGap="4">
+			<mat-form-field>
+				<input type="text" matInput formControlName="cntlName" required="true" [(ngModel)]="product.name" placeholder="Name" />
+			</mat-form-field>
+			<mat-form-field>
+				<input type="text" matInput formControlName="cntlLName" required="true" [(ngModel)]="product.lname" placeholder="Full Name" />
+			</mat-form-field>
+			<app-brand-selector matInput (brandSelected)="brandSelected($event)"></app-brand-selector>
+			<button mat-raised-button color="primary" (click)="createProduct()">Save</button>
+	    </form>
+	</mat-step>
+	<mat-step label="Taxonomy" optional="true">
+		<div fxLayout="row">
+			<app-taxonomy-selector></app-taxonomy-selector>
+			<mat-list>
+				<mat-list-item *ngFor="let taxonomy of product.taxonomies">
+					{{taxonomy}}
+				</mat-list-item>
+			</mat-list>
+		</div>
+		<button mat-raised-button color="primary" matStepperPrevious>Previous</button>
+		<button mat-raised-button color="primary" (click)="saveTaxonomy()">Save</button>
+		<button mat-raised-button color="primary" matStepperNext>Next</button>
+	</mat-step>
+	<mat-step label="Attributes" optional="true">
+		<app-facet-value (facetValuesSelected)="saveFacets($event, 'primary')"></app-facet-value>
+	</mat-step>
+	<mat-step label="Secondary Attributes" optional="true">
+		<app-facet-value (facetValuesSelected)="saveFacets($event, 'secondary')"></app-facet-value>
+	</mat-step>
+	<mat-step label="Description" optional="true">
+		<mat-label>Short Description</mat-label>
+		<quill-editor placeholder="Short Description" [(ngModel)]="shortDescription" maxLength="140"></quill-editor>
+		<br><br>
+		<mat-label>Long Description</mat-label>
+		<quill-editor placeholder="Long Description" [(ngModel)]="longDescription"></quill-editor>
+		<button mat-raised-button color="primary" (click)="saveDescription()">Save</button>
+	</mat-step>
+	<mat-step label="Assets" optional="true">
+		<app-file-uploader [uploadUrl]="'Product/uploadImages'" [data]="product"></app-file-uploader>
+	</mat-step>
+	<mat-step label="Variant Attributes" optional="true">
+		<app-file-uploader [uploadUrl]="'Product/uploadImages'" [data]="product"></app-file-uploader>
+	</mat-step>
+</mat-vertical-stepper>

@@ -1,0 +1,7 @@
+<div class="container">
+	<mat-list>
+		<mat-list-item *ngFor="let route of routeList">
+			<a mat-stroked-button  routerLink="{{route.path}}">{{route.title}}</a>	
+		</mat-list-item>
+    </mat-list>
+</div>

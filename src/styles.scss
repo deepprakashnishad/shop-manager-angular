@@ -1,0 +1,54 @@
+/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+html, body{
+	height:100%;
+	margin: 0px;
+	padding: 0px;
+	min-height: 100%;
+	overflow-x:hidden; 
+}
+
+@-webkit-keyframes fadeout {
+	0% {opacity: 1;}
+	100% {opacity: 0;}
+}
+
+@keyframes fadeout {
+	0% {opacity: 1;}
+	100% {opacity: 0;}
+}
+
+@-webkit-keyframes fadein {
+	0% {opacity: 0;}
+	100% {opacity: 1;}
+}
+
+@keyframes fadein {
+	0% {opacity: 0;}
+	100% {opacity: 1;}
+}
+
+.inline-form-group{
+  margin-left: 20px;
+}
+
+.button-row button, .button-row a{
+  margin-right: 12px;
+}
+
+.center-block{
+	text-align: center;
+}
+
+strong{
+	font-weight: bold;
+}
+
+.container{
+	padding: 5px;
+}
+
+.mouse-hand{
+	cursor: pointer;
+}
