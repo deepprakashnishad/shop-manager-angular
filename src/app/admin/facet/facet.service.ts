@@ -11,11 +11,27 @@ import { retry, catchError } from 'rxjs/operators';
 export class FacetService {
 
   facetUrl: string;
+  facets: Array<Facet>
 
   constructor(
     private http: HttpClient,
   ) {
-     this.facetUrl = environment.baseurl + '/facet';
+      this.facetUrl = environment.baseurl + '/facet';
+      this.getFacets()
+        .subscribe(facets=>{
+        this.facets = facets;
+      });
+  }
+
+  getFacetByName(facetName){
+    if(this.facets !== undefined){
+      for(var i=0;i<this.facets.length;i++){
+        if(facetName === this.facets[i].title){
+          return this.facets[i];
+        }
+      } 
+    }   
+    return null;
   }
 
   getFacets(): Observable<Array<Facet>> {

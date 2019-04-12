@@ -23,10 +23,10 @@ export class LoggingInterceptor implements HttpInterceptor {
         ),
         // Log when response observable either completes or errors
         finalize(() => {
-          const elapsed = Date.now() - started;
+          /*const elapsed = Date.now() - started;
           const msg = `${req.method} "${req.urlWithParams}"
              ${ok} in ${elapsed} ms.`;
-          console.log(msg);
+          console.log(msg);*/
         })
       );
   }

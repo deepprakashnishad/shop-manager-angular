@@ -19,9 +19,15 @@ export class ProductService {
   }
 
   getProducts(): Observable<Array<Product>> {
-  	return this.http.get<Product>(this.productUrl)
+  	return this.http.get<Array<Product>>(this.productUrl)
   		.pipe(
   			catchError(this.handleError('Get Token', null)));
+  }
+
+  getProductById(productId): Observable<Product>{
+    return this.http.get<Product>(`${this.productUrl}/${productId}`)
+      .pipe(
+        catchError(this.handleError('Get Token', null))); 
   }
 
   addProduct(product): Observable<Product> {
@@ -40,7 +46,13 @@ export class ProductService {
   deleteProduct(productId): Observable<Product> {
      return this.http.delete<Product>(this.productUrl +'/'+ productId)
     .pipe(
-       catchError(this.handleError('Delete Product', null)));
+       catchError(this.handleError('Delete product', null)));
+  }
+
+  removeProductImage(data): Observable<Product>{
+    return this.http.patch<Product>(this.productUrl+'/removeProductImage', data)
+    .pipe(
+       catchError(this.handleError('Delete product image', null))); 
   }
 
   private handleError<T> (operation = 'operation', result?: T) {

@@ -1,10 +1,10 @@
 <div fxLayout="column">
 	<div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="4" *ngFor="let entry of facetValuesMap | keyvalue">
 		<mat-form-field fxFlex="23">
-			<input matInput placeholder="Facet" aria-label="Facet" [matAutocomplete]="auto" required="" disabled="" [value]="entry.key.title">
+			<input matInput placeholder="Facet" aria-label="Facet" [matAutocomplete]="auto" required="" disabled="" [value]="entry.key?.title">
 		</mat-form-field>
 		<app-facet-chip-input [facet]="entry.key" [selectedValues]="entry.value" [isSelection]="true" fxFlex="67"></app-facet-chip-input>
-		<button mat-icon-button>
+		<button mat-icon-button (click)="delete(entry)">
 			<mat-icon>delete</mat-icon>
 		</button>
 	</div>
@@ -22,5 +22,5 @@
 			<mat-icon>done</mat-icon>
 		</button>
 	</div>
-	<button mat-raised-button color="primary" (click)="emitFacetValues()">Save</button>
+	<button mat-raised-button color="primary" *ngIf="showSaveButton" (click)="emitFacetValues()">Save</button>
 </div>

@@ -32,7 +32,7 @@
 		<mat-progress-bar *ngIf="uploader.queue.length > 0" mode="determinate" [value]="uploader.progress"></mat-progress-bar>
 		<br><br>
 		<div class="example-button-row" *ngIf="uploader.queue.length > 0">
-		  <button mat-raised-button color="primary" [disabled]="!uploader.getNotUploadedItems().length" (click)="uploader.uploadAll()"><mat-icon>cloud_upload</mat-icon> Upload All</button>
+		  <button mat-raised-button color="primary" [disabled]="!uploader.getNotUploadedItems().length" (click)="uploadAll()"><mat-icon>cloud_upload</mat-icon> Upload All</button>
 		  <button mat-raised-button color="accent" [disabled]="!uploader.isUploading"><mat-icon>cancel</mat-icon> Cancel All</button>
 		  <button mat-raised-button color="warn" (click)="uploader.clearQueue()" [disabled]="!uploader.queue.length"><mat-icon>delete</mat-icon> Remove All</button>
 		</div>

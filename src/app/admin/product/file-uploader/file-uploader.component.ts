@@ -44,24 +44,27 @@ export class FileUploaderComponent implements OnInit {
 		    url: `${environment.baseurl}/${this.uploadUrl}`, 
 		    itemAlias: 'product_image',
 		    authToken: 'Bearer '+this.authenticationService.getTokenOrOtherStoredData(),
-		    parametersBeforeFiles: true
+		    parametersBeforeFiles: true,
+		    removeAfterUpload: true
 		});
 		this.uploader.onBeforeUploadItem =(item: FileItem)=>{
 	      item.withCredentials = false;
-	      this.uploader.options.additionalParameter = this.data;
+	      this.uploader.options.additionalParameter = {data: JSON.stringify(this.data)};
 	    }
 
 	    this.uploader.onAfterAddingFile = (file) => { file.withCredentials = false; };
 	    
 	    this.uploader.onCompleteItem = (item: any, response: any, status: any, headers: any) => {
-	    	console.log(response);
 	      this.itemUploaded.emit({item: item, response: response, status: status});
 	    };
+	}
 
-	    this.uploader.onCompleteAll = ()=>{
-	    	let itemList:any[] = this.uploader.getNotUploadedItems();
-	    	this.filesUploaded.emit(itemList);
-	    }
+	uploadAll(){
+		let itemList:any[] = this.uploader.getNotUploadedItems();
+		for(var i=0;i<itemList.length;i++){
+			itemList[i].upload();
+			console.log("Upload "+i);
+		}
 	}
 
 	public fileOverBase(e:any):void {

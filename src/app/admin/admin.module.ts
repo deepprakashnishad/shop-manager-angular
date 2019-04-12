@@ -26,6 +26,8 @@ import { BrandSelectorComponent } from './brand/brand-selector/brand-selector.co
 import { TaxonomySelectorComponent } from './category/taxonomy-selector/taxonomy-selector.component';
 import { FacetValueComponent } from './facet/facet-value/facet-value.component';
 import { FileUploaderComponent } from './product/file-uploader/file-uploader.component';
+import { FacetControlComponent } from './facet/facet-control/facet-control.component';
+import { VariantComponent } from './product/variant/variant.component';
 
 
 @NgModule({
@@ -52,7 +54,9 @@ import { FileUploaderComponent } from './product/file-uploader/file-uploader.com
     BrandSelectorComponent,
     TaxonomySelectorComponent,
     FacetValueComponent,
-    FileUploaderComponent
+    FileUploaderComponent,
+    FacetControlComponent,
+    VariantComponent
   ],
   imports: [
     SharedModule,
