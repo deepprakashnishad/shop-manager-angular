@@ -1,7 +1,8 @@
 import { Component, OnInit, Input,ChangeDetectorRef } from '@angular/core';
 import { FlatTreeControl} from '@angular/cdk/tree';
-import { MatSnackBar, MatAutocompleteSelectedEvent,MatDialog, MatDialogRef, 
-        MatTreeFlatDataSource, MatTreeFlattener } from '@angular/material';
+import { MatDialog} from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTreeFlatDataSource, MatTreeFlattener } from '@angular/material/tree';
 import { CategoryTreeNodeComponent } from './..//category-tree-node/category-tree-node.component';
 import { CategoryService } from './../category.service';
 import { DialogService } from './../../../shared/confirm-dialog/dialog.service';

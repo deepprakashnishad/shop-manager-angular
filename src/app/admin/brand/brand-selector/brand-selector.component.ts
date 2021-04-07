@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { map, startWith, switchMap, filter } from 'rxjs/operators';
 import { BehaviorSubject, Observable, of as observableOf } from 'rxjs';
@@ -35,6 +35,15 @@ export class BrandSelectorComponent implements OnInit {
 	      return this._filter(filterStr, this.brands)
 	    }));
   	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		//Called before any other lifecycle hook. Use it to inject dependencies, but avoid any serious work here.
+		//Add '${implements OnChanges}' to the class.
+		if(changes.brand && changes.brand.currentValue!==undefined){
+			this.brand = changes.brand.currentValue;
+			this.brandControl.setValue(this.brand);
+		}
+	}
 
   	_filter(value:string, list: Array<any>): Array<any>{
 	    if(value && typeof value==="string"){

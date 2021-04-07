@@ -25,9 +25,17 @@ import { ProductDetailComponent } from './product/product-detail/product-detail.
 import { BrandSelectorComponent } from './brand/brand-selector/brand-selector.component';
 import { TaxonomySelectorComponent } from './category/taxonomy-selector/taxonomy-selector.component';
 import { FacetValueComponent } from './facet/facet-value/facet-value.component';
-import { FileUploaderComponent } from './product/file-uploader/file-uploader.component';
 import { FacetControlComponent } from './facet/facet-control/facet-control.component';
 import { VariantComponent } from './product/variant/variant.component';
+import { PriceComponent } from './product/price/price.component';
+import { StoreComponent } from './store/store.component';
+import { AddEditStoreComponent } from './store/add-edit-store/add-edit-store.component';
+import { ViewStoreComponent } from './store/view-store/view-store.component';
+import { StoreSelectorComponent } from './store/store-selector/store-selector.component';
+import { VariantSelectorComponent } from './product/variant/variant-selector/variant-selector.component';
+import { BannerComponent } from './banner/banner.component';
+import { BannerViewComponent } from './banner/banner-view/banner-view.component';
+import { BannerFormDialogComponent } from './banner/banner-form-dialog/banner-form-dialog.component';
 
 
 @NgModule({
@@ -54,9 +62,17 @@ import { VariantComponent } from './product/variant/variant.component';
     BrandSelectorComponent,
     TaxonomySelectorComponent,
     FacetValueComponent,
-    FileUploaderComponent,
     FacetControlComponent,
-    VariantComponent
+    VariantComponent,
+    PriceComponent,
+    StoreComponent,
+    AddEditStoreComponent,
+    ViewStoreComponent,
+    StoreSelectorComponent,
+    VariantSelectorComponent,
+    BannerComponent,
+    BannerViewComponent,
+    BannerFormDialogComponent
   ],
   imports: [
     SharedModule,
@@ -74,7 +90,9 @@ import { VariantComponent } from './product/variant/variant.component';
     ViewBrandComponent, 
     AddEditFacetComponent,
     AddEditCategoryComponent,
-    CategoryTreeNodeComponent
+    CategoryTreeNodeComponent,
+    AddEditStoreComponent,
+    BannerFormDialogComponent
   ],
   providers:[CategoryTreeDatabase]
 })

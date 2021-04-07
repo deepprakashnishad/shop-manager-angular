@@ -1,6 +1,6 @@
 import { Observable } from 'rxjs';
 import { ConfirmDialogComponent } from './confirm-dialog.component';
-import { MatDialogRef, MatDialog, MatDialogConfig } from '@angular/material';
+import { MatDialogRef, MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Injectable } from '@angular/core';
 
 @Injectable({

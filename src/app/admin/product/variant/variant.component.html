@@ -11,14 +11,24 @@
 				{{attr.name}}: {{attr.value}}
 			</mat-list-item>
 		</mat-list>
+		<app-price [productId]="variant.product" [variantId]="variant.id" [priceType]="'variant'"></app-price>
 		<div fxLayout="row wrap" fxLayoutAlign="space-around center" fxLayoutGap="5px">
+			<mat-card *ngFor="let item of variant?.assets?.imgs">
+				<img mat-card-image [src]="item.img.src|safe" *ngIf="product.assets.imgs[0].img.src" alt="Product Image">
+				<mat-card-actions>
+				    <button mat-raised-button color="accent" (click)="removeImage(item)">Delete</button>
+				</mat-card-actions>
+			</mat-card>
+		</div>
+		<app-file-uploader [uploadUrl]="'Variant/uploadImages'" [data]="variant" *ngIf="variant.id!==undefined"></app-file-uploader>
+		<!-- <div fxLayout="row wrap" fxLayoutAlign="space-around center" fxLayoutGap="5px">
 			<div *ngFor="let item of variant?.assets?.imgs">
 				<img mat-card-image [src]="item.img.src|safe" *ngIf="product.assets.imgs[0].img.src" alt="Product Image">
 			</div>
-		</div>
+		</div> -->
 	</mat-card-content>
 	<mat-card-actions>
-		<button mat-raised-button color="primary" (click)="edit(variant)">Edit</button>
+		<button mat-raised-button color="primary" (click)="setVariantForm(variant)">Edit</button>
 	</mat-card-actions>
 </mat-card>
 <button mat-raised-button color="primary" (click)="setVariantForm(null)">Add New Variant</button>
@@ -37,7 +47,7 @@
 	<button mat-raised-button (click)="saveVariant()">
 		Save
 	</button>
-	<div fxLayout="row wrap" fxLayoutAlign="space-around center" fxLayoutGap="5px">
+	<!-- <div fxLayout="row wrap" fxLayoutAlign="space-around center" fxLayoutGap="5px">
 		<mat-card *ngFor="let item of variant?.assets?.imgs">
 			<img mat-card-image [src]="item.img.src|safe" *ngIf="product.assets.imgs[0].img.src" alt="Product Image">
 			<mat-card-actions>
@@ -45,5 +55,5 @@
 			</mat-card-actions>
 		</mat-card>
 	</div>
-	<app-file-uploader [uploadUrl]="'Variant/uploadImages'" [data]="variant" *ngIf="variant.id!==undefined"></app-file-uploader>
+	<app-file-uploader [uploadUrl]="'Variant/uploadImages'" [data]="variant" *ngIf="variant.id!==undefined"></app-file-uploader> -->
 </div>

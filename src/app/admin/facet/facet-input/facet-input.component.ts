@@ -1,8 +1,7 @@
 import { Component, OnInit, ViewChild, EventEmitter, ElementRef, Inject, Input } from '@angular/core';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
-import { MatDialogRef, MatSnackBar, 
-		MatChipInputEvent, MatAutocompleteSelectedEvent, 
-		MAT_DIALOG_DATA, MatAutocomplete } from '@angular/material';
+import {  MatAutocompleteSelectedEvent, MatAutocomplete } from '@angular/material/autocomplete';
+import { MatChipInputEvent } from '@angular/material/chips';
 import { FormControl } from '@angular/forms';
 import { BehaviorSubject, Observable, of as observableOf } from 'rxjs';
 import { map, startWith, switchMap, filter } from 'rxjs/operators';

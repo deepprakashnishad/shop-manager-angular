@@ -15,7 +15,7 @@
 			<textarea type="text" matInput formControlName="description"
 			[(ngModel)]="brand.lname"></textarea>
 		</mat-form-field>
-		<div class="brand-images" *ngIf="brand.id">
+		<!-- <div class="brand-images" *ngIf="brand.id">
 			<input mat-raised-button type="file" ng2FileSelect [uploader]="uploader" />
 
 			<div *ngFor="let item of uploader.queue">
@@ -33,24 +33,8 @@
 				  	</button>
 				</span>	
 				<mat-progress-bar  mode="determinate" [value]="uploader.progress"></mat-progress-bar>
-			</div>
-			
-			
-
-			<!-- <button mat-raised-button type="button" class="btn btn-success btn-s" 
-			  (click)="uploader.uploadAll()" 
-			  [disabled]="!uploader.getNotUploadedItems().length" color="primary">
-			      Upload an Image
-			</button> -->
-			<!-- <div ng2FileDrop
-                 [ngClass]="{'nv-file-over': hasBaseDropZoneOver}"
-                 (fileOver)="fileOverBase($event)"
-                 [uploader]="uploader"
-                 class="well my-drop-zone">
-                Drop Images Here
-            </div>
-            <input type="file" ng2FileSelect [uploader]="uploader" multiple  /><br/> -->
-		</div>
+			</div> 
+		</div>-->
 	</mat-dialog-content>
 	<mat-dialog-actions> 
 		<button type="button" mat-raised-button color="primary"

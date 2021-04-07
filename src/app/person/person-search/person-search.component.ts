@@ -8,7 +8,7 @@ import {
   SimpleChange 
 } from '@angular/core';
 import {FormControl} from '@angular/forms';
-import { MatAutocompleteTrigger } from '@angular/material';
+import { MatAutocompleteTrigger } from '@angular/material/autocomplete';
 import {PersonService} from './../person.service';
 import {Person} from './../person';
 

@@ -14,7 +14,7 @@ export class AuthResponse {
   constructor(id: number, title: string, mobile: string, email: string,
     status: string, token: string, role: Role, permissions?: Array<Permission>) {
     this.id = id;
-    this.name = name;
+    this.name = title;
     this.email = email;
     this.mobile = mobile;
     this.status = status;

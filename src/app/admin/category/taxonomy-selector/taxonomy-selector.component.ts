@@ -1,9 +1,9 @@
 import { Component, OnInit, Input,ChangeDetectorRef } from '@angular/core';
 import { FlatTreeControl} from '@angular/cdk/tree';
 import {SelectionModel} from '@angular/cdk/collections';
-import { MatSnackBar, MatAutocompleteSelectedEvent,MatDialog, MatDialogRef, 
-        MatTreeFlatDataSource, MatTreeFlattener } from '@angular/material';
-import { CategoryTreeNodeComponent } from './..//category-tree-node/category-tree-node.component';
+import { MatDialog} from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTreeFlatDataSource, MatTreeFlattener } from '@angular/material/tree';
 import { CategoryService } from './../category.service';
 import { DialogService } from './../../../shared/confirm-dialog/dialog.service';
 import { CategoryTreeDatabase } from './../CategoryTreeDatabase';
@@ -62,7 +62,19 @@ export class TaxonomySelectorComponent implements OnInit {
     .subscribe((categoryTreeNodes)=>{
       this.database.setInitialCategory(categoryTreeNodes);
       this.treeControl.expandAll();
+      this.toggleSelection();
     });
+  }
+
+  toggleSelection(): void {
+    for (let i = 0; i < this.treeControl.dataNodes.length; i++) {
+      if (this.treeControl.dataNodes[i].title == 'Pants') {
+        this.itemSelectionToggle(this.treeControl.dataNodes[i]);
+      }
+      if (this.treeControl.dataNodes[i].title == 'Women') {
+        this.itemSelectionToggle(this.treeControl.dataNodes[i]);
+      }
+    }    
   }
 
   /** Whether all the descendants of the node are selected. */
@@ -123,6 +135,28 @@ export class TaxonomySelectorComponent implements OnInit {
     } else if (!nodeSelected && descAllSelected) {
       this.checklistSelection.select(node);
     }
+  }
+
+  /** Toggle the to-do item selection. Select/deselect all the descendants node */
+  itemSelectionToggle(node: CategoryFlatNode): void {
+    this.checklistSelection.toggle(node);
+    const descendants = this.treeControl.getDescendants(node);
+    this.checklistSelection.isSelected(node)
+      ? this.checklistSelection.select(...descendants)
+      : this.checklistSelection.deselect(...descendants);
+
+    // Force update for the parent
+    descendants.every(child =>
+      this.checklistSelection.isSelected(child)
+    );
+    this.checkAllParentsSelection(node);
+  }
+
+
+  /** Toggle a leaf to-do item selection. Check all the parents to see if they changed */
+  leafItemSelectionToggle(node: CategoryFlatNode): void {
+    this.checklistSelection.toggle(node);
+    this.checkAllParentsSelection(node);
   }
 
   transformer = (node: CategoryTreeNode, level: number) => {

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { MatDialog, MatDialogRef, MatSnackBar } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { AddEditFacetComponent } from './add-edit-facet/add-edit-facet.component';
 import { AuthenticationService } from './../../authentication/authentication.service';
 import { FacetService } from './facet.service';

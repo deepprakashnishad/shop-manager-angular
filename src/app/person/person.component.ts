@@ -5,7 +5,8 @@ import {PersonService} from './person.service';
 import {Person} from './person';
 import { PersonAddEditComponent } from './person-add-edit/person-add-edit.component';
 import {FormControl} from '@angular/forms';
-import { MatDialog, MatDialogRef, MatSnackBar } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-person',

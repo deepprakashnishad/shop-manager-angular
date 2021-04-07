@@ -3,10 +3,8 @@ import { FormGroup, FormBuilder, Validators, FormControl,
           ValidatorFn, ValidationErrors} from '@angular/forms';
 import { AuthenticationService } from './../authentication.service';
 import {AuthResponse} from './../auth-response';
-import { MatSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, ActivatedRoute, ParamMap } from '@angular/router';
-// import { AngularFireAuth } from '@angular/fire/auth';
-import { auth } from 'firebase/app';
 import { Observable } from 'rxjs';
 import { switchMap, map } from 'rxjs/operators';
 
@@ -114,7 +112,6 @@ export class LoginComponent implements OnInit{
         ).subscribe((authResponse) =>  {
           this.authResponse = authResponse;
           if (this.authResponse) {
-            // this.afAuth.auth.signInWithCustomToken(this.authResponse.token);
             this.openSnackBar('Login successful', 'Dismiss');
             this.storeData(this.authResponse);
             this.clearForm();

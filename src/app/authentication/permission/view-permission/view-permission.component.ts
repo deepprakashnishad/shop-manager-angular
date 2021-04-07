@@ -1,5 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { MatDialog, MatDialogRef, MatSnackBar } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Permission } from './../permission';
 import { PermissionService } from './../permission.service';
 import { AddEditPermissionComponent } from './../add-edit-permission/add-edit-permission.component';

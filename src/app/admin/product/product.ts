@@ -7,7 +7,7 @@ export class Product{
     lname: string;
     taxonomies: Array<string>;
     brand: Brand;
-    assets: {imgs:[{img:{src: string}}]};
+    assets: {imgs:Array<string>};
     shipping: {};
     specs:{};
     attrs: {};
@@ -16,9 +16,10 @@ export class Product{
     desc: {shortDesc: [{lang:string, val:string}], longDesc:[{lang:string, val:string}]};
     variations: Array<Variant>;
     status: string;
+    tax: number;
 
     constructor(){
         this.desc = {shortDesc: [{lang:"en", val:""}], longDesc:[{lang:"en", val:""}]};
-        this.attrs = {imgs:[]};
+        this.assets = {imgs:[]};
     }
 }

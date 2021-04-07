@@ -1,10 +1,15 @@
 <div class="main-container" fxLayout="column" fxLayoutGap="2px" fxLayoutAlign="space-between">
 	<header>
-	  <app-navigation></app-navigation>
+		<app-progress-spinner></app-progress-spinner>
+		<app-navigation></app-navigation>
 	</header>
 	<!-- Main -->
 	<main class="main-container" fxFlex="grow" fxLayout="column" fxLayoutAlign="start">
-	    <router-outlet></router-outlet>
+	    <!-- <router-outlet></router-outlet> -->
+		<app-sidenav #mSidebar fxFlex="auto"></app-sidenav>
+		<!-- <div class="content-container-without-sidenav" *ngIf="!isSidenav" fxFlex="auto">
+		  <router-outlet #m="outlet"></router-outlet>
+		</div> -->
 	</main>
 	<!-- Footer -->
 	<footer>

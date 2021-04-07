@@ -14,6 +14,10 @@ import { CapitalizeDirective } from '../directives/capitalize.directive';
 import { MyFilterPipe } from './pipes/my-filter.pipe';
 import { SafeHtmlPipe } from './pipes/safe-html.pipe';
 import { SafeUrlPipe } from './pipes/safe-url.pipe';
+import { FirestorageUploaderComponent } from './firestorage-uploader/firestorage-uploader.component';
+import { UploaderComponent } from './uploader/uploader.component';
+import { DropzoneDirective } from './uploader/dropzone.directive';
+import { NotifierModule } from 'angular-notifier';
 
 @NgModule({
   declarations: [
@@ -24,9 +28,12 @@ import { SafeUrlPipe } from './pipes/safe-url.pipe';
     ViewPermissionComponent, 
     CapitalizeFirstLetterDirective, 
     CapitalizeDirective, 
+    DropzoneDirective,
     MyFilterPipe, 
     SafeHtmlPipe, 
-    SafeUrlPipe
+    SafeUrlPipe,
+    FirestorageUploaderComponent,
+    UploaderComponent,
   ],
   imports: [
     CommonModule,
@@ -52,7 +59,9 @@ import { SafeUrlPipe } from './pipes/safe-url.pipe';
   	CapitalizeDirective,
   	MyFilterPipe,
   	SafeHtmlPipe,
-  	SafeUrlPipe
+  	SafeUrlPipe,
+    FirestorageUploaderComponent,
+    UploaderComponent
   ],
   entryComponents:[AddEditPermissionComponent, ConfirmDialogComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

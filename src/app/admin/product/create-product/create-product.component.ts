@@ -1,15 +1,14 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute, ParamMap } from '@angular/router';
+import { switchMap } from 'rxjs/operators';
 import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
-import { MatSnackBar, MatAutocompleteSelectedEvent,MatDialog, MatDialogRef, 
-       } from '@angular/material';
 import { TaxonomySelectorComponent } from './../../category/taxonomy-selector/taxonomy-selector.component';
-import { DialogService } from './../../../shared/confirm-dialog/dialog.service';
 import { ProductService } from './../product.service';
 import { FacetService } from './../../facet/facet.service';
 import { Product } from './../product';
-import { Category } from './../../category/category';
 import { Brand } from './../../brand/brand';
 import { Facet } from './../../facet/facet';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-create-product',
@@ -22,8 +21,7 @@ export class CreateProductComponent implements OnInit {
 	private taxonomyComponent: TaxonomySelectorComponent;
 
 	product: Product = new Product();
-	brands: Array<Brand>;
-	filteredBrands: Array<Brand>;
+  product$: Observable<Product>;
 	productForm: FormGroup;
   shortDescription: string;
   longDescription: string;
@@ -31,6 +29,8 @@ export class CreateProductComponent implements OnInit {
   facets: Array<Facet>=[];
 
   	constructor(
+      private route: ActivatedRoute,
+      private router: Router,
   		private fb: FormBuilder,
   		private productService: ProductService,
       private facetService: FacetService
@@ -41,12 +41,38 @@ export class CreateProductComponent implements OnInit {
   	ngOnInit() {
 	  	this.productForm = this.fb.group({
 	  		cntlName: ['', [Validators.required]],
-	  		cntlLName: ['', [Validators.required]]
+	  		cntlLName: ['', [Validators.required]],
+        taxCntl: ['', [Validators.required]]
 	  	});
   	}
 
     ngAfterViewInit(){
-      this.productService.getProductById("5cab49b30f94220929573f8b")
+      if(/^\/admin\/product\/edit\/[a-z0-9]+$/.test(this.router.url)){
+        this.product$ = this.route.paramMap.pipe(
+          switchMap((params: ParamMap) =>
+          this.productService.getProductById(params.get('id')))
+        );
+
+        this.product$.subscribe((product)=>{
+          this.product = product;
+          if(this.product.assets===undefined || this.product.assets===null){
+            this.product.assets = {imgs:[]};
+          }
+          if(this.product.desc.shortDesc !== undefined && this.product.desc.shortDesc[0].val !== undefined){
+            this.shortDescription = this.product.desc.shortDesc[0].val;
+          }
+          if(this.product.desc.longDesc[0].val !== undefined){
+            this.longDescription = this.product.desc.longDesc[0].val;
+          }
+          /* this.variableFacets=[];
+          if(this.product.variants.cnt > 0 && this.product.variants!==undefined && this.product.variants.attrs!==undefined){
+            this.setVariableFacets();
+          } */
+        });
+      }      
+
+
+      /*this.productService.getProductById("5cab49b30f94220929573f8b")
       .subscribe((product)=>{
         this.product = product;
         if(this.product.desc.shortDesc !== undefined && this.product.desc.shortDesc[0].val !== undefined){
@@ -59,7 +85,7 @@ export class CreateProductComponent implements OnInit {
         if(this.product.variants!==undefined && this.product.variants.attrs!==undefined){
           this.setVariableFacets();
         }
-      })
+      })*/
     } 
 
     setVariableFacets(){
@@ -92,7 +118,7 @@ export class CreateProductComponent implements OnInit {
     removeImageEntry(item){
       var newAssets;
       for(var i=0; i<this.product.assets.imgs.length;i++){
-        if(item.img.src === this.product.assets.imgs[i].img.src){
+        if(item.img === this.product.assets.imgs[i]){
           newAssets = this.product.assets.imgs;
           newAssets.splice(i,1);
           return newAssets;
@@ -132,6 +158,11 @@ export class CreateProductComponent implements OnInit {
         this.product.sattrs = $event;
       }
       this.updateProduct();
+    }
+
+    uploadCompleted($event){
+      console.log($event);
+      this.product.assets.imgs.push($event);
     }
 
     saveDescription(){

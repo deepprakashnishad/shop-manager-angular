@@ -12,12 +12,12 @@ export class HomeComponent implements OnInit {
 	    {path: '/admin/category', title: 'Category'},
 	    {path: '/admin/brand', title: 'Brand'},
 	    {path: '/admin/facet', title: 'Attributes'},
-	    {path: '/admin/inventory', title: 'Inventory'},
+	    // {path: '/admin/inventory', title: 'Inventory'},
 	    {path: '/permission', title: 'Permissions'},
 	    {path: '/role', title: 'Role'},
-	    {path: '/person', title: 'Person'},
-	    {path: '/admin/price', title: 'Price'},
-	    {path: '/admin/store', title: 'Store'},
+	    {path: '/person', title: 'Users'},
+	    // {path: '/admin/price', title: 'Price'},
+	    // {path: '/admin/store', title: 'Store'},
 	];
 
   constructor() { }

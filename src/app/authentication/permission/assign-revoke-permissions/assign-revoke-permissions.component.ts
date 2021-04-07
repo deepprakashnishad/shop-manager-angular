@@ -7,7 +7,7 @@ import {
 	OnChanges, 
 	SimpleChange 
 } from '@angular/core';
-import { MatSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import {CdkDragDrop, moveItemInArray, transferArrayItem} from '@angular/cdk/drag-drop';
 import { PermissionService } from './../permission.service';
 import { Permission } from './../permission';

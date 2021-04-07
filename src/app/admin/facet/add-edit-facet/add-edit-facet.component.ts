@@ -1,10 +1,10 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 import { Facet } from './../facet';
 import { FacetService } from './../facet.service';
 import { AuthenticationService } from './../../../authentication/authentication.service';
-import { FileUploader, FileSelectDirective, FileItem } from 'ng2-file-upload/ng2-file-upload';
+// import { FileUploader, FileSelectDirective, FileItem } from 'ng2-file-upload/ng2-file-upload';
 import { environment } from './../../../../environments/environment';
 
 
@@ -20,12 +20,12 @@ export class AddEditFacetComponent implements OnInit {
 	facet: Facet;
   title: string;
 
-  public uploader: FileUploader = new FileUploader({
+  /* public uploader: FileUploader = new FileUploader({
     url: `${environment.baseurl}/facet/uploadAvatar`, 
     itemAlias: 'avatar',
     authToken: 'Bearer '+this.authenticationService.getTokenOrOtherStoredData(),
     parametersBeforeFiles: true
-  });
+  }); */
  
   constructor(
   	private facetService: FacetService,
@@ -49,7 +49,7 @@ export class AddEditFacetComponent implements OnInit {
       this.title = "Add New Facet";
   	}
 
-    this.uploader.onBeforeUploadItem =(item: FileItem)=>{
+    /* this.uploader.onBeforeUploadItem =(item: FileItem)=>{
       item.withCredentials = false;
       this.uploader.options.additionalParameter = {
         id: this.facet.id
@@ -60,7 +60,7 @@ export class AddEditFacetComponent implements OnInit {
     
     this.uploader.onCompleteItem = (item: any, response: any, status: any, headers: any) => {
       
-     };
+     }; */
   }
 
   save(facet){

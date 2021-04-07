@@ -1,0 +1,16 @@
+<div class="dropzone" 
+     dropzone
+     (hovered)="toggleHover($event)"
+     (dropped)="onDrop($event)"
+     [class.hovering]="isHovering">
+     <h3>Drag and Drop a File</h3>
+</div>
+<h3>Uploads</h3>
+<div *ngFor="let file of files">
+  <app-firestorage-uploader 
+    [file]="file" 
+    [path]="uploadPath"
+    [displayUploadedFiles] = "displayUploadedFiles"
+    (imageUploaded)="imageUploadComplete($event)"
+    ></app-firestorage-uploader>
+</div>

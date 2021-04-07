@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { AddEditCategoryComponent } from './add-edit-category/add-edit-category.component';
-import { MatSnackBar, MatAutocompleteSelectedEvent,MatDialog, MatDialogRef, 
-       } from '@angular/material';
+import { MatDialog} from '@angular/material/dialog';
+import { MatSnackBar} from '@angular/material/snack-bar';
 import { AuthenticationService } from './../../authentication/authentication.service';
 import {CategoryService} from './category.service';
 import { DialogService } from './../../shared/confirm-dialog/dialog.service';

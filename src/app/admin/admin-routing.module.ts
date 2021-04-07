@@ -10,6 +10,8 @@ import { ProductListComponent } from './product/product-list/product-list.compon
 import { ProductDetailComponent } from './product/product-detail/product-detail.component';
 import { CreateProductComponent } from './product/create-product/create-product.component';
 import { UpdateProductComponent } from './product/update-product/update-product.component';
+import { StoreComponent } from './store/store.component';
+import { BannerComponent } from './banner/banner.component';
 
 const routes: Routes = [
 	
@@ -18,7 +20,7 @@ const routes: Routes = [
 		component: BrandComponent,
 		canActivate: [AuthGuardService], 
     	canDeactivate:[CanDeactivateGuardService],
-		data: { title: 'Brands', permissions: ['CREATE_BRAND', 'UPDATE_BRAND', 'DELETE_BRAND']}
+		data: { title: 'Brands', permissions: ['SHOP_EDITOR','CREATE_BRAND', 'UPDATE_BRAND', 'DELETE_BRAND']}
 	},
 
 	{
@@ -26,7 +28,15 @@ const routes: Routes = [
 		component: FacetComponent,
 		canActivate: [AuthGuardService], 
     	canDeactivate:[CanDeactivateGuardService],
-		data: { title: 'Attributes', permissions: ['CREATE_FACET', 'UPDATE_FACET', 'DELETE_FACET']}
+		data: { title: 'Attributes', permissions: ['SHOP_EDITOR','CREATE_FACET', 'UPDATE_FACET', 'DELETE_FACET']}
+	},
+
+	{
+		path: 'store', 
+		component: StoreComponent,
+		canActivate: [AuthGuardService], 
+    	canDeactivate:[CanDeactivateGuardService],
+		data: { title: 'Store', permissions: ['CREATE_STORE', 'UPDATE_STORE', 'DELETE_STORE']}
 	},	
 
 	{
@@ -34,15 +44,21 @@ const routes: Routes = [
 		component: CategoryComponent,
 		canActivate: [AuthGuardService], 
     	canDeactivate:[CanDeactivateGuardService],
-		data: { title: 'Category', permissions: ['CREATE_CATEGORY', 'UPDATE_CATEGORY', 'DELETE_CATEGORY']}		
+		data: { title: 'Category', permissions: ['SHOP_EDITOR','CREATE_CATEGORY', 'UPDATE_CATEGORY', 'DELETE_CATEGORY']}		
 	},
-
+	{
+		path: 'banner',
+		component: BannerComponent,
+		canActivate: [AuthGuardService], 
+    	canDeactivate:[CanDeactivateGuardService],
+		data: { title: 'Banner', permissions: ['SHOP_EDITOR']}		
+	},
 	{
 		path: 'product',
 		component: ProductComponent,
 		canActivate: [AuthGuardService], 
     	canDeactivate:[CanDeactivateGuardService],
-		data: { title: 'product', permissions: ['CREATE_PRODUCT', 'UPDATE_PRODUCT', 'DELETE_PRODUCT']},				
+		data: { title: 'product', permissions: ['SHOP_EDITOR', 'CREATE_PRODUCT', 'UPDATE_PRODUCT', 'DELETE_PRODUCT']},				
 		children:[
 			{
 				path: '',
@@ -53,11 +69,11 @@ const routes: Routes = [
 				component: CreateProductComponent
 			},
 			{
-				path: 'edit',
-				component: UpdateProductComponent
+				path: 'edit/:id',
+				component: CreateProductComponent
 			},
 			{
-				path: ':id',
+				path: 'view/:id',
 				component: ProductDetailComponent
 			},
 		]

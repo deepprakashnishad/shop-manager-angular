@@ -9,7 +9,6 @@ import { retry, catchError } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class ProductService {
-
 	productUrl: string;
 
   constructor(
@@ -38,6 +37,13 @@ export class ProductService {
 
   updateProduct(product): Observable<Product> {
     return this.http.put<Product>(this.productUrl, product)
+      .pipe(
+        catchError(this.handleError('Update Product', null))
+      )
+  }
+
+  updateProductPriceInventory(data) {
+    return this.http.put<Product>(this.productUrl+"/updateProductPriceInventory", data)
       .pipe(
         catchError(this.handleError('Update Product', null))
       )

@@ -78,8 +78,4 @@ export class VariantComponent implements OnInit {
 			});
 		}
 	}
-
-	edit(variant){
-		this.variant = variant;
-	}
 }

@@ -1,5 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { MatDialog, MatDialogRef, MatSnackBar } from '@angular/material';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Brand } from './../brand';
 import { BrandService } from './../brand.service';
 import { AddEditBrandComponent } from './../add-edit-brand/add-edit-brand.component';

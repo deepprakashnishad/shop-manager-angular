@@ -1,6 +1,7 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
-import { MatSnackBar, MatAutocompleteSelectedEvent,MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
+import { MatSnackBar} from '@angular/material/snack-bar';
 import { map, startWith, switchMap, filter } from 'rxjs/operators';
 import { BehaviorSubject, Observable, of as observableOf } from 'rxjs';
 import {CategoryService } from './../category.service';

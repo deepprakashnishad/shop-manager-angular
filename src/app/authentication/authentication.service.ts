@@ -118,6 +118,9 @@ export class AuthenticationService {
   storeLocalData(data: any, storageType): void {
     if (storageType === "LOCAL_STORAGE") {
       localStorage.setItem('token', data.token, );
+      if(data.fbToken){
+        sessionStorage.setItem('fbToken', data.fbToken);
+      }
       localStorage.setItem('name', data.name);
       localStorage.setItem('mobile', data.mobile);
       localStorage.setItem('email', data.email);
@@ -127,6 +130,9 @@ export class AuthenticationService {
       localStorage.setItem('id', data.id);
     } else {
       sessionStorage.setItem('token', data.token, );
+      if(data.fbToken){
+        sessionStorage.setItem('fbToken', data.fbToken);
+      }
       sessionStorage.setItem('name', data.name);
       sessionStorage.setItem('mobile', data.mobile);
       sessionStorage.setItem('email', data.email);

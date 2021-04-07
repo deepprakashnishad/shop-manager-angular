@@ -1,11 +1,15 @@
 export const environment = {
   production: true,
-  baseurl: "https://shop-manager1.herokuapp.com/",
+  baseurl: "https://master-erp.herokuapp.com",
   firebase:{
-  	apiKey: "AIzaSyBBiRkhDSRSfowfvbQFYud4F60iCOoum4U",
-    projectId: "shop-manager1",
-    authDomain: "shop-manager1.firebaseapp.com",
-    storageBucket: "shop-manager1.appspot.com",
+  	apiKey: "AIzaSyCYXMDwOfmUgxRqWUQPgPST2292-UmNz2M",
+    authDomain: "fir-erp-944d6.firebaseapp.com",
+    databaseURL: "https://fir-erp-944d6.firebaseio.com",
+    projectId: "fir-erp-944d6",
+    storageBucket: "fir-erp-944d6.appspot.com",
+    messagingSenderId: "304321786294",
+    appId: "1:304321786294:web:4a9435e17154a1da019117",
+    measurementId: "G-H2ZHX2GTFD"
   }
 };
 

@@ -1,10 +1,10 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 import { Brand } from './../brand';
 import { BrandService } from './../brand.service';
 import { AuthenticationService } from './../../../authentication/authentication.service';
-import { FileUploader, FileSelectDirective, FileItem } from 'ng2-file-upload/ng2-file-upload';
+// import { FileUploader, FileSelectDirective, FileItem } from 'ng2-file-upload/ng2-file-upload';
 import { environment } from './../../../../environments/environment';
 
 
@@ -20,12 +20,12 @@ export class AddEditBrandComponent implements OnInit {
 	brand: Brand;
   title: string;
 
-  public uploader: FileUploader = new FileUploader({
+  /* public uploader: FileUploader = new FileUploader({
     url: `${environment.baseurl}/brand/uploadAvatar`, 
     itemAlias: 'avatar',
     authToken: 'Bearer '+this.authenticationService.getTokenOrOtherStoredData(),
     parametersBeforeFiles: true
-  });
+  }); */
  
   constructor(
   	private brandService: BrandService,
@@ -49,7 +49,7 @@ export class AddEditBrandComponent implements OnInit {
       this.title = "Add New Brand";
   	}
 
-    this.uploader.onBeforeUploadItem =(item: FileItem)=>{
+    /* this.uploader.onBeforeUploadItem =(item: FileItem)=>{
       item.withCredentials = false;
       this.uploader.options.additionalParameter = {
         id: this.brand.id
@@ -62,7 +62,7 @@ export class AddEditBrandComponent implements OnInit {
       console.log("FileUpload completed");
       console.log(response);
          // console.log('FileUpload:uploaded:', item, status, response);
-     };
+     }; */
   }
 
   save(brand){

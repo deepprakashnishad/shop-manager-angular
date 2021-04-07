@@ -1,11 +1,10 @@
 <app-progress-spinner></app-progress-spinner>
 <mat-toolbar color="primary">
 	<mat-toolbar-row>
-		<a class="brand" routerLink="/"><span>My Shop</span></a>
+		<a class="brand" routerLink="/"><span>Everything Satvik</span></a>
 		<span class="example-spacer"></span>
 		<span>
 			Welcome {{isLoggedIn?name:'User'}}
-
 		</span>
 		<button class="nav-icon" mat-icon-button (click)="toggleLoginStatus(isLoggedIn)">
 			<mat-icon aria-label="isLoggedIn?:'Logout':'Login/Sign Up'">{{isLoggedIn?'logout':'lock'}}</mat-icon>

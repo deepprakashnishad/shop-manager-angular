@@ -1,5 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { MatDialog, MatDialogRef, MatSnackBar } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Category } from './../category';
 import { CategoryService } from './../category.service';
 import { AddEditCategoryComponent } from './../add-edit-category/add-edit-category.component';

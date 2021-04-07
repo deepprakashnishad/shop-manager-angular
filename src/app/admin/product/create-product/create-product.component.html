@@ -1,15 +1,27 @@
 <mat-vertical-stepper linear>
-	<mat-step [stepControl]="productForm" label="Product title &amp; brand" optional="true">
-		<form [formGroup]="productForm" fxLayoutGap="4">
+	<mat-step [stepControl]="productForm" label="Product title &amp; brand">
+		<form [formGroup]="productForm" fxLayout fxLayoutGap="16px">
 			<mat-form-field>
 				<input type="text" matInput formControlName="cntlName" required="true" [(ngModel)]="product.name" placeholder="Name" />
 			</mat-form-field>
 			<mat-form-field>
 				<input type="text" matInput formControlName="cntlLName" required="true" [(ngModel)]="product.lname" placeholder="Full Name" />
 			</mat-form-field>
-			<app-brand-selector matInput (brandSelected)="brandSelected($event)"></app-brand-selector>
-			<button mat-raised-button color="primary" (click)="createProduct()">Save</button>
+			<app-brand-selector matInput (brandSelected)="brandSelected($event)" [brand]="product.brand"></app-brand-selector>
+			<mat-form-field>
+				<input type="text" matInput formControlName="taxCntl" required="true" [(ngModel)]="product.tax" placeholder="Tax(SGST+CGST In percent)" />
+			</mat-form-field>
 	    </form>
+		<button mat-raised-button color="primary" (click)="createProduct()">Save</button>
+	</mat-step>
+	<mat-step label="Images" optional="true">
+		<app-uploader [uploadPath]="'products/{{product.id}}/'" (imageUploaded)="uploadCompleted($event)"></app-uploader> 
+		<li *ngFor="let image of product?.assets?.imgs" style="list-style: none;">
+			<img [src]="image" height="200vh" width="200vh"/>
+		</li>
+		<button mat-raised-button color="primary" matStepperPrevious>Previous</button>
+		<button mat-raised-button color="primary" (click)="updateProduct()">Save</button>
+		<button mat-raised-button color="primary" matStepperNext>Next</button>
 	</mat-step>
 	<mat-step label="Taxonomy" optional="true">
 		<div fxLayout="row">
@@ -27,7 +39,7 @@
 	<mat-step label="Attributes" optional="true">
 		<app-facet-value (facetValuesSelected)="saveFacets($event, 'primary')" [facetJson]="product.attrs"></app-facet-value>
 	</mat-step>
-	<mat-step label="Secondary Attributes" optional="true">
+	<mat-step label="Secondary Attributes" optional="true" *ngIf="false">
 		<app-facet-value (facetValuesSelected)="saveFacets($event, 'secondary')" [facetJson]="product.sattrs"></app-facet-value>
 	</mat-step>
 	<mat-step label="Description" optional="true">
@@ -39,21 +51,27 @@
 		<quill-editor placeholder="Long Description" [(ngModel)]="longDescription"></quill-editor>
 		<button mat-raised-button color="primary" (click)="saveDescription()">Save</button>
 	</mat-step>
-	<mat-step label="Assets" optional="true">
+	<!-- <mat-step label="Assets" optional="true">
 		<div fxLayout="row wrap" fxLayoutAlign="space-around center" fxLayoutGap="5px">
 			<mat-card *ngFor="let item of product?.assets?.imgs">
-				<img mat-card-image [src]="item.img.src|safe" *ngIf="product.assets.imgs[0].img.src" alt="Product Image">
+				<img mat-card-image [src]="item|safe" *ngIf="product.assets.imgs[0]" alt="Product Image">
 				<mat-card-actions>
 				    <button mat-raised-button color="accent" (click)="removeImage(item)">Delete</button>
 				</mat-card-actions>
 			</mat-card>
 		</div>
 		<app-file-uploader [uploadUrl]="'Product/uploadImages'" [data]="product" (itemUploaded)="fileUploaded($event)"></app-file-uploader>
+	</mat-step> -->
+	<mat-step label="Price &amp; Inventory">
+		<app-price [productId]="product.id" [priceType]="'product'"></app-price>
 	</mat-step>
-	<mat-step label="Variant Attributes" optional="true">
+	<!-- <mat-step label="Variant Attributes" optional="true">
 		<app-facet-control (facetControlSelected)="saveFacetControlType($event)" [jsonFacetControl]="product.variants?.attrs"></app-facet-control>
 	</mat-step>
-	<mat-step label="Product Variants" optional="true" *ngIf="variableFacets.length>0">
+	<mat-step label="Product Variants" optional="true">
 		<app-variant [variableFacets]="variableFacets" [product]="product"></app-variant>
 	</mat-step>
+	<mat-step label="Product Variants" optional="true" *ngIf="false">
+		<app-variant [variableFacets]="variableFacets" [product]="product"></app-variant>
+	</mat-step> -->
 </mat-vertical-stepper>
