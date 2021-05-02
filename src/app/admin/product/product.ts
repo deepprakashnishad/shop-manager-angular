@@ -1,4 +1,6 @@
+import { Rating } from 'src/app/shoppin/rating/rating';
 import {Brand} from './../brand/brand';
+import { SaleDetail } from './sale-detail';
 import {Variant} from './variant'
 
 export class Product{
@@ -7,7 +9,7 @@ export class Product{
     lname: string;
     taxonomies: Array<string>;
     brand: Brand;
-    assets: {imgs:Array<string>};
+    assets: {imgs:Array<any>};
     shipping: {};
     specs:{};
     attrs: {};
@@ -17,6 +19,10 @@ export class Product{
     variations: Array<Variant>;
     status: string;
     tax: number;
+    discount: Array<SaleDetail>;
+    sellPrice: number;
+    costPrice: number;
+    ratings: Array<Rating>;
 
     constructor(){
         this.desc = {shortDesc: [{lang:"en", val:""}], longDesc:[{lang:"en", val:""}]};

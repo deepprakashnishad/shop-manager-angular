@@ -1,0 +1,27 @@
+<mat-card>
+  <mat-card-content>
+    <div fxLayout="column" fxFlexAlign="center space-between">
+      <img class="mouse-hand" [src]="product.assets.imgs[0].downloadUrl" height="180px" width="180px" (click)="showDetail()"/>
+      <div class="full-width center title  mouse-hand"  (click)="showDetail()">{{product.name}}</div>
+      <div class="full-width center discount" *ngIf="product.discount!=null">{{product.discount[0].title}}</div>
+      <div class="price center" *ngIf="product.discount==null || product.discount?.length===0">{{product.sellPrice | currency:'INR':'symbol-narrow'}}</div>
+      <div *ngIf="product.discount?.length>0" fxLayout fxLayoutAlign="center center" fxLayoutGap="10px">
+        <div class="price">{{product.discount[0].salePrice | currency:'INR':'symbol-narrow'}}</div>
+        <div class="original-price">{{product.sellPrice | currency:'INR':'symbol-narrow'}}</div>
+      </div>
+      <app-add-to-cart-button [product]="product"></app-add-to-cart-button>
+      <!-- <button *ngIf="qty===0" mat-raised-button color="primary"  (click)="updateQuantity(qty+1)">Add to cart</button>
+      <div class="qty-controller" *ngIf="qty>0" fxLayout fxLayoutAlign="space-between center">
+        <button color="primary" mat-icon-button (click)="updateQuantity(qty-1)"><mat-icon>remove_circle_outline</mat-icon></button>
+        <form>
+          <mat-form-field style="width:60px">
+            <div style="text-align:center;">
+              <input type="number" matInput [formControl]="qtyControl" [(ngModel)]="qty" readonly>
+            </div>
+          </mat-form-field>
+        </form>
+        <button color="primary" mat-icon-button  (click)="updateQuantity(qty+1)"><mat-icon>control_point</mat-icon></button>        
+      </div> -->
+    </div>
+  </mat-card-content>
+</mat-card>

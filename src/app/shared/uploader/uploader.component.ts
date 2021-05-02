@@ -12,7 +12,7 @@ export class UploaderComponent {
   files: File[] = [];
 
   @Input() uploadPath;
-  @Output() imageUploaded: EventEmitter<string>= new EventEmitter();
+  @Output() imageUploaded: EventEmitter<any>= new EventEmitter();
 
   toggleHover(event: boolean) {
     this.isHovering = event;
@@ -24,7 +24,7 @@ export class UploaderComponent {
     }
   }
 
-  imageUploadComplete(downloadUrl){
-    this.imageUploaded.emit(downloadUrl);
+  imageUploadComplete(downloadUrl, uploadPath){
+    this.imageUploaded.emit({downloadUrl: downloadUrl, uploadPath: uploadPath});
   }
 }

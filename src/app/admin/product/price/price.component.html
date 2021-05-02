@@ -24,7 +24,7 @@
 				<mat-divider></mat-divider>
 			</mat-list-item>
 		</mat-list>
-		<div *ngIf="sellPrice" fxLayout="row" fxLayoutGap="5px">
+		<div *ngIf="sellPrice" fxLayout="row wrap" fxLayoutGap="5px">
 			<mat-form-field>
 				<input matInput type="text" [(ngModel)]="saleDetail.title" placeholder="Sale Title" maxlength="50" required="true">
 			</mat-form-field>

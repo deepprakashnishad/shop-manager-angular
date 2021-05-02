@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 import { switchMap } from 'rxjs/operators';
 import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
@@ -9,11 +9,14 @@ import { Product } from './../product';
 import { Brand } from './../../brand/brand';
 import { Facet } from './../../facet/facet';
 import { Observable } from 'rxjs';
+import { NotifierService } from 'angular-notifier';
+import { AngularFireStorage } from '@angular/fire/storage';
 
 @Component({
   selector: 'app-create-product',
   templateUrl: './create-product.component.html',
-  styleUrls: ['./create-product.component.scss']
+  styleUrls: ['./create-product.component.scss'],
+  encapsulation: ViewEncapsulation.None,
 })
 export class CreateProductComponent implements OnInit {
 
@@ -25,6 +28,7 @@ export class CreateProductComponent implements OnInit {
 	productForm: FormGroup;
   shortDescription: string;
   longDescription: string;
+  uploadPath: string;
   variableFacets: Array<Facet>=[];
   facets: Array<Facet>=[];
 
@@ -33,7 +37,9 @@ export class CreateProductComponent implements OnInit {
       private router: Router,
   		private fb: FormBuilder,
   		private productService: ProductService,
-      private facetService: FacetService
+      private facetService: FacetService,
+      private notifierService: NotifierService,
+      private afs: AngularFireStorage
 	) { 
   		
 	}
@@ -55,6 +61,8 @@ export class CreateProductComponent implements OnInit {
 
         this.product$.subscribe((product)=>{
           this.product = product;
+          this.uploadPath = `products/${this.product.id}`;
+          console.log(this.uploadPath);
           if(this.product.assets===undefined || this.product.assets===null){
             this.product.assets = {imgs:[]};
           }
@@ -70,8 +78,6 @@ export class CreateProductComponent implements OnInit {
           } */
         });
       }      
-
-
       /*this.productService.getProductById("5cab49b30f94220929573f8b")
       .subscribe((product)=>{
         this.product = product;
@@ -87,6 +93,22 @@ export class CreateProductComponent implements OnInit {
         }
       })*/
     } 
+
+    deleteImage(event, index){
+      this.product.assets.imgs.splice(index, 1);
+      if(this.product.hasOwnProperty("id") && this.product.id !== undefined){
+        this.productService.updateProduct(this.product)
+        .subscribe((product)=>{
+          this.product = product;
+          this.notifierService.notify("success", `${this.product.name} updated successfully`);
+          this.afs.ref(event['uploadPath']).delete().subscribe(result=>{
+            console.log(result);
+          })
+        });
+      }else{
+        this.notifierService.notify("success", `Product id is missing`);
+      }
+    }
 
     setVariableFacets(){
       var facet;
@@ -136,6 +158,7 @@ export class CreateProductComponent implements OnInit {
         this.productService.addProduct(this.product)
         .subscribe((product)=>{
           this.product = product;
+          this.notifierService.notify("success", `${this.product.name} created successfully`);
         });
       }else{
         this.updateProduct();
@@ -161,7 +184,6 @@ export class CreateProductComponent implements OnInit {
     }
 
     uploadCompleted($event){
-      console.log($event);
       this.product.assets.imgs.push($event);
     }
 
@@ -199,6 +221,7 @@ export class CreateProductComponent implements OnInit {
         this.productService.updateProduct(this.product)
         .subscribe((product)=>{
           this.product = product;
+          this.notifierService.notify("success", `${this.product.name} updated successfully`);
         });
       }else{
         console.log(this.product);

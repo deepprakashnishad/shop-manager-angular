@@ -4,6 +4,7 @@ import { BannerService } from './banner.service';
 import { NotifierService } from 'angular-notifier';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { BannerFormDialogComponent } from './banner-form-dialog/banner-form-dialog.component';
+import { AngularFireStorage } from '@angular/fire/storage';
 
 @Component({
   selector: 'app-banner',
@@ -17,7 +18,8 @@ export class BannerComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     private notifierService: NotifierService,
-    private bannerService: BannerService
+    private bannerService: BannerService,
+    private afs: AngularFireStorage
   ) { }
 
   ngOnInit() {
@@ -43,9 +45,11 @@ export class BannerComponent implements OnInit {
     });
   }
 
-  deleteBanner(id, index){
-    this.bannerService.deleteBanner(id).subscribe(result=>{
+  deleteBanner(banner: Banner, index){
+    this.bannerService.deleteBanner(banner.id).subscribe(result=>{
       this.banners.splice(index, 1);
+      this.notifierService.notify("success", "Banner deleted successfully");
+      this.afs.refFromURL(banner.url).delete().subscribe();
     });
   }
 }

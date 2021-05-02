@@ -10,36 +10,82 @@ import { AngularFireStorageModule, BUCKET } from '@angular/fire/storage';
 import {AngularFireAuth} from '@angular/fire/auth';
 import { AppComponent } from './app.component';
 import { httpInterceptorProviders } from './http-interceptors/index';
-import { DashboardComponent } from './dashboard/dashboard.component';
 import { NavigationComponent } from './navigation/navigation.component';
-import { HomeComponent } from './home/home.component';
+import { HomeComponent } from './shoppin/home/home.component';
 import { environment } from '../environments/environment';
-import { SidenavComponent } from './sidenav/sidenav.component';
 import { QuillModule } from 'ngx-quill';
-import { NotifierModule } from 'angular-notifier';
+import { NotifierModule, NotifierOptions } from 'angular-notifier';
+import { CategoryBarComponent } from './shoppin/category-bar/category-bar.component';
+import { MenuItemComponent } from './shoppin/category-bar/menu-item/menu-item.component';
+import { MatCarouselModule } from '@ngbmodule/material-carousel';
+import { ProductComponent } from './shoppin/product/product.component';
+import { ProdHorizontalListComponent } from './shoppin/product/prod-horizontal-list/prod-horizontal-list.component';
+import { ProdCardComponent } from './shoppin/product/prod-card/prod-card.component';
+import { CartComponent } from './shoppin/cart/cart.component';
+import { ShoppinModule } from './shoppin/shoppin.module';
+import { AdminModule } from './admin/admin.module';
+import { StaticPageComponent } from './static-page/static-page.component';
 
+const notifierDefaultOptions: NotifierOptions = {
+  position: {
+      horizontal: {
+          position: "right",
+          distance: 12
+      },
+      vertical: {
+          position: "bottom",
+          distance: 12,
+          gap: 10
+      }
+  },
+  theme: "material",
+  behaviour: {
+      autoHide: 3000,
+      onClick: false,
+      onMouseover: "pauseAutoHide",
+      showDismissButton: true,
+      stacking: 4
+  },
+  animations: {
+      enabled: true,
+      show: {
+          preset: "slide",
+          speed: 300,
+          easing: "ease"
+      },
+      hide: {
+          preset: "fade",
+          speed: 1000,
+          easing: "ease",
+      },
+      shift: {
+          speed: 300,
+          easing: "ease"
+      },
+      overlap: 150
+  }
+};
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    DashboardComponent,
-    NavigationComponent,
-    SidenavComponent,
-    HomeComponent,
-  ],
+  declarations: [				
+      AppComponent,
+      NavigationComponent,
+      StaticPageComponent
+   ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
     HttpClientModule,
     AuthenticationModule,
-    NotifierModule.withConfig({
-      // Custom options in here
-    }),
+    NotifierModule.withConfig(notifierDefaultOptions),
+    ShoppinModule,
+    // AdminModule,
     SharedModule,
     QuillModule.forRoot(),
     AngularFireModule.initializeApp(environment.firebase, "fir-erp-944d6"),
     AngularFireStorageModule,
     AppRoutingModule,
+    MatCarouselModule.forRoot()
   ],
   providers: [
     httpInterceptorProviders, AngularFireAuth, 

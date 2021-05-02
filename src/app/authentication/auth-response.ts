@@ -1,5 +1,5 @@
-import {Role} from './role/role';
-import {Permission} from './permission/permission';
+import {Role} from '../admin/role/role';
+import {Permission} from '../admin/permission/permission';
 
 export class AuthResponse {
   name: string;

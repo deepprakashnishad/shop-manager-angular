@@ -17,7 +17,6 @@ export class BannerViewComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    console.log(this.banner);
   }
 
   imageClicked(){

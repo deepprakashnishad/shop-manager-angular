@@ -1,11 +1,22 @@
 <app-progress-spinner></app-progress-spinner>
 <mat-toolbar color="primary">
 	<mat-toolbar-row>
-		<a class="brand" routerLink="/"><span>Everything Satvik</span></a>
+		<a class="brand" routerLink="/">
+			<span>
+				<img height="75" width="75" src="/assets/images/logo100X100.png"/>
+			</span>
+		</a>
 		<span class="example-spacer"></span>
-		<span>
-			Welcome {{isLoggedIn?name:'User'}}
-		</span>
+		<div fxLayout fxLayoutGap="16px">
+			<span *ngFor="let page of pages">
+				<a class="pageLink" [routerLink]="'static-page/'+page.id">
+					{{page.title}}
+				</a>
+			</span>
+			<span>
+				Welcome {{isLoggedIn?name:'User'}}
+			</span>
+		</div>
 		<button class="nav-icon" mat-icon-button (click)="toggleLoginStatus(isLoggedIn)">
 			<mat-icon aria-label="isLoggedIn?:'Logout':'Login/Sign Up'">{{isLoggedIn?'logout':'lock'}}</mat-icon>
 		</button>

@@ -39,6 +39,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatTreeModule } from '@angular/material/tree';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDividerModule } from '@angular/material/divider';
+import {ScrollingModule} from '@angular/cdk/scrolling';
 
 @NgModule({
   imports: [
@@ -77,7 +78,8 @@ import { MatDividerModule } from '@angular/material/divider';
     MatTreeModule,
     MatNativeDateModule,
     MatBottomSheetModule,
-    MatDividerModule
+    MatDividerModule,
+    ScrollingModule
   ],
   exports: [
     CdkTableModule,
@@ -117,7 +119,8 @@ import { MatDividerModule } from '@angular/material/divider';
     MatToolbarModule,
     MatTooltipModule,
     MatTreeModule,
-    DragDropModule
+    DragDropModule,
+    ScrollingModule
   ],
   declarations: [],
 })

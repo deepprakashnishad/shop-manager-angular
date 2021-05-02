@@ -4,6 +4,7 @@ import { SaleDetail } from './../sale-detail';
 import { Store } from './../../store/store'
 import { Price } from './../price';
 import { ProductService } from '../product.service';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-price',
@@ -35,7 +36,8 @@ export class PriceComponent implements OnInit {
 
   constructor(
     private priceService: PriceService,
-    private productService: ProductService
+    private productService: ProductService,
+    private notifier: NotifierService
   ) { }
 
   ngOnInit() {
@@ -122,6 +124,9 @@ export class PriceComponent implements OnInit {
 
   addSaleDetail(){
   	if(this.saleDetail.title !== undefined && this.saleDetail.title !== ""){
+      if(this.saleDetailList ===null || this.saleDetailList === null){
+        this.saleDetailList = [];
+      }
   		this.saleDetailList.push(this.saleDetail);
   		this.saleDetail = {qty:1, saleStartDate: (new Date()).toString(), title:"", salePrice:0.0, discount:0.0,
   		discountPercentage:0.0,
@@ -177,7 +182,7 @@ export class PriceComponent implements OnInit {
     this.productService.updateProduct(data).subscribe((result)=>{
       console.log(result);
       if(result["status"]){
-        console.log("Success")
+        this.notifier.notify("success", "Product prices updated successfully");
       }
     });
   }

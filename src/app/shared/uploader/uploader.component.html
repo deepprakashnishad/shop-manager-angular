@@ -9,8 +9,8 @@
 <div *ngFor="let file of files">
   <app-firestorage-uploader 
     [file]="file" 
-    [path]="uploadPath"
+    [path]="uploadPath+'/'+file.name"
     [displayUploadedFiles] = "displayUploadedFiles"
-    (imageUploaded)="imageUploadComplete($event)"
+    (imageUploaded)="imageUploadComplete($event, uploadPath+'/'+file.name)"
     ></app-firestorage-uploader>
 </div>

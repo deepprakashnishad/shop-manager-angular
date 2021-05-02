@@ -36,6 +36,12 @@ import { VariantSelectorComponent } from './product/variant/variant-selector/var
 import { BannerComponent } from './banner/banner.component';
 import { BannerViewComponent } from './banner/banner-view/banner-view.component';
 import { BannerFormDialogComponent } from './banner/banner-form-dialog/banner-form-dialog.component';
+import { StaticPageComponent } from './static-page/static-page.component';
+import { SidenavComponent } from './sidenav/sidenav.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { RoleComponent } from './role/role.component';
+import { PermissionComponent } from './permission/permission.component';
+import { HomeComponent } from './home/home.component';
 
 
 @NgModule({
@@ -72,7 +78,13 @@ import { BannerFormDialogComponent } from './banner/banner-form-dialog/banner-fo
     VariantSelectorComponent,
     BannerComponent,
     BannerViewComponent,
-    BannerFormDialogComponent
+    BannerFormDialogComponent,
+    StaticPageComponent,
+    SidenavComponent,
+    DashboardComponent,
+    RoleComponent,
+    PermissionComponent,
+    HomeComponent
   ],
   imports: [
     SharedModule,
@@ -83,7 +95,7 @@ import { BannerFormDialogComponent } from './banner/banner-form-dialog/banner-fo
     AddEditBrandComponent, 
     ViewBrandComponent, 
     FacetChipInputComponent,
-    FacetInputComponent
+    FacetInputComponent,
   ],
   entryComponents:[
     AddEditBrandComponent, 

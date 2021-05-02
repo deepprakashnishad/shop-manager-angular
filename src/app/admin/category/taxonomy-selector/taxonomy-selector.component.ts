@@ -1,4 +1,4 @@
-import { Component, OnInit, Input,ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, Input,ChangeDetectorRef, SimpleChanges } from '@angular/core';
 import { FlatTreeControl} from '@angular/cdk/tree';
 import {SelectionModel} from '@angular/cdk/collections';
 import { MatDialog} from '@angular/material/dialog';
@@ -21,6 +21,8 @@ export class TaxonomySelectorComponent implements OnInit {
 
 	@Input()
 	categories: Array<Category>;
+
+  @Input() selectedTaxonomies: Array<String>;
 
 	categoryTreeNode: CategoryTreeNode;
 
@@ -62,19 +64,38 @@ export class TaxonomySelectorComponent implements OnInit {
     .subscribe((categoryTreeNodes)=>{
       this.database.setInitialCategory(categoryTreeNodes);
       this.treeControl.expandAll();
-      this.toggleSelection();
     });
   }
 
   toggleSelection(): void {
-    for (let i = 0; i < this.treeControl.dataNodes.length; i++) {
-      if (this.treeControl.dataNodes[i].title == 'Pants') {
-        this.itemSelectionToggle(this.treeControl.dataNodes[i]);
-      }
-      if (this.treeControl.dataNodes[i].title == 'Women') {
-        this.itemSelectionToggle(this.treeControl.dataNodes[i]);
-      }
-    }    
+    if(this.selectedTaxonomies){
+      for (let i = 0; i < this.treeControl.dataNodes.length; i++) {
+        this.selectedTaxonomies.forEach(ele=>{
+          if (this.treeControl.dataNodes[i].ancestors == ele) {
+            this.selectItem(this.treeControl.dataNodes[i]);
+          }
+        });
+      }    
+    }
+  }
+
+  selectItem(node: CategoryFlatNode): void{
+    this.checklistSelection.select(node);
+    const descendants = this.treeControl.getDescendants(node);
+    
+    this.checklistSelection.select(...descendants);
+
+    // Force update for the parent
+    descendants.every(child =>
+      this.checklistSelection.isSelected(child)
+    );
+    this.checkAllParentsSelection(node);
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if(changes['selectedTaxonomies']){
+      this.toggleSelection();
+    }
   }
 
   /** Whether all the descendants of the node are selected. */

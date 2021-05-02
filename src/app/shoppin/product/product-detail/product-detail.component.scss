@@ -1,0 +1,66 @@
+.full-image{
+    height: auto;
+}
+@media(min-width: 768px){
+    .full-image{
+        max-width: 100%;
+    }
+}
+
+@media(max-width: 767px){
+    .full-image{
+        max-width: 50%;
+    }
+}
+
+@media(max-width: 400px){
+    .full-image{
+        max-width: 100%;
+    }
+}
+
+ul.discount-list{
+    li {
+        margin: 0;
+        padding: 18px 0 18px 24px;
+        list-style: none;
+        background-image: url("/assets/images/extras/list-icon.png");
+        background-repeat: no-repeat;
+        background-position: left center;
+        background-size: 20px;
+    }
+}
+
+.product-name{
+    font-size: large;
+    color: #888888;
+}
+
+.product-lname{
+    font-size: large;
+}
+
+.price{
+    font-size: large;
+    font-weight: bold;
+}
+
+.original-price{
+    font-size: large;
+    text-decoration: line-through;
+    color: #888888;
+}
+
+.rating-container{
+    font-size: medium;
+    font-weight: bold;
+    color: #888888;
+}
+
+.checkout-button{
+    color: white;
+    font-size: medium;
+    font-weight: bold;
+    width: 100%;
+    min-width: unset !important;
+}

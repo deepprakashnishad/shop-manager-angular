@@ -7,6 +7,7 @@ import { retry, catchError, map, tap } from 'rxjs/operators';
 import {AuthResponse} from './auth-response';
 import { Router } from '@angular/router';
 import { AuthInterceptorSkipHeader } from '../http-interceptors/auth-interceptor';
+import { NotifierService } from 'angular-notifier';
 
 const httpOptions = {
   headers: new HttpHeaders({
@@ -28,7 +29,8 @@ export class AuthenticationService {
 
   constructor(
   	private http: HttpClient,
-    private router: Router
+    private router: Router,
+    private notifier: NotifierService
   ) {
   	this.loginUrl = environment.baseurl+'/UserLogin/login';
   	this.signupUrl = environment.baseurl+'/UserLogin';
@@ -172,12 +174,16 @@ export class AuthenticationService {
   handleError<T> (operation = 'operation', result?: T) {
     return (error: any): Observable<T> => {
       // Let the app keep running by returning an empty result.
-      if(error instanceof HttpErrorResponse && error.error.code !== undefined && error.error.code === 'tokenExpired'){
+      if(error instanceof HttpErrorResponse && error.status === 403){
         this.redirectUrl = this.router.url
         this.router.navigate(['/login', {'error':[error.error.msg]}])
         localStorage.clear();
         sessionStorage.clear();
         this.isLoggedIn.next(false);
+      }else if(error instanceof HttpErrorResponse && error.status === 500){
+        this.notifier.notify("error", error.error.msg);
+        this.notifier.notify("error", "Server error. Please contact developer");
+        return throwError(error);
       }else if (error instanceof ErrorEvent) {
     		return throwError('Unable to submit request. Please check your internet connection.');
     	} else {

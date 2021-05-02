@@ -7,6 +7,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 import { Observable } from 'rxjs';
 import { switchMap, map } from 'rxjs/operators';
+import { NotifierService } from 'angular-notifier';
 
 const MismatchPasswordValidator: ValidatorFn = (fg: FormGroup): ValidationErrors | null => {
   const pass = fg.get('materialFormCardPasswordEx');
@@ -37,6 +38,7 @@ export class LoginComponent implements OnInit{
     private authService: AuthenticationService,
     public snackBar: MatSnackBar,
     private router: Router,
+    private notifier: NotifierService,
     private route: ActivatedRoute) {
     this.cardForm = fb.group({
       materialFormCardNameEx: ['', [Validators.required, Validators.minLength(4)]],
@@ -61,6 +63,7 @@ export class LoginComponent implements OnInit{
       errors.subscribe(val=>{
         if (val !== null) {
           this.errors.push(val)
+          this.notifier.notify("error", val);
         }
       });
   }
@@ -77,7 +80,6 @@ export class LoginComponent implements OnInit{
         {name: name, password: password, email: email, mobile: mobile, username: username}
         ).subscribe((authResponse) =>  {
           this.authResponse = authResponse;
-          console.log(this.authResponse);
           if (authResponse) {
             this.openSnackBar('User successfully created', 'Dismiss');
             this.storeData(this.authResponse);
@@ -85,6 +87,7 @@ export class LoginComponent implements OnInit{
             this.router.navigate(['']);
           }
         }, error => {
+          this.notifier.notify("error", error.error.msg);
             this.errors.push(error.error.raw.msg);
         });
     }
@@ -119,6 +122,7 @@ export class LoginComponent implements OnInit{
             this.router.navigate([redirectUrl]);
           }
         }, error => {
+            this.notifier.notify("error", error.error.msg);
             this.errors.push(error.error.msg);
         });
     }

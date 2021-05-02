@@ -29,21 +29,18 @@ export class BannerFormDialogComponent implements OnInit {
   ngOnInit() {
 
     this.categoryForm = this.fb.group({});
-	console.log(this.data);
   	if(this.data){
   		this.banner = this.data;
-      
-      this.title = `Edit Banner`;
+      	this.title = `Edit Banner`;
   	}else{
   		this.banner = new Banner();
-      this.title = "Add New Banner";
-	  console.log(this.banner);
+      	this.title = "Add New Banner";
   	}
 
   }
 
   uploadCompleted(event){
-	this.banner.url = event;
+	this.banner.url = event['downloadUrl'];
   }
 
   save(banner){

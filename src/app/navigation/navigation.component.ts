@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import {Router, RoutesRecognized} from '@angular/router';
 import {AuthenticationService} from '../authentication/authentication.service';
 import { Title } from '@angular/platform-browser';
+import { StaticPageService } from '../admin/static-page/static-page.service';
+import { Page } from '../admin/static-page/page';
 
 @Component({
   selector: 'app-navigation',
@@ -12,9 +14,11 @@ export class NavigationComponent implements OnInit {
 
 	isLoggedIn: boolean  = false;
 	name: String;
+	pages: Array<Page> = [];
 
   	constructor(private authenticationService: AuthenticationService,
   				private router: Router,
+				private pageService: StaticPageService,
   				private titleService: Title) { }
 
 	ngOnInit() {
@@ -31,6 +35,10 @@ export class NavigationComponent implements OnInit {
 	      	this.name = this.authenticationService.getTokenOrOtherStoredData("name");
 	      }
 	    });
+
+		this.pageService.getPages().subscribe(result=>{
+			this.pages = result;
+		})
 	}
 
 	toggleLoginStatus(isLoggedIn){

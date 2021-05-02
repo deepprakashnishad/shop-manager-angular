@@ -1,0 +1,7 @@
+<div class="floating-action-button-container" fxLayout="column" fxLayoutAlign="start end">
+  <app-cart [@openClose]="isActive ? 'open' : 'closed'"></app-cart>
+  <button mat-fab color="accent" (click)="toggleCart()">
+    <mat-icon *ngIf="!isActive">shopping_cart</mat-icon>
+    <mat-icon *ngIf="isActive">close</mat-icon>
+  </button>
+</div>

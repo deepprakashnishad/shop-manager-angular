@@ -1,5 +1,8 @@
-<li *ngFor="let banner of banners" style="list-style: none;">
-    <app-banner-view [banner]=banner (imageSelected)="openAddEditBannerDialog($event)"></app-banner-view>
+<li *ngFor="let banner of banners; let i=index;" style="list-style: none;">
+    <div>
+        <app-banner-view [banner]=banner (imageSelected)="openAddEditBannerDialog($event)"></app-banner-view>
+        <button mat-icon-button color="error" (click)="deleteBanner(banner, i)"><mat-icon>delete</mat-icon></button>
+    </div>
 </li>
 
 <button mat-raised-button (click)="openAddEditBannerDialog(null)">Add New Banner</button>

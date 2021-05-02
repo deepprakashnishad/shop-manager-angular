@@ -5,9 +5,9 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import { ProgressSpinnerComponent } from './progress-spinner/progress-spinner/progress-spinner.component';
-import { AssignRevokePermissionsComponent } from '../authentication/permission/assign-revoke-permissions/assign-revoke-permissions.component';
-import { AddEditPermissionComponent } from '../authentication/permission/add-edit-permission/add-edit-permission.component';
-import { ViewPermissionComponent } from '../authentication/permission/view-permission/view-permission.component';
+import { AssignRevokePermissionsComponent } from '../admin/permission/assign-revoke-permissions/assign-revoke-permissions.component';
+import { AddEditPermissionComponent } from '../admin/permission/add-edit-permission/add-edit-permission.component';
+import { ViewPermissionComponent } from '../admin/permission/view-permission/view-permission.component';
 import { FileUploadModule } from 'ng2-file-upload';
 import { CapitalizeFirstLetterDirective } from '../directives/capitalize-first-letter.directive';
 import { CapitalizeDirective } from '../directives/capitalize.directive';
@@ -18,6 +18,9 @@ import { FirestorageUploaderComponent } from './firestorage-uploader/firestorage
 import { UploaderComponent } from './uploader/uploader.component';
 import { DropzoneDirective } from './uploader/dropzone.directive';
 import { NotifierModule } from 'angular-notifier';
+import { AddressCardComponent } from './address/address-card/address-card.component';
+import { AddEditAddressComponent } from './address/add-edit-address/add-edit-address.component';
+import { AddressComponent } from './address/address.component';
 
 @NgModule({
   declarations: [
@@ -34,6 +37,10 @@ import { NotifierModule } from 'angular-notifier';
     SafeUrlPipe,
     FirestorageUploaderComponent,
     UploaderComponent,
+    AddressCardComponent,
+    AddEditAddressComponent,
+    AddressCardComponent,
+    AddressComponent
   ],
   imports: [
     CommonModule,
@@ -61,9 +68,11 @@ import { NotifierModule } from 'angular-notifier';
   	SafeHtmlPipe,
   	SafeUrlPipe,
     FirestorageUploaderComponent,
-    UploaderComponent
+    UploaderComponent,
+    AddressComponent,
+    AddressCardComponent
   ],
-  entryComponents:[AddEditPermissionComponent, ConfirmDialogComponent],
+  entryComponents:[AddEditPermissionComponent, ConfirmDialogComponent, AddEditAddressComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class SharedModule { }

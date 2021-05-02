@@ -1,1 +1,5 @@
-<img class="mouse-hand" (click)="imageClicked()" [src]="banner.url" height="400vh" width="800vw">
+<div fxLayout>
+    <div *ngIf="banner.bannerType=='right_image'" [innerHTML]="banner.bannerText"></div>
+    <img class="mouse-hand" (click)="imageClicked()" [src]="banner.url" height="400vh" width="800vw">
+    <div *ngIf="banner.bannerType=='left_image'" [innerHTML]="banner.bannerText"></div>
+</div>

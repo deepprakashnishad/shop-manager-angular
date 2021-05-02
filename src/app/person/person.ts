@@ -1,5 +1,5 @@
-import {Role} from './../authentication/role/role';
-import {Permission} from './../authentication/permission/permission';
+import {Role} from './../admin/role/role';
+import {Permission} from '../admin/permission/permission';
 
 export class Person{
 	id: string;

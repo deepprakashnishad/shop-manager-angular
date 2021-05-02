@@ -3,28 +3,163 @@ import { Routes, RouterModule,PreloadAllModules } from '@angular/router';
 import {AuthGuardService} from './authentication/auth-guard.service';
 import {CanDeactivateGuardService} from './authentication/can-deactivate-guard.service';
 import {AppComponent} from './app.component';
-import {DashboardComponent} from './dashboard/dashboard.component';
-import {HomeComponent} from './home/home.component';
+import { HomeComponent } from './shoppin/home/home.component';
+import { ProductDetailComponent } from './shoppin/product/product-detail/product-detail.component';
+import { BannerComponent } from './admin/banner/banner.component';
+import { BrandComponent } from './admin/brand/brand.component';
+import { CategoryComponent } from './admin/category/category.component';
+import { DashboardComponent } from './admin/dashboard/dashboard.component';
+import { FacetComponent } from './admin/facet/facet.component';
+import { PermissionComponent } from './admin/permission/permission.component';
+import { CreateProductComponent } from './admin/product/create-product/create-product.component';
+import { ProductListComponent } from './admin/product/product-list/product-list.component';
+import { RoleComponent } from './admin/role/role.component';
+import { StoreComponent } from './admin/store/store.component';
+import { ProductComponent } from './admin/product/product.component';
+import { SidenavComponent } from './admin/sidenav/sidenav.component';
+import { StaticPageComponent } from './static-page/static-page.component';
+import { DeliveryComponent } from './shoppin/delivery/delivery.component';
+// import {HomeComponent} from './shoppin/home/home.component';
 
 const routes: Routes = [
-	{
+	/* {
 		path: '', 
 		component: HomeComponent,
 		canActivate: [AuthGuardService], 
     	canDeactivate:[CanDeactivateGuardService],
 		data: { title: 'Home', permissions: []}
-	},	
+	},	 */
+
+	/* {path: '', loadChildren: './shoppin/shoppin.module#ShoppinModule', canLoad: [],
+		data:{title: 'Everything Satvik', resources: []}}, */
 
 	{
-		path: 'dashboard', 
-		component: DashboardComponent,
-		canActivate: [AuthGuardService], 
-    	canDeactivate:[CanDeactivateGuardService],
-		data: { title: 'Dashboard', permissions: []}
-	},	
+		path: '', 
+		component: HomeComponent,
+		data: { title: 'Home', permissions: []}
+	},
+	{
+		path: 'product/:id', 
+		component: ProductDetailComponent,
+		data: { title: 'Product Detail', permissions: []}
+	},
+	{
+		path: 'static-page/:id',
+		component: StaticPageComponent,
+		data: { title: "Order Review" }
+	},
+	{
+		path: 'delivery-page',
+		component: DeliveryComponent,
+		data: { title: "Delivery" }
+	},
 
-	{path: 'person', loadChildren: './person/person.module#PersonModule', canLoad: [AuthGuardService],
-		data:{title: 'Person', resources: ['CREATE_PERSON', 'UPDATE_PERSON', 'DELETE_PERSON']}},
+	/* {
+		path: 'admin', 
+		component: SidenavComponent,
+		canActivate: [AuthGuardService], 
+		canDeactivate:[CanDeactivateGuardService],
+		data: { title: 'Admin', permissions: ['SHOP_EDITOR']},
+		children: [
+			{
+				path: '', 
+				component: DashboardComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Brands', permissions: ['SHOP_EDITOR','CREATE_BRAND', 'UPDATE_BRAND', 'DELETE_BRAND']},
+			},
+			
+			{
+				path: 'brand', 
+				component: BrandComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Brands', permissions: ['SHOP_EDITOR','CREATE_BRAND', 'UPDATE_BRAND', 'DELETE_BRAND']}
+			},
+		
+			{
+				path: 'facet', 
+				component: FacetComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Attributes', permissions: ['SHOP_EDITOR','CREATE_FACET', 'UPDATE_FACET', 'DELETE_FACET']}
+			},
+		
+			{
+				path: 'store', 
+				component: StoreComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Store', permissions: ['CREATE_STORE', 'UPDATE_STORE', 'DELETE_STORE']}
+			},	
+		
+			{
+				path: 'category',
+				component: CategoryComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Category', permissions: ['SHOP_EDITOR','CREATE_CATEGORY', 'UPDATE_CATEGORY', 'DELETE_CATEGORY']}		
+			},
+			{
+				path: 'banner',
+				component: BannerComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Banner', permissions: ['SHOP_EDITOR']}		
+			},
+			{
+				path: 'static-pages',
+				component: StaticPageComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Static Pages', permissions: ['SHOP_EDITOR']}		
+			},
+			{
+				path: 'product',
+				component: ProductComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'product', permissions: ['SHOP_EDITOR', 'CREATE_PRODUCT', 'UPDATE_PRODUCT', 'DELETE_PRODUCT']},				
+				children:[
+					{
+						path: '',
+						component: ProductListComponent
+					},
+					{
+						path: 'add',
+						component: CreateProductComponent
+					},
+					{
+						path: 'edit/:id',
+						component: CreateProductComponent
+					},
+					{
+						path: 'view/:id',
+						component: ProductDetailComponent
+					},
+				]
+			},
+			{
+				path: 'permission', 
+				component: PermissionComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Permission', permissions: []}
+			},	
+		
+			{
+				path: 'role', 
+				component: RoleComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Role', permissions: []}
+			},
+		
+		]
+	}, */
+	
+	/* {path: 'person', loadChildren: './person/person.module#PersonModule', canLoad: [AuthGuardService],
+		data:{title: 'Person', resources: ['CREATE_PERSON', 'UPDATE_PERSON', 'DELETE_PERSON']}}, */
 
 	{path: 'admin', loadChildren: './admin/admin.module#AdminModule', canLoad: [AuthGuardService],
 		data:{title: 'Admin', resources: []}},
@@ -33,7 +168,6 @@ const routes: Routes = [
 @NgModule({
   imports: [RouterModule.forRoot(routes,{
   	enableTracing: false,
-  	preloadingStrategy: PreloadAllModules
   })],
   exports: [RouterModule],
 })

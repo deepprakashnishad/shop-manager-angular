@@ -15,17 +15,29 @@
 		<button mat-raised-button color="primary" (click)="createProduct()">Save</button>
 	</mat-step>
 	<mat-step label="Images" optional="true">
-		<app-uploader [uploadPath]="'products/{{product.id}}/'" (imageUploaded)="uploadCompleted($event)"></app-uploader> 
-		<li *ngFor="let image of product?.assets?.imgs" style="list-style: none;">
+		<app-uploader [uploadPath]="uploadPath" (imageUploaded)="uploadCompleted($event)"></app-uploader> 
+		<div class="cdk-virtual-scroll-data-source-example" *ngIf="product?.assets?.imgs.length>0">
+			<cdk-virtual-scroll-viewport orientation="horizontal" itemSize="5" class="example-viewport">
+				<div *cdkVirtualFor="let image of product?.assets?.imgs; let i = index">
+					<mat-card>
+						<mat-card-content fxLayout="column" fxLayoutAlign="center center">
+							<img [src]="image['downloadUrl']" height="150px" width="150px"/>
+							<button mat-icon-button color="error" (click)="deleteImage(image, i)"><mat-icon>delete</mat-icon></button>
+						</mat-card-content>
+					</mat-card>
+				</div>
+			</cdk-virtual-scroll-viewport>
+		</div>
+		<!-- <li *ngFor="let image of product?.assets?.imgs" style="list-style: none;">
 			<img [src]="image" height="200vh" width="200vh"/>
-		</li>
+		</li> -->
 		<button mat-raised-button color="primary" matStepperPrevious>Previous</button>
 		<button mat-raised-button color="primary" (click)="updateProduct()">Save</button>
 		<button mat-raised-button color="primary" matStepperNext>Next</button>
 	</mat-step>
 	<mat-step label="Taxonomy" optional="true">
 		<div fxLayout="row">
-			<app-taxonomy-selector></app-taxonomy-selector>
+			<app-taxonomy-selector [selectedTaxonomies]="product.taxonomies"></app-taxonomy-selector>
 			<mat-list>
 				<mat-list-item *ngFor="let taxonomy of product.taxonomies">
 					{{taxonomy}}

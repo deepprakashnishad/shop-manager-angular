@@ -4,8 +4,8 @@ import {AuthGuardService} from './../auth-guard.service';
 import {CanDeactivateGuardService} from '../can-deactivate-guard.service';
 
 import {LoginComponent} from '../login/login.component';
-import {PermissionComponent} from '../permission/permission.component';
-import {RoleComponent} from '../role/role.component';
+// import {PermissionComponent} from '../../admin/permission/permission.component';
+// import {RoleComponent} from '../role/role.component';
 
 const routes: Routes = [
 	{
@@ -14,7 +14,7 @@ const routes: Routes = [
 		data: { title: 'Login/Signup'}
 	},	
 
-	{
+	/* {
 		path: 'permission', 
 		component: PermissionComponent,
 		canActivate: [AuthGuardService], 
@@ -28,7 +28,7 @@ const routes: Routes = [
 		canActivate: [AuthGuardService], 
     	canDeactivate:[CanDeactivateGuardService],
 		data: { title: 'Role', permissions: []}
-	},	
+	},	 */
 ];
 
 @NgModule({

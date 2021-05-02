@@ -4,9 +4,9 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 import { Person } from './../person';
-import { Role } from './../../authentication/role/role';
+import { Role } from './../../admin/role/role';
 import { PersonService } from './../person.service';
-import { RoleService } from './../../authentication/role/role.service';
+import { RoleService } from './../../admin/role/role.service';
 
 @Component({
   selector: 'app-person-add-edit.component',

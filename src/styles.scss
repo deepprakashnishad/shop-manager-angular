@@ -1,5 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
-@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import '@angular/material/theming';
+// @import '@angular/material/prebuilt-themes/pink-bluegrey.css';
+@import "~angular-notifier/styles.scss";
+@include mat-core();
 
 html, body{
 	height:100%;
@@ -8,6 +11,26 @@ html, body{
 	min-height: 100%;
 	overflow-x:hidden; 
 }
+
+
+$candy-app-primary: mat-palette($mat-amber);
+$candy-app-accent:  mat-palette($mat-indigo, A400, A200, A700);
+
+// The warn palette is optional (defaults to red).
+$candy-app-warn:    mat-palette($mat-red);
+
+// Create the theme object. A theme consists of configurations for individual
+// theming systems such as `color` or `typography`.
+$candy-app-theme: mat-light-theme((
+  color: (
+    primary: $candy-app-primary,
+    accent: $candy-app-accent,
+    warn: $candy-app-warn,  
+  )
+));
+
+
+@include angular-material-theme($candy-app-theme);
 
 @-webkit-keyframes fadeout {
 	0% {opacity: 1;}
@@ -82,4 +105,22 @@ mat-form-field{
   
   progress::-webkit-progress-value {
     transition: width 0.1s ease;
+  }
+
+  .full-width{
+    width: 100%;
+  }
+
+  .center{
+    text-align: center;
+  }
+
+  .title{
+    font-weight: bold;
+    font-size: large;
+  }
+
+  .secondary-title{
+    color: green;
+    font-weight: bold;
   }

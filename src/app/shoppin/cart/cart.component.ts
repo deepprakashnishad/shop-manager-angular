@@ -1,0 +1,55 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { NotifierService } from 'angular-notifier';
+import { CartItem } from './cart';
+import { CartService } from './cart.service';
+
+@Component({
+  selector: 'app-cart',
+  templateUrl: './cart.component.html',
+  styleUrls: ['./cart.component.scss']
+})
+export class CartComponent implements OnInit {
+
+  @Input("isEditable") isEditable: boolean = true;
+  @Input("displayActionButton") displayActionButton: boolean = true;
+  @Input("buttonText") buttonText: string = "Checkout";
+  @Input("buttonRoute") buttonRoute: Array<string> = ["order-review"];
+  @Input("buttonIcon") buttonIcon: string = "point_of_sale";
+  cart: Array<CartItem>;
+  totalAmount: number;
+  displayedColumns: string[] = ['position', 'name', 'unitPrice', 'qty',  'subTotal', 'action'];
+  tableFooterColumns: string[] = ['title', 'total'];
+
+  constructor(
+    private cartService: CartService,
+    private notifier: NotifierService
+  ) { }
+
+  ngOnInit() {
+    this.cartService.changes.subscribe(result=>{
+      if(result['key']==="cart"){
+        this.cart = result['value'];
+      }
+    });
+    this.cart = this.cartService.getCartFromStorage();
+  }
+
+  updateQuantity(element, qty){
+    this.cartService.updateCart(element.product, qty).subscribe(result=>{
+      if(result){
+        this.notifier.notify("success", "Cart updated successfully");
+      }else{
+        this.notifier.notify("success", "Cart updated successfully");
+      }
+    });
+  }
+
+  getTotalCost(){
+    return this.cartService.getTotalAmount();
+  }
+
+  getTotalSavings(){
+    return this.cartService.getTotalSavings();
+  }
+
+}

@@ -1,0 +1,31 @@
+mat-card-content{
+    padding: 0px 8px;
+    min-height: 295px;
+    max-height: fit-content;
+}
+
+.title{
+    font-weight:bold;
+}
+
+.discount{
+    color: dimgray;
+}
+
+.qty-controller{
+    border: 1px solid;
+    border-radius: 5px;
+    border-color: goldenrod;
+    text-align: center;
+}
+
+.price{
+    font-size: medium;
+    font-weight: bold;
+}
+
+.original-price{
+    font-size: medium;
+    text-decoration: line-through;
+    color: #888888;
+}

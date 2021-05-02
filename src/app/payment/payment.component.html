@@ -1,0 +1,21 @@
+<div class="radio-button-container" fxLayout="row" fxLayoutAlign="space-between center" fxFlex="10%">
+  <mat-radio-group 
+    aria-label="Select an option" 
+    fxFlexAlign="end"
+    fxLayout="row" 
+    fxLayout.xs="column" 
+    fxLayoutGap="50px"
+    fxLayoutGap.xs="20px"
+    fxLayoutAlign="center start"
+    fxLayoutAlign.xs="start start"
+    [(ngModel)]="modeOfPayment">
+    <mat-radio-button value="online">Online Payment</mat-radio-button>
+    <mat-radio-button value="cod">Cash on delivery</mat-radio-button>
+  </mat-radio-group>
+  <div *ngIf="modeOfPayment==='cod'">
+    <button mat-raised-button color="accent" (click)="placeOrder()">Place Order</button>
+  </div>
+  <div *ngIf="modeOfPayment==='online'">
+    <h4>Different options for online payment will come here.</h4>
+  </div>
+</div>
