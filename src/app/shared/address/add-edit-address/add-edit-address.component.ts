@@ -26,7 +26,6 @@ export class AddEditAddressComponent implements OnInit {
   ngOnInit() {
     if(this.data && this.data!==null){
       this.address = this.data;
-      console.log(this.address);
     }
 
     this.addressForm = this.fb.group({

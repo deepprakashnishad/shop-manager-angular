@@ -1,0 +1,19 @@
+<mat-card>
+  <mat-card-content>
+    <div fxLayout>
+      <div fxFlex="20" [ngStyle]="{'background-color': section.backgroundColor}" fxLayout fxLayoutAlign="center center">
+        <span [innerHTML]="section.text"></span>
+      </div>
+      <div fxFlex="stretch" class="cdk-virtual-scroll-data-source-example">
+        <cdk-virtual-scroll-viewport orientation="horizontal" itemSize="200" class="example-viewport">
+          <div class="item-card" *cdkVirtualFor="let prod of products; let i=index;">
+            <app-prod-card [product]=prod></app-prod-card>
+          </div>
+        </cdk-virtual-scroll-viewport>
+      </div>
+      <div fxFlexAlign="center">
+        <button mat-raised-button (click)="navigateToProductGrid()">View All <mat-icon>east</mat-icon></button>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

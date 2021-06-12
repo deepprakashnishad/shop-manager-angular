@@ -23,7 +23,6 @@ export class RatingSummaryComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(changes)
     if(changes['ratings'] && changes.ratings?.currentValue?.length>0){
       this.ratings = changes['ratings']['currentValue'];
       this.totalRatingCount = this.ratings.length;
@@ -33,7 +32,6 @@ export class RatingSummaryComponent implements OnInit {
   }
 
   ratingDone(event){
-    console.log(event);
   }
 
 }

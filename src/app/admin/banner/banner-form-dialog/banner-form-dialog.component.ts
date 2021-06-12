@@ -18,6 +18,7 @@ export class BannerFormDialogComponent implements OnInit {
 	mForm: FormGroup;
 	urlControl: FormControl = new FormControl();
 	indexControl: FormControl = new FormControl();
+	nameControl: FormControl = new FormControl();
 
   constructor(
     private bannerService: BannerService,

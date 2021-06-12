@@ -19,10 +19,22 @@ export class OrderService {
      this.orderUrl = environment.baseurl+'/order';
   }
 
-  get(forType): Observable<Array<Order>> {
+  get(): Observable<Array<Order>> {
   	return this.http.get<Order>(`${this.orderUrl}`)
   		.pipe(
-  			catchError(this.handleError('Get Token', null)));
+  			catchError(this.handleError('Get order list', null)));
+  }
+
+  list(statuses, pageSize=50, offset=0): Observable<Array<Order>> {
+  	return this.http.get<Order>(`${this.orderUrl}/list?statuses=${statuses}&pageSize=${pageSize}&offset=${offset}`)
+  		.pipe(
+  			catchError(this.handleError('Get order list', null)));
+  }
+
+  getOrderDetail(id): Observable<Order> {
+  	return this.http.get<Order>(`${this.orderUrl}/detail?orderId=${id}`)
+  		.pipe(
+  			catchError(this.handleError('Get order detail', null)));
   }
 
   add(order): Observable<Order> {
@@ -33,6 +45,13 @@ export class OrderService {
 
   update(order): Observable<Order> {
     return this.http.put<Order>(this.orderUrl, order)
+      .pipe(
+        catchError(this.handleError('Update Order', null))
+      )
+  }
+
+  updateStatus(order): Observable<Order> {
+    return this.http.put<Order>(`${this.orderUrl}/updateStatus`, order)
       .pipe(
         catchError(this.handleError('Update Order', null))
       )

@@ -1,8 +1,11 @@
 <app-category-bar></app-category-bar>    
-<div class="carousel-container">
-    <mat-carousel [timings]="5" [hideArrows]="true" [hideIndicators]="true" [loop]="true" [slides]=2>
+<div class="carousel-container" *ngIf="banners.length>0">
+    <mat-carousel [proportion]="30" [timings]="5" [hideArrows]="true" [hideIndicators]="true" [loop]="true" [slides]=2>
         <mat-carousel-slide *ngFor="let banner of banners" [image]=banner.url></mat-carousel-slide>
     </mat-carousel>
+</div>
+<div fxLayout="column" fxLayoutGap="25px">
+    <app-view-section *ngFor="let section of sections" [section]="section"></app-view-section>
 </div>
 <app-prod-horizontal-list></app-prod-horizontal-list>
 <app-cart-floating-button></app-cart-floating-button>

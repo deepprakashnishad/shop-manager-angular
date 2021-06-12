@@ -3,9 +3,12 @@ import { Routes, RouterModule, PreloadAllModules } from '@angular/router';
 import { AuthGuardService } from '../authentication/auth-guard.service';
 import { CanDeactivateGuardService } from '../authentication/can-deactivate-guard.service';
 import { HomeComponent } from './home/home.component';
-import { OrderReviewComponent } from './order-review/order-review.component';
+import { OrderDetailComponent } from './order/order-detail/order-detail.component';
+import { OrderListComponent } from './order/order-list/order-list.component';
+import { OrderReviewComponent } from './order/order-review/order-review.component';
 import { PaymentPageComponent } from './payment-page/payment-page.component';
 import { ProductDetailComponent } from './product/product-detail/product-detail.component';
+import { ProductListComponent } from './product/product-list/product-list.component';
 
 const routes: Routes = [
 	{
@@ -14,9 +17,28 @@ const routes: Routes = [
 		data: { title: 'Home', permissions: []}
 	},
 	{
+		path: 'product-list', 
+		component: ProductListComponent,
+		data: { title: 'Products', permissions: []}
+	},
+	{
 		path: 'product/:id', 
 		component: ProductDetailComponent,
 		data: { title: 'Product Detail', permissions: []}
+	},
+	{
+		path: 'order-detail/:id', 
+		component:OrderDetailComponent,
+		canActivate: [AuthGuardService], 
+		canDeactivate:[CanDeactivateGuardService],
+		data: { title: 'Order Review', isLoggedIn: true, loginErrorMessage:"Please login to checkout", permissions: []}
+	},
+	{
+		path: 'order-list', 
+		component: OrderListComponent,
+		canActivate: [AuthGuardService], 
+		canDeactivate:[CanDeactivateGuardService],
+		data: { title: 'Order Review', isLoggedIn: true, loginErrorMessage:"Please login to checkout", permissions: []}
 	},
 	{
 		path: 'order-review', 

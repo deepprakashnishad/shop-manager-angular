@@ -11,22 +11,24 @@ import { retry, catchError } from 'rxjs/operators';
 export class PersonService {
 
 	PersonUrl: string;
+  UserLoginUrl: string;
 
   	constructor(
   	private http: HttpClient,
   ) {
      this.PersonUrl = environment.baseurl+'/Person';
+     this.UserLoginUrl = environment.baseurl+'/UserLogin';
      console.log(this.PersonUrl);
   }
 
-  get(): Observable<Array<Person>> {
+  get(limit, offset): Observable<Array<Person>> {
   	return this.http.get<Person>(this.PersonUrl)
   		.pipe(
   			catchError(this.handleError('Get Token', null)));
   }
 
-  fetchFilteredPersonList(strQuery: any): Observable<Array<Person>> {
-    let mUrl = this.PersonUrl+'/get?strQuery='+strQuery;
+  fetchFilteredPersonList(strQuery: any, limit: number, offset: number): Observable<Array<Person>> {
+    let mUrl = `${this.PersonUrl}/get?strQuery=${strQuery}&limit=${limit}&offset=${offset}`;
     console.log(mUrl);
   	return this.http.get<Person>(mUrl)
   		.pipe(
@@ -43,6 +45,13 @@ export class PersonService {
     return this.http.put<Person>(this.PersonUrl, Person)
       .pipe(
         catchError(this.handleError('Update Person', null))
+      )
+  }
+
+  resetPassword(personId: string, password: string): Observable<Person> {
+    return this.http.put<Person>(`${this.UserLoginUrl}/resetUserPasswordByAdmin`, {"personId": personId, "password": password})
+      .pipe(
+        catchError(this.handleError('Reset Password', null))
       )
   }
 

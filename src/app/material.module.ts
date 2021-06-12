@@ -1,4 +1,5 @@
 import {CdkTableModule} from '@angular/cdk/table';
+import {ClipboardModule} from '@angular/cdk/clipboard';
 import {CdkTreeModule} from '@angular/cdk/tree';
 import {DragDropModule} from '@angular/cdk/drag-drop';
 import { ModuleWithProviders, NgModule} from "@angular/core";
@@ -79,7 +80,8 @@ import {ScrollingModule} from '@angular/cdk/scrolling';
     MatNativeDateModule,
     MatBottomSheetModule,
     MatDividerModule,
-    ScrollingModule
+    ScrollingModule,
+    ClipboardModule
   ],
   exports: [
     CdkTableModule,
@@ -120,7 +122,8 @@ import {ScrollingModule} from '@angular/cdk/scrolling';
     MatTooltipModule,
     MatTreeModule,
     DragDropModule,
-    ScrollingModule
+    ScrollingModule,
+    ClipboardModule
   ],
   declarations: [],
 })

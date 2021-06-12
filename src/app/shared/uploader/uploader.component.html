@@ -4,6 +4,11 @@
      (dropped)="onDrop($event)"
      [class.hovering]="isHovering">
      <h3>Drag and Drop a File</h3>
+     <input type="file" style="display: none" #fileInput accept="image/*" multiple (change)="onChangeFileInput()" />
+    <button mat-raised-button color="primary" class="file-select-button" (click)="onClickFileInputButton()">
+      <mat-icon>attach_file</mat-icon>
+      Select File
+    </button>
 </div>
 <h3>Uploads</h3>
 <div *ngFor="let file of files">

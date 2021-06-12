@@ -8,6 +8,7 @@ import { AuthenticationService } from './../../../authentication/authentication.
 import { FileUploader, FileSelectDirective, FileItem } from 'ng2-file-upload/ng2-file-upload';
 import { Category } from './../category';
 import { Facet } from './../../facet/facet';
+import { NotifierService } from 'angular-notifier';
 
 
 @Component({
@@ -32,6 +33,7 @@ export class AddEditCategoryComponent implements OnInit {
   	private fb: FormBuilder,
   	public dialogRef: MatDialogRef<AddEditCategoryComponent>,
     private authenticationService: AuthenticationService,
+    private notifier: NotifierService,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) { }
 
@@ -61,7 +63,7 @@ export class AddEditCategoryComponent implements OnInit {
   		.subscribe((category)=>{
   			this.dialogRef.close({success:true, category, msg: `${category.title} category created successfully`});
   		}, (err)=>{
-        alert(err.error.msg);
+        this.notifier.notify("error", err.error.msg);
       });
   	}else{
       category.childrens = this.categoryInput.categories;

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CartService } from '../cart/cart.service';
+import { CartService } from '../../cart/cart.service';
 
 @Component({
   selector: 'app-order-review',
@@ -13,7 +13,6 @@ export class OrderReviewComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    console.log("About to execute");
     this.cartService.syncCart().subscribe(result=>{
       this.cartService.replaceCart(result);
       /* result.forEach(element => {

@@ -17,10 +17,17 @@ import { RatingSummaryComponent } from './rating/rating-summary/rating-summary.c
 import { RatingButtonComponent } from './rating/rating-button/rating-button.component';
 import { CreateRatingComponent } from './rating/create-rating/create-rating.component';
 import { AddToCartButtonComponent } from './cart/add-to-cart-button/add-to-cart-button.component';
-import { OrderReviewComponent } from './order-review/order-review.component';
+import { OrderReviewComponent } from './order/order-review/order-review.component';
 import { DeliveryComponent } from './delivery/delivery.component';
 import { PaymentModule } from '../payment/payment.module';
 import { PaymentPageComponent } from './payment-page/payment-page.component';
+import { Browser } from 'protractor';
+import { BrowserModule } from '@angular/platform-browser';
+import { OrderListComponent } from './order/order-list/order-list.component';
+import { OrderDetailComponent } from './order/order-detail/order-detail.component';
+import { TrackerViewComponent } from './delivery/tracker-view/tracker-view.component';
+import { ViewSectionComponent } from './view-section/view-section.component';
+import { ProductListComponent } from './product/product-list/product-list.component';
 
 @NgModule({
   declarations: [
@@ -40,15 +47,20 @@ import { PaymentPageComponent } from './payment-page/payment-page.component';
     AddToCartButtonComponent,
     OrderReviewComponent,
     DeliveryComponent,
-    PaymentPageComponent
+    PaymentPageComponent,
+    OrderListComponent,
+    OrderDetailComponent,
+    TrackerViewComponent,
+    ViewSectionComponent,
+    ProductListComponent
   ],
   imports: [
-    CommonModule,
     SharedModule,
     MatCarouselModule,
     ShoppinRoutingModule,
     PaymentModule
   ],
+  exports: [CategoryBarComponent],
   entryComponents:[CreateRatingComponent]
 })
 export class ShoppinModule { }

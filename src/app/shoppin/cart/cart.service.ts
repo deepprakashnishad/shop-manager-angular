@@ -125,6 +125,10 @@ export class CartService implements OnDestroy {
     this.onSubject.next({key: "cart", value: cartItems});
   }
 
+  deleteLocalCart(){
+    localStorage.removeItem("cart");
+  }
+
   updateLocalCart(product: Product, qty){
     var cart = JSON.parse(localStorage.getItem("cart"));
     var FOUND_FLAG = false
@@ -152,28 +156,25 @@ export class CartService implements OnDestroy {
 
   syncCart(){
     var cartItems: Array<CartItem> = JSON.parse(localStorage.getItem("cart"));
-    var cart = cartItems.map(item=>{
-      return {id: item.id, product: item.product.id, qty: item.qty};
-    });
-    return this.http.put<any>(
-      this.url+"/syncCart", cart)
-      .pipe(
-        catchError(this.handleError('Sync cart', null))
-      );
-    
+    if(cartItems!==null && cartItems.length>0){
+      var cart = cartItems.map(item=>{
+        return {id: item.id, product: item.product.id, qty: item.qty};
+      });
+      return this.http.put<any>(
+        this.url+"/syncCart", cart)
+        .pipe(
+          catchError(this.handleError('Sync cart', null))
+        );
+    }
   }
 
   getCart(){
-    if(this.authService.isLoggedIn.getValue()){
-      return this.http.get<any>(
-        this.url)
-        .pipe(
-          retry(2),
-          catchError(this.handleError('Cart retrieval', null))
-        );
-    }else{
-      return this.getLocalCart();
-    }
+    return this.http.get<any>(
+      this.url)
+      .pipe(
+        retry(2),
+        catchError(this.handleError('Cart retrieval', null))
+      );
   }
 
   getCartFromStorage(){

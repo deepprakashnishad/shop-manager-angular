@@ -14,6 +14,9 @@ export const environment = {
     messagingSenderId: "304321786294",
     appId: "1:304321786294:web:4a9435e17154a1da019117",
     measurementId: "G-H2ZHX2GTFD"
+  },
+  razorpay: {
+    keyId: "rzp_test_b7LBMUxa5MhnOu"
   }
 };
 

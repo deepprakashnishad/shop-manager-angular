@@ -43,7 +43,7 @@ export class AddressComponent implements OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     if(changes['fulfillmentType'] && changes['fulfillmentType']['currentValue']){
       if(changes['fulfillmentType']['currentValue']==="self_pick"){
-        this.forType = "Pickup_point";
+        this.forType = "self_pick";
       }else{
         this.forType = "Person";
       }
@@ -56,6 +56,9 @@ export class AddressComponent implements OnInit {
     const dialogRef = this.dialog.open(
       AddEditAddressComponent,
       {
+        data:{
+          "forType": this.fulfillmentType
+        },
         height: "80%",
         width: "80%"
       }

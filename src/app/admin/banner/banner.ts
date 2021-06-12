@@ -1,5 +1,6 @@
 export class Banner{
     id: string;
+    name: string;
     url: string;
     uploadPath; string;
     link: string;

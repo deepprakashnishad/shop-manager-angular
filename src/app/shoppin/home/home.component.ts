@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { Section } from 'src/app/admin/shoppin/section-editor/section';
+import { SectionService } from 'src/app/admin/shoppin/section-editor/section.service';
 import { Banner } from '../../admin/banner/banner';
 import { BannerService } from '../../admin/banner/banner.service';
 
@@ -10,6 +12,7 @@ import { BannerService } from '../../admin/banner/banner.service';
 export class HomeComponent implements OnInit {
 
 	banners: Array<Banner> = [];
+	sections: Array<Section> = [];
 
 	routeList = [
 	    {path: '/admin/product', title: 'Product', permissions:[]},
@@ -25,13 +28,18 @@ export class HomeComponent implements OnInit {
 	];
 
   constructor(
-	  private bannerService: BannerService
+	  private bannerService: BannerService,
+	  private sectionService: SectionService
   ) {
    }
 
   ngOnInit() {
 	this.bannerService.getBanners().subscribe(result=>{
 		this.banners = result;
+	});
+
+	this.sectionService.getSections("status=Active").subscribe(result=>{
+		this.sections = result;
 	});
   }
 

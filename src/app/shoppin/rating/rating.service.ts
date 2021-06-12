@@ -16,7 +16,6 @@ export class RatingService {
   	private http: HttpClient,
   ) {
      this.ratingUrl = environment.baseurl+'/rating';
-     console.log(this.ratingUrl);
   }
 
   get(): Observable<Array<Rating>> {

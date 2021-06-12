@@ -7,6 +7,7 @@ import { BehaviorSubject, Observable, of as observableOf } from 'rxjs';
 import {CategoryService } from './../category.service';
 import {Category} from './../category';
 import {CategoryTreeDatabase} from './../CategoryTreeDatabase';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-category-tree-node',
@@ -29,6 +30,7 @@ export class CategoryTreeNodeComponent implements OnInit {
 	public dialogRef: MatDialogRef<CategoryTreeNodeComponent>,
     private database: CategoryTreeDatabase,
     private categoryService: CategoryService,
+	private notifier: NotifierService,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) { 
     if(data.node!==null && data.node!==undefined && data.mode === 'add'){
@@ -82,7 +84,7 @@ export class CategoryTreeNodeComponent implements OnInit {
 		  	.subscribe((response)=>{
 		  		this.dialogRef.close({success:true, mode: this.data.mode, node: response.node, parent: response.parent, msg: `${response.node.title} category added to tree successfully`});
 		  	}, (err)=>{
-		  		alert(err);
+		  		this.notifier.notify("error", err);
 		  	});
 		}else{
 			var updatedNode = this.data.node;

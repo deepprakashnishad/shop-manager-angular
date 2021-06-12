@@ -38,9 +38,8 @@ export class BannerComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe((result) => {
       if(result.success){
+        this.notifierService.notify("success", "Banner created successfully");
         this.banners.push(result.banner);
-        
-        
       }
     });
   }

@@ -1,0 +1,21 @@
+<div class="container" fxLayout>
+  <div fxFlex="50%">
+    <mat-vertical-stepper [linear]="true" #stepper>
+      <mat-step *ngFor="let step of steps">
+        <ng-template matStepLabel>{{step}}</ng-template>
+      </mat-step>
+    </mat-vertical-stepper>
+  </div>
+  <div fxFlex="50%">
+    <div class="title">
+      <ng-container *ngIf="fulfillment?.fulfillmentType==='delivery'; else elseTemplate">
+        Recipient Address
+      </ng-container>
+      <ng-template #elseTemplate>
+        Pick up point
+      </ng-template>
+      
+    </div>
+    <app-address-card *ngIf="fulfillment?.address" [address]="fulfillment?.address" [isEditable]=false></app-address-card>
+  </div>
+</div>

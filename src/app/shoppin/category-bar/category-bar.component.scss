@@ -11,3 +11,19 @@
   button.department{
     font-weight: bold;
   }
+
+  .sidebar{
+    background-color: white;
+    position: absolute;
+    right: 0;
+    width: fit-content;
+    height: 100%;
+    padding: 5%;
+    z-index: 100;
+    overflow: auto;
+  
+    button{
+      text-align: left;
+      padding: 0;
+    }
+  }

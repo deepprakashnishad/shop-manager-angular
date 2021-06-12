@@ -1,4 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, NgZone, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { NotifierService } from 'angular-notifier';
+import { environment } from 'src/environments/environment';
+import { AuthenticationService } from '../authentication/authentication.service';
+import { CartService } from '../shoppin/cart/cart.service';
+import { OrderService } from '../shoppin/order/order.service';
+import { Payment } from './payment';
+import { PaymentService } from './payment.service';
+
+declare var Razorpay: any;
 
 @Component({
   selector: 'app-payment',
@@ -7,15 +17,125 @@ import { Component, OnInit } from '@angular/core';
 })
 export class PaymentComponent implements OnInit {
 
-  modeOfPayment: string = "online";
+  readonly razorpay: string = "RAZORPAY";
+  readonly paytm: string = "PAYTM";
 
-  constructor() { }
+  modeOfPayment: string = "cod";
+  orderId: string;
+  payment: Payment = new Payment();
+  instancePaymentComponent: PaymentComponent;
+  amount: number;
+
+  razorPayOptions = {
+    "key": "", // Enter the Key ID generated from the Dashboard
+    "amount": "50000", // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+    "currency": "INR",
+    "name": "Acme Corp",
+    "description": "Test Transaction",
+    "image": "https://example.com/your_logo",
+    "order_id": "order_9A33XWu170gUtm", //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
+    "handler": this.razorPayCallbackHandler.bind(this),
+    "prefill": {
+        "name": "Gaurav Kumar",
+        "email": "gaurav.kumar@example.com",
+        "contact": "9999999999"
+    },
+    "notes": {
+        "address": "Razorpay Corporate Office"
+    },
+    "theme": {
+        "color": "#3399cc"
+    }
+  }
+
+  constructor(
+    private orderService: OrderService,
+    private cartService: CartService,
+    private notifier: NotifierService,
+    private authenticationService: AuthenticationService,
+    private paymentService: PaymentService,
+    private router: Router,
+    private zone: NgZone
+  ) { 
+  }
 
   ngOnInit() {
   }
 
-  placeOrder(){
-    
+  placeOrder(paymentGateway){
+    if(this.orderId){
+      this.notifier.notify("success", "Order is created. Please check in my orders");
+      this.postSuccessProcess();
+      // this.paymentService.retryPayment({
+      //   order_id: this.orderId,
+      //   payment_id: this.payment.id,
+      // }).subscribe(result=>{
+      //   this.postSuccessProcess();
+      // });
+    }else{
+      this.orderService.add({
+        "modeOfPayment": this.modeOfPayment,
+        "paymentGateway": paymentGateway,
+        "fulfillmentType": sessionStorage.getItem("fulfillmentType"),
+        "fulfillmentAddress": JSON.parse(sessionStorage.getItem("selectedAddress"))
+      }).subscribe(result=>{
+        if(result['success']){
+          this.cartService.deleteLocalCart();
+          if(result['payment_details']){
+            this.payment = Payment.fromJSON(result['payment_details']);
+            console.log(this.payment);
+          }
+          
+          if(this.modeOfPayment==="cod"){
+            this.orderId = result['id'];
+            this.postSuccessProcess();
+          }else{
+            this.orderId = result['order']['id'];
+            if(paymentGateway===this.razorpay){
+              this.amount = result['amount'];
+              this.initiateRazorpayForm(result);
+            }else if(paymentGateway===this.paytm){
+  
+            }
+          }
+        }
+      })
+    }
   }
 
+  initiateRazorpayForm(result){ 
+    this.orderId = result['receipt'];
+    this.razorPayOptions.key = environment.razorpay.keyId;
+    this.razorPayOptions.amount = result['amount'];
+    this.razorPayOptions.name = this.authenticationService.getTokenOrOtherStoredData("name");
+    this.razorPayOptions.order_id = result['id'];
+    this.razorPayOptions.handler = this.razorPayCallbackHandler.bind(this);
+    var rzp1 = new Razorpay(this.razorPayOptions);
+    rzp1.on('payment.failed', function(response){
+      alert(response.error.reason);
+    });
+    rzp1.open();
+  }
+
+  razorPayCallbackHandler(response){
+    this.paymentService.verifyRazorpayPayment({
+      order_id: this.orderId,
+      payment_id: this.payment.id,
+      amount: this.amount,
+      razorpay_payment_id: response.razorpay_payment_id,
+      razorpay_order_id: response.razorpay_order_id,
+      razorpay_signature: response.razorpay_signature
+    }).subscribe((result)=>{
+      console.log(result);
+      this.postSuccessProcess();
+    });
+  }
+
+  postSuccessProcess(){
+    this.zone.run(()=>{
+      this.notifier.notify("success", "Your order has been created successfullt")
+      this.notifier.notify("success", "Track your order from My Orders")
+      this.router.navigate(['/']);
+    });
+  }
 }

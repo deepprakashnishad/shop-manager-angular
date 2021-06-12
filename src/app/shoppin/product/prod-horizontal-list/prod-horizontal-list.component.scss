@@ -11,3 +11,7 @@
   .item-card{
     margin: 5px;
   }
+
+  cdk-virtual-scroll-viewport, .cdk-virtual-scroll-data-source-example{
+    overflow-y: hidden;
+}

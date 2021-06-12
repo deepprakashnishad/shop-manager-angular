@@ -42,6 +42,14 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { RoleComponent } from './role/role.component';
 import { PermissionComponent } from './permission/permission.component';
 import { HomeComponent } from './home/home.component';
+import { OrderComponent } from './shoppin/order/order.component';
+import { PickupPointComponent } from './shoppin/order/pickup-point/pickup-point.component';
+import { SectionEditorComponent } from './shoppin/section-editor/section-editor.component';
+import { CreateEditSectionComponent } from './shoppin/section-editor/create-edit-section/create-edit-section.component';
+import { ColorPickerModule } from 'ngx-color-picker';
+import { ProductSelectorComponent } from './product/product-selector/product-selector.component';
+import { ShoppinModule } from '../shoppin/shoppin.module';
+import { SelectionProductCardComponent } from './product/selection-product-card/selection-product-card.component';
 
 
 @NgModule({
@@ -84,12 +92,20 @@ import { HomeComponent } from './home/home.component';
     DashboardComponent,
     RoleComponent,
     PermissionComponent,
-    HomeComponent
+    HomeComponent,
+    OrderComponent,
+    PickupPointComponent,
+    SectionEditorComponent,
+    CreateEditSectionComponent,
+    ProductSelectorComponent,
+    SelectionProductCardComponent
   ],
   imports: [
     SharedModule,
     QuillModule,
-    AdminRoutingModule
+    AdminRoutingModule,
+    ColorPickerModule,
+    ShoppinModule
   ],
   exports: [
     AddEditBrandComponent, 
@@ -104,7 +120,7 @@ import { HomeComponent } from './home/home.component';
     AddEditCategoryComponent,
     CategoryTreeNodeComponent,
     AddEditStoreComponent,
-    BannerFormDialogComponent
+    BannerFormDialogComponent,
   ],
   providers:[CategoryTreeDatabase]
 })

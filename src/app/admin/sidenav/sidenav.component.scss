@@ -7,6 +7,10 @@ mat-sidenav-content{
   background-color: white;
 }
 
+mat-drawer{
+  overflow: auto;
+}
+
 .mat-drawer-side{
 	border: none;
 }

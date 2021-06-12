@@ -1,25 +1,50 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import {Router, RoutesRecognized} from '@angular/router';
 import {AuthenticationService} from '../authentication/authentication.service';
 import { Title } from '@angular/platform-browser';
 import { StaticPageService } from '../admin/static-page/static-page.service';
 import { Page } from '../admin/static-page/page';
+import { trigger, state, style, transition, animate } from '@angular/animations';
+import { CategoryBarComponent } from '../shoppin/category-bar/category-bar.component';
 
 @Component({
-  selector: 'app-navigation',
-  templateUrl: './navigation.component.html',
-  styleUrls: ['./navigation.component.scss']
+	selector: 'app-navigation',
+	templateUrl: './navigation.component.html',
+	styleUrls: ['./navigation.component.scss'],
+	animations: [
+		trigger('openClose', [
+			state('open', style({
+				opacity: 1,
+				transform: 'translateX(0%)'
+			})),
+			state('closed', style({
+				opacity: 0.5,
+				transform: 'translateX(100%)'
+			})),
+			transition('open => closed', [
+				animate('300ms')
+			]),
+			transition('closed => open', [
+				animate('300ms')
+			]),
+		])
+	]
 })
 export class NavigationComponent implements OnInit {
 
 	isLoggedIn: boolean  = false;
+	isSidebarOpen: boolean = false;
 	name: String;
 	pages: Array<Page> = [];
+	@ViewChild(CategoryBarComponent) categoryBar: CategoryBarComponent;
 
-  	constructor(private authenticationService: AuthenticationService,
-  				private router: Router,
-				private pageService: StaticPageService,
-  				private titleService: Title) { }
+  	constructor(
+		private authenticationService: AuthenticationService,
+		private router: Router,
+		private pageService: StaticPageService,
+		private titleService: Title,
+		private renderer: Renderer2
+	) { }
 
 	ngOnInit() {
 		this.router.events.subscribe((data) => {
@@ -39,6 +64,12 @@ export class NavigationComponent implements OnInit {
 		this.pageService.getPages().subscribe(result=>{
 			this.pages = result;
 		})
+
+		this.renderer.listen('window', 'click', (e: Event)=>{
+			/* if(this.categoryBar.isCategoryBarOpen){
+				this.categoryBar.isCategoryBarOpen = false;
+			} */
+		});
 	}
 
 	toggleLoginStatus(isLoggedIn){
@@ -48,5 +79,15 @@ export class NavigationComponent implements OnInit {
 		}else{
 			this.router.navigate(['/login']);
 		}
+	}
+
+	toggleSidebar(){
+		this.categoryBar.isCategoryBarOpen = false;
+		this.isSidebarOpen = !this.isSidebarOpen;
+	}
+
+	openCategoryDrawer(){
+		this.isSidebarOpen = !this.isSidebarOpen;
+		this.categoryBar.isCategoryBarOpen = true;
 	}
 }

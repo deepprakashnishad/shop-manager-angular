@@ -9,4 +9,15 @@ export class Person{
 	role: Role;
 	permissions: Permission[];
 	status: string;
+	password: string;
+
+	constructor(){
+		this.email = "";
+		this.mobile = "";
+		this.name = "";
+		this.permissions = [];
+		this.status = "";
+		this.role = new Role();
+		this.password = "";
+	}
 }

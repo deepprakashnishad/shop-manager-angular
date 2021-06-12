@@ -1,0 +1,15 @@
+<div class="container">
+  <mat-card class="clickable" (click)="navigateToOrderDetail(order)" *ngFor="let order of orders; let i=index" fxLayout="column" fxLayoutGap="16px">
+    <div fxLayout fxLayout.lt-md="column" fxLayoutAlign="space-between center" fxLayoutAlign.lt-md="start start">
+      <div><span fxHide.lt-md>Order </span>Id - {{order.id}}</div>
+      <div>Created At - {{order.createdAt | date}}</div>
+      <div>Total Cost - {{order.netPrice | currency:'INR'}}</div>
+      <div *ngIf="order.netSaving>0">Total Savings - {{order.netSaving | currency:'INR'}}</div>
+    </div>
+    <div fxLayout fxLayout.lt-md="column" fxLayoutAlign="space-between center" fxLayoutAlign.lt-md="start start">
+      <div>Status - {{order.status | titlecase}}</div>
+      <div>Mode of payment - {{order.modeOfPayment | uppercase}}</div>
+    </div>
+  </mat-card>
+</div>
+

@@ -5,14 +5,15 @@ import { PersonComponent } from './person.component';
 import { PersonSearchComponent} from './person-search/person-search.component';
 import {PersonService} from './person.service';
 import { PersonAddEditComponent } from './person-add-edit/person-add-edit.component';
+import { ResetPasswordComponent } from './reset-password/reset-password.component';
 
 @NgModule({
-  declarations: [PersonComponent, PersonAddEditComponent, PersonSearchComponent],
+  declarations: [PersonComponent, PersonAddEditComponent, PersonSearchComponent, ResetPasswordComponent],
   imports: [
     SharedModule,
     PersonRoutingModule,
   ],
-  entryComponents:[PersonAddEditComponent],
+  entryComponents:[PersonAddEditComponent, ResetPasswordComponent],
   providers:[PersonService],
   exports: [PersonSearchComponent]
 })

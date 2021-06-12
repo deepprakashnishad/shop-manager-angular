@@ -1,5 +1,12 @@
 <div class="container" mat-dialog>
-	<div mat-dialog-title>{{title}}</div>
+	<div fxLayout fxLayoutAlign="space-between center">
+		<div mat-dialog-title>{{title}}</div>
+		<div>
+			<button mat-icon-button color="accent" (click)="dialogRef.close(false)">
+				<mat-icon>close</mat-icon>
+			</button>
+		</div>
+	</div>
 	<mat-dialog-content fxLayout="column" fxLayoutGap="5px">
 		<div *ngIf="errors.length" class="alert alert-danger">
 	      <ul>

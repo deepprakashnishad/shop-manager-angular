@@ -29,6 +29,18 @@ export class ProductService {
         catchError(this.handleError('Get Token', null))); 
   }
 
+  getByIds(ids): Observable<Array<Product>>{
+    return this.http.get<Product>(`${this.productUrl}/getByIds?productIds=${ids}`)
+      .pipe(
+        catchError(this.handleError('Get Token', null))); 
+  }
+
+  getByFilter(filterCriteria): Observable<Array<Product>>{
+    return this.http.get<Product>(`${this.productUrl}/getByFilter?filter=${filterCriteria}`)
+      .pipe(
+        catchError(this.handleError('Get Token', null))); 
+  }
+
   addProduct(product): Observable<Product> {
     return this.http.post<Product>(this.productUrl, product)
     .pipe(

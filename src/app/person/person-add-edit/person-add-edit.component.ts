@@ -7,6 +7,7 @@ import { Person } from './../person';
 import { Role } from './../../admin/role/role';
 import { PersonService } from './../person.service';
 import { RoleService } from './../../admin/role/role.service';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-person-add-edit.component',
@@ -27,6 +28,7 @@ export class PersonAddEditComponent implements OnInit {
     private personService: PersonService,
     private roleService: RoleService,
     public snackBar: MatSnackBar,
+    private notifier: NotifierService,
 	  public dialogRef: MatDialogRef<PersonAddEditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) { }
@@ -35,15 +37,15 @@ export class PersonAddEditComponent implements OnInit {
   	this.personForm = this.fb.group({
   		name: ['', Validators.required],
   		mobile: ['', [Validators.required]],
-      email: ['']
+      email: [''],
+      password: ['']
   	});
 
   	if(this.data && this.data.person){
   		this.person = this.data.person;
-      console.log(this.person);
       this.title = "Edit " + this.data.person.name;
   	}else{
-  		this.person = {id:undefined, name:"", mobile:"", email:"", permissions:[], status:"", role: null};
+  		this.person = new Person();
       this.title = "Add New Person";
   	}
 
@@ -96,5 +98,13 @@ export class PersonAddEditComponent implements OnInit {
     this.snackBar.open(message, action, {
       duration: 5000
     });
+  }
+
+  generatePassword(){
+    this.person.password = Math.random().toString(36).slice(-10);
+  }
+
+  copied(){
+    this.notifier.notify("success", "Password copied to clipboard");
   }
 }

@@ -5,6 +5,10 @@ export class Page{
     htmlText: string;
     status: boolean;
 
+    constructor(){
+        this.htmlText="";
+    }
+
     static toJson(pagesJson: Page[]): Page[] {
         var pages: Array<Page> = [];
         for(var page of pagesJson){

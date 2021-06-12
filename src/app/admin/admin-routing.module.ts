@@ -17,6 +17,9 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { PermissionComponent } from './permission/permission.component';
 import { RoleComponent } from './role/role.component';
 import { HomeComponent } from './home/home.component';
+import { OrderComponent } from './shoppin/order/order.component';
+import { PickupPointComponent } from './shoppin/order/pickup-point/pickup-point.component';
+import { SectionEditorComponent } from './shoppin/section-editor/section-editor.component';
 
 const routes: Routes = [
 	
@@ -80,6 +83,13 @@ const routes: Routes = [
 				data: { title: 'Static Pages', permissions: ['SHOP_EDITOR']}		
 			},
 			{
+				path: 'order',
+				component: OrderComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Orders', permissions: ['SHOP_EDITOR']}		
+			},
+			{
 				path: 'product',
 				component: ProductComponent,
 				canActivate: [AuthGuardService], 
@@ -110,8 +120,21 @@ const routes: Routes = [
 				canActivate: [AuthGuardService], 
 				canDeactivate:[CanDeactivateGuardService],
 				data: { title: 'Permission', permissions: []}
-			},	
-		
+			},
+			{
+				path: 'pickup-point', 
+				component: PickupPointComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Permission', permissions: []}
+			},
+			{
+				path: 'create-edit-section', 
+				component: SectionEditorComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Permission', permissions: []}
+			},		
 			{
 				path: 'role', 
 				component: RoleComponent,

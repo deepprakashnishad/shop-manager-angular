@@ -1,32 +1,60 @@
 <app-category-bar></app-category-bar> 
-<div class="container">
-  <div fxLayout>
-    <div class="image-container" fxLayout="column" fxLayoutAlign="start center">
-      <mat-card>
-        <mat-card-content>
-          <img class="full-image" [src]="selectedImage" [@fade]="state" (@fade.done)="onDone($event)" />
-        </mat-card-content>
-        <mat-card-actions fxLayout>
-          <img 
-          [fxHide.lt-md]="true" 
-          *ngFor="let image of product.assets.imgs"
-          [src]="image.downloadUrl"
-          width="75px"
-          height="75px"
-          (click)="onImageSelected(image.downloadUrl)"/>
-        </mat-card-actions>
-      </mat-card>
-      <div fxLayout class="full-width">
-        <div fxFlex="50%">
-          <app-add-to-cart-button class="full-width" [product]="product"></app-add-to-cart-button>
-        </div>
-        <div fxFlex="50%">
-          <a class="checkout-button" [routerLink]="'/order-review'" mat-raised-button color="warn">Checkout <mat-icon>point_of_sale</mat-icon></a>
-        </div>
+<div class="container" fxlayout="column">
+  <div class="image-container" fxLayout="column" fxLayoutAlign="start center">
+    <mat-card>
+      <mat-card-content>
+        <img class="full-image" [src]="selectedImage" [@fade]="state" (@fade.done)="onDone($event)" />
+      </mat-card-content>
+      <mat-card-actions fxLayout>
+        <img 
+        [fxHide.lt-md]="true" 
+        *ngFor="let image of product.assets.imgs"
+        [src]="image.downloadUrl"
+        width="75px"
+        height="75px"
+        (click)="onImageSelected(image.downloadUrl)"/>
+      </mat-card-actions>
+    </mat-card>
+    <div fxLayout class="full-width">
+      <div fxFlex="50%">
+        <app-add-to-cart-button class="full-width" [product]="product"></app-add-to-cart-button>
+      </div>
+      <div fxFlex="50%">
+        <a class="checkout-button" [routerLink]="'/order-review'" mat-raised-button color="warn">Checkout <mat-icon>point_of_sale</mat-icon></a>
       </div>
     </div>
+    <div fxHide.gt-sm class="container" fxlayout="column" fxLayoutGap="10px" fxFlex="50%">
+      <div class="product-name">{{product.name}}</div>
+      <div class="product-lname">{{product.lname}}</div>
+      <div class="price" *ngIf="product.discount==null || product.discount?.length===0">{{product.sellPrice | currency:'INR':'symbol-narrow'}}</div>
+      <div *ngIf="product.discount?.length>0" fxLayout fxLayoutGap="10px">
+        <div class="price">{{product.discount[0].salePrice | currency:'INR':'symbol-narrow'}}</div>
+        <div class="original-price">{{product.sellPrice | currency:'INR':'symbol-narrow'}}</div>
+        <div class="secondary-title">{{product.discount[0].title}}</div>
+      </div>
+      <div class=rating-container>
+        <app-rating-summary ></app-rating-summary>
+      </div>
+      <div class="discounts" *ngIf="product?.discount?.length>0">
+        <div class="title">Available Offers</div>
+        <ul class="discount-list">
+          <li *ngFor="let discount of product.discount">{{discount.title}}</li>
+        </ul>
+      </div>
+      <mat-divider></mat-divider>
+      <h2>Product Details</h2>
+      <div [innerHTML]="product.desc['shortDesc'][0]['val']" *ngIf="product.desc['shortDesc'][0]['val']!==''"></div>
+      <mat-divider *ngIf="product.desc['shortDesc'][0]['val']!=='' && product.desc['longDesc'][0]['val']!==''"></mat-divider>
+      <div [innerHTML]="product.desc['longDesc'][0]['val']" *ngIf="product.desc['longDesc'][0]['val']!==''"></div>
+      <mat-divider></mat-divider>
+      <h2>Reviews and Ratings</h2>
+      <app-rating-summary 
+        [ratings]="product.ratings"
+        [recipientId]="product.id" [recipientType]="'product'"></app-rating-summary>
+      <app-rating [ratings]="product.ratings"></app-rating>
+    </div>
   </div>
-  <div class="container" cdkScrollable fxlayout="column" fxLayoutGap="10px" fxFlex="50%">
+  <div fxHide.lt-md class="container" cdkScrollable fxlayout="column" fxLayoutGap="10px" fxFlex="50%">
     <div class="product-name">{{product.name}}</div>
     <div class="product-lname">{{product.lname}}</div>
     <div class="price" *ngIf="product.discount==null || product.discount?.length===0">{{product.sellPrice | currency:'INR':'symbol-narrow'}}</div>

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-uploader',
@@ -9,6 +9,7 @@ export class UploaderComponent {
 
   isHovering: boolean;
   @Input() displayUploadedFiles:boolean = false;
+  @ViewChild('fileInput') fileInput;
   files: File[] = [];
 
   @Input() uploadPath;
@@ -26,5 +27,16 @@ export class UploaderComponent {
 
   imageUploadComplete(downloadUrl, uploadPath){
     this.imageUploaded.emit({downloadUrl: downloadUrl, uploadPath: uploadPath});
+  }
+
+  onClickFileInputButton(): void {
+    this.fileInput.nativeElement.click();
+  }
+
+  onChangeFileInput(): void {
+    const files: File[] = this.fileInput.nativeElement.files;
+    for (let i = 0; i < files.length; i++) {
+      this.files.push(files[i]);
+    }
   }
 }

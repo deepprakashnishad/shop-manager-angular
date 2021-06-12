@@ -15,6 +15,8 @@ export class CartComponent implements OnInit {
   @Input("buttonText") buttonText: string = "Checkout";
   @Input("buttonRoute") buttonRoute: Array<string> = ["order-review"];
   @Input("buttonIcon") buttonIcon: string = "point_of_sale";
+
+  @Input("loadCartFromServer") loadCartFromServer: boolean = false;
   cart: Array<CartItem>;
   totalAmount: number;
   displayedColumns: string[] = ['position', 'name', 'unitPrice', 'qty',  'subTotal', 'action'];
@@ -31,7 +33,13 @@ export class CartComponent implements OnInit {
         this.cart = result['value'];
       }
     });
-    this.cart = this.cartService.getCartFromStorage();
+    if(this.loadCartFromServer){
+      this.cartService.getCart().subscribe(result=>{
+        this.cart = result;
+      });
+    }else{
+      this.cart = this.cartService.getCartFromStorage();
+    }
   }
 
   updateQuantity(element, qty){

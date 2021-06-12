@@ -1,7 +1,7 @@
 <mat-card>
   <mat-card-content>
     <div fxLayout="column" fxFlexAlign="center space-between">
-      <img class="mouse-hand" [src]="product.assets.imgs[0].downloadUrl" height="180px" width="180px" (click)="showDetail()"/>
+      <img fxFlexAlign="center" class="mouse-hand" [src]="product.assets.imgs[0].downloadUrl" height="180px" width="180px" (click)="showDetail()"/>
       <div class="full-width center title  mouse-hand"  (click)="showDetail()">{{product.name}}</div>
       <div class="full-width center discount" *ngIf="product.discount!=null">{{product.discount[0].title}}</div>
       <div class="price center" *ngIf="product.discount==null || product.discount?.length===0">{{product.sellPrice | currency:'INR':'symbol-narrow'}}</div>

@@ -7,6 +7,8 @@ import { PersonAddEditComponent } from './person-add-edit/person-add-edit.compon
 import {FormControl} from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { ResetPasswordComponent } from './reset-password/reset-password.component';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-person',
@@ -18,11 +20,14 @@ export class PersonComponent implements OnInit {
 	filteredPersons: Person[];
 	selectedPerson: Person;
 	filterStr:string = '';
+  limit: number;
+  offset: number;
 
   constructor(
     private personService: PersonService,
     private dialog: MatDialog,
     public snackBar: MatSnackBar,
+    private notifier: NotifierService
   ) { 
   }
 
@@ -55,7 +60,8 @@ export class PersonComponent implements OnInit {
     dialogRef.afterClosed().subscribe((result) => {
       if(result){
         this.selectedPerson = result;
-        this.openSnackBar(this.selectedPerson.name+" updated successfully", "Dismiss");
+        this.notifier.notify("success", this.selectedPerson.name+" updated successfully");
+        // this.openSnackBar(this.selectedPerson.name+" updated successfully", "Dismiss");
       }
       
     });
@@ -64,6 +70,20 @@ export class PersonComponent implements OnInit {
   openSnackBar(message: string, action: string) {
     this.snackBar.open(message, action, {
       duration: 5000
+    });
+  }
+
+  openResetPasswordDialog(){
+    const dialogRef = this.dialog.open(
+      ResetPasswordComponent,{
+        data: {personId: this.selectedPerson.id}
+      }
+    );
+
+    dialogRef.afterClosed().subscribe(result=>{
+      if(result['success']){
+        this.notifier.notify("success", "Password resetted successfully");
+      }
     });
   }
 }

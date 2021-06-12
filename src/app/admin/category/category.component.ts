@@ -6,6 +6,7 @@ import { AuthenticationService } from './../../authentication/authentication.ser
 import {CategoryService} from './category.service';
 import { DialogService } from './../../shared/confirm-dialog/dialog.service';
 import { Category } from './category';
+import { NotifierService } from 'angular-notifier';
 
 
 @Component({
@@ -24,7 +25,8 @@ export class CategoryComponent implements OnInit {
     private dialog: MatDialog,
     private snackBar: MatSnackBar,
     private authenticationService: AuthenticationService,
-    private dialogService: DialogService
+    private dialogService: DialogService,
+    private notifier: NotifierService
   ) { }
 
   ngOnInit() {
@@ -49,7 +51,7 @@ export class CategoryComponent implements OnInit {
     dialogRef.afterClosed().subscribe((result) => {
       if(result.success){
         this.categories.push(result.category);
-        
+        this.notifier.notify("success", "Category created successfully");
         this.snackBar.open(
           result.msg, "Dismiss", {
           duration: 5000
@@ -65,7 +67,7 @@ export class CategoryComponent implements OnInit {
           if(res){
             this.categoryService.deleteCategory(category.id)
             .subscribe((category)=>{
-              
+              this.notifier.notify("success", "Category deleted successfully");
             });
           }
       });

@@ -1,7 +1,7 @@
 <div class="container">
 	<div class="row mat-elevation-z8">
 		<div class="col-md-6">
-			<app-person-search (personSelected)="personSelected($event)" [selectedPerson]="selectedPerson"></app-person-search>
+			<app-person-search [displayMode]="'grid'" (personSelected)="personSelected($event)" [selectedPerson]="selectedPerson"></app-person-search>
 		</div>
 		<div class="col-md-6" style="padding-top: 10px">
 			<button mat-raised-button color="primary" matTooltip="Add Person" (click)="onAddClick()">Add New Member</button>
@@ -21,9 +21,12 @@
 				<h5>Role</h5>
 				<h4>{{selectedPerson.role.name}}</h4>
 			</div>
-			<div>
-				<button mat-icon-button color="primary" matTooltip="Edit Person" (click)="onEditClick()">
+			<div fxlayout>
+				<button mat-icon-button color="accent" matTooltip="Edit Person" (click)="onEditClick()">
 					<mat-icon aria-label="Edit">edit</mat-icon>
+				</button>
+				<button mat-icon-button color="warn" matTooltip="Reset Password" (click)="openResetPasswordDialog()">
+					<mat-icon aria-label="Reset Password">vpn_key</mat-icon>
 				</button>
 			</div>
 		</div>

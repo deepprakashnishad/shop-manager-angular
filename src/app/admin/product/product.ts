@@ -27,5 +27,6 @@ export class Product{
     constructor(){
         this.desc = {shortDesc: [{lang:"en", val:""}], longDesc:[{lang:"en", val:""}]};
         this.assets = {imgs:[]};
+        this.tax = 5;
     }
 }
