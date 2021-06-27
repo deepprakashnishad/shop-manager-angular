@@ -29,7 +29,7 @@ export class AuthInterceptor implements HttpInterceptor {
       );
     return next.handle(authReq)
     .pipe(
-      retry(1),
+      retry(0),
       catchError(this.authenticationService.handleError('Authorization failed...', null))
     );
   }

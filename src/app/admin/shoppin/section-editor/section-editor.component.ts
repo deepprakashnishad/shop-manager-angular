@@ -63,6 +63,9 @@ export class SectionEditorComponent implements OnInit {
   openEditSectionDialog(section, index){
     const ref = this.dialog.open(CreateEditSectionComponent,
       {
+        height: "90%",
+        width: "100vw",
+        disableClose: true,
         data: {
           title: "Edit Section",
           "section": section
@@ -71,8 +74,10 @@ export class SectionEditorComponent implements OnInit {
     );
 
     ref.afterClosed().subscribe(result=>{
-      this.sectionList[index] = result;
-      this.dataSource.data = this.dataSource.data;
+      if(result){
+        this.sectionList[index] = result;
+        this.dataSource.data = this.dataSource.data;
+      }
     });
   }
 

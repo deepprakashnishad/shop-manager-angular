@@ -1,6 +1,7 @@
 <div>
-  <div class="title">
-      {{title}}
+  <div class="title" fxLayout fxLayoutAlign="space-between start">
+      <div>{{title}}</div>
+      <button mat-icon-button (click)="dialogRef.close()"><mat-icon>close</mat-icon></button>
   </div>
   <mat-dialog-content>
     <form fxLayout="column" fxLayoutGap="16px">
@@ -17,6 +18,12 @@
       </mat-form-field>
       <label>Select backround color</label>
       <input [(colorPicker)]="section.backgroundColor" [style.background]="section.backgroundColor" autocomplete="off"/>
+      <app-uploader *ngIf="section.id" [maxAllowedFileSize]="200" [uploadPath]="uploadPath" [isMultiple]="false" (imageUploaded)="uploadCompleted($event)"></app-uploader>
+      <mat-card *ngIf="section.imgs && section.imgs['downloadUrl']">
+        <mat-card-content fxLayout="column" fxLayoutAlign="center center">
+          <img [src]="section.imgs['downloadUrl']" height="150px" width="150px"/>
+        </mat-card-content>
+      </mat-card>
     </form>
   </mat-dialog-content>
   <mat-dialog-actions>

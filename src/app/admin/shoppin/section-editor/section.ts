@@ -4,7 +4,7 @@ import { Product } from "../../product/product";
 export class Section{
     id: string;
     title: string;
-    image: string;
+    imgs: any;
     text: string;
     type: string;
     backgroundColor: string;

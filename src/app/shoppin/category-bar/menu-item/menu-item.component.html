@@ -10,7 +10,7 @@
     </span>
     <!-- Handle leaf node menu items -->
     <span *ngIf="!child.childrens || child.childrens.length === 0">
-      <button mat-menu-item [routerLink]="child.id">
+      <button mat-menu-item (click)="itemSelected(child)">
         <!-- <mat-icon>{{child.iconName}}</mat-icon> -->
         <span>{{child.title}}</span>
       </button>

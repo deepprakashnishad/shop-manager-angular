@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { CartComponent } from './cart/cart.component';
 import { CategoryBarComponent } from './category-bar/category-bar.component';
 import { MenuItemComponent } from './category-bar/menu-item/menu-item.component';
@@ -8,7 +7,6 @@ import { ProdHorizontalListComponent } from './product/prod-horizontal-list/prod
 import { ProductComponent } from './product/product.component';
 import { SharedModule } from '../shared/shared.module';
 import { HomeComponent } from './home/home.component';
-import { MatCarouselModule } from '@ngbmodule/material-carousel';
 import { ShoppinRoutingModule } from './shoppin-routing.module';
 import { CartFloatingButtonComponent } from './cart/cart-floating-button/cart-floating-button.component';
 import { ProductDetailComponent } from './product/product-detail/product-detail.component';
@@ -21,13 +19,15 @@ import { OrderReviewComponent } from './order/order-review/order-review.componen
 import { DeliveryComponent } from './delivery/delivery.component';
 import { PaymentModule } from '../payment/payment.module';
 import { PaymentPageComponent } from './payment-page/payment-page.component';
-import { Browser } from 'protractor';
-import { BrowserModule } from '@angular/platform-browser';
 import { OrderListComponent } from './order/order-list/order-list.component';
 import { OrderDetailComponent } from './order/order-detail/order-detail.component';
 import { TrackerViewComponent } from './delivery/tracker-view/tracker-view.component';
 import { ViewSectionComponent } from './view-section/view-section.component';
 import { ProductListComponent } from './product/product-list/product-list.component';
+import { SearchBarComponent } from './search-bar/search-bar.component';
+import { DepartmentBarComponent } from './category-bar/department-bar/department-bar.component';
+import { SwiperModule } from 'swiper/angular';
+import { ProductByCategoryComponent } from './product/product-by-category/product-by-category.component';
 
 @NgModule({
   declarations: [
@@ -52,15 +52,18 @@ import { ProductListComponent } from './product/product-list/product-list.compon
     OrderDetailComponent,
     TrackerViewComponent,
     ViewSectionComponent,
-    ProductListComponent
+    ProductListComponent,
+    SearchBarComponent,
+    DepartmentBarComponent,
+    ProductByCategoryComponent
   ],
   imports: [
     SharedModule,
-    MatCarouselModule,
     ShoppinRoutingModule,
+    SwiperModule,
     PaymentModule
   ],
-  exports: [CategoryBarComponent],
+  exports: [CategoryBarComponent, SearchBarComponent, CartFloatingButtonComponent, DepartmentBarComponent],
   entryComponents:[CreateRatingComponent]
 })
 export class ShoppinModule { }

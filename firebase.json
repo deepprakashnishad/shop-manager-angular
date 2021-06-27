@@ -2,13 +2,14 @@
   "hosting": {
     "public": "dist",
     "redirects": [ {
-      "source": "/api-pincode/:path",
+      "source": "**/api-pincode/:path",
       "destination": "https://api.postalpincode.in/pincode/:path",
       "type": 301
-    }, {
+    }],
+    "rewrites":[{
       "source": "**",
       "destination": "/index.html"
-    } ],
+    }],
     "ignore": [
       "firebase.json",
       "**/.*",

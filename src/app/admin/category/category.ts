@@ -11,4 +11,9 @@ export class Category{
 	secondaryFacets: Array<Facet>;
 	filterFacets: Array<Facet>;
 	status: string;
+	imgs: any;
+
+	constructor(){
+		this.imgs = {downloadUrl: ""}
+	}
 }

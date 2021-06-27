@@ -58,7 +58,7 @@ export class FacetValueComponent implements OnInit {
   	ngOnChanges(changes: {[propKey: string]: SimpleChange}) {
 	    for (let propName in changes) {
 	      let changedProp = changes[propName];
-	      if (propName === "facetJson") {
+	      if (propName === "facetJson" && changedProp.currentValue) {
 	        this.facetJson = changedProp.currentValue;
 	        if(this.facetJson !== undefined){
 	        	if(this.facets){
@@ -76,10 +76,11 @@ export class FacetValueComponent implements OnInit {
 	}
 
 	populateFacetValuesMap(){
-		for(var i=0; i<this.facetJson.length; i++){
-	    	this.facetValuesMap.set(
-	    		this.facetService.getFacetByName(this.facetJson[i].name), this.facetJson[i].value.split(",")
-	    	);
+		this.facetValuesMap.clear();
+		for(var key in this.facetJson){
+			this.facetValuesMap.set(
+				this.facetService.getFacetByName(key), this.facetJson[key].split(",")
+			);
 	    }
 	}
 
@@ -121,9 +122,9 @@ export class FacetValueComponent implements OnInit {
 	}
 
 	emitFacetValues(){
-		let result = [];
+		let result = {};
 		this.facetValuesMap.forEach((value: Array<string>, key: Facet)=>{
-			result.push({name: key.title, value: value.join()});
+			result[key.title] = value.join();
 		});
 		this.facetValuesSelected.emit(result);
 	}

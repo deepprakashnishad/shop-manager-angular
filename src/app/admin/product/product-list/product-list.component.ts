@@ -15,7 +15,7 @@ import { NotifierService } from 'angular-notifier';
 })
 export class ProductListComponent {
 
-  displayedColumns: string[] = ['name', 'attr', 'status', 'actions', 'select'];
+  displayedColumns: string[] = ['name', 'brand', 'price', 'qty', 'taxonomies', 'attr', 'status', 'actions', 'select'];
   dataSource: MatTableDataSource<Product>;
 
   selection = new SelectionModel<Product>(true, []);
@@ -29,10 +29,14 @@ export class ProductListComponent {
   	private productService: ProductService,
     private notifierService: NotifierService
   ) { 
+  }
+
+  ngAfterViewInit(): void {
+    //Called after ngAfterContentInit when the component's view has been initialized. Applies to components only.
+    //Add 'implements AfterViewInit' to the class.
     this.productService.getProducts().subscribe(products => {
       this.productList = products
       this.dataSource = new MatTableDataSource<Product>(this.productList)
-      this.dataSource.paginator = this.paginator;
       this.dataSource.filterPredicate = ((item, filter):boolean=>{
         console.log(item);
         return item.name.toLowerCase().includes(filter) || 
@@ -45,9 +49,8 @@ export class ProductListComponent {
           default: return item[property];
         }
       };
-      
       this.dataSource.sort = this.sort;
-    })
+    });
   }
 
   sortData(sort: MatSort) { this.dataSource.sort = this.sort; }
@@ -60,6 +63,15 @@ export class ProductListComponent {
   }
 
   selectionToggle(event, product: Product){
+    if(event.checked && product.assets?.imgs?.length<1){
+      this.notifierService.notify("error", "Product images are missing");
+      return;
+    }
+
+    if((event.checked && product.status.toLowerCase()==="active") || 
+      (!event.checked && product.status.toLowerCase()==="inactive")){
+        return;
+    }
     product.status = event.checked?"Active":"Inactive";
     this.productService.updateProduct(product).subscribe(result=>{
       if(result['success']){
@@ -68,18 +80,14 @@ export class ProductListComponent {
     });
   }
 
-  /** Whether the number of selected elements matches the total number of rows. */
-  /* isAllSelected() {
-    const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
-    return numSelected === numRows;
-  } */
-
-  /** Selects all rows if they are not all selected; otherwise clear selection. */
-  /* masterToggle() {
-    this.isAllSelected() ?
-        this.selection.clear() :
-        this.dataSource.data.forEach(row => this.selection.select(row));
-  } */
+  delete(product: Product){
+    this.productService.deleteProduct(product.id).subscribe(result=>{
+      if(result['success']){
+        this.notifierService.notify("success", "Product deleted successfully");
+      }else{
+        this.notifierService.notify("error", "Product could not be deleted");
+      }
+    });
+  }
 
 }

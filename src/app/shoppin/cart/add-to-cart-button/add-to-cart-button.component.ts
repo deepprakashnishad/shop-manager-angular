@@ -35,6 +35,15 @@ export class AddToCartButtonComponent implements OnInit {
   }
 
   updateQuantity(qty){
+    if(qty > this.product.maxAlwdQty){
+      this.notifierService.notify("error", `Maximum allowed quantity is ${this.product.maxAlwdQty}`);
+      return;
+    }
+
+    if(qty > this.product.qty){
+      this.notifierService.notify("error", `Only ${this.product.qty} ${this.product.qty===1?'is': 'are'} available`);
+      return;
+    }
     this.qty = qty;
     this.cartService.updateCart(this.product, this.qty).subscribe(result=>{
       if(result){

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NotifierService } from 'angular-notifier';
@@ -15,6 +15,7 @@ export class ProdCardComponent implements OnInit {
   @Input("product") product: Product;
   qty: number;
   qtyControl = new FormControl('');
+  weightAttr: string;
 
 
   constructor(
@@ -30,6 +31,12 @@ export class ProdCardComponent implements OnInit {
       }
     });
     this.qty = this.cartService.getItemQty(this.product.id);
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if(changes['product'] && changes['product']['currentValue']){
+      this.product = changes['product']['currentValue'];
+    }    
   }
 
   updateQuantity(qty){

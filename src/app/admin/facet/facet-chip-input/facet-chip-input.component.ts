@@ -26,6 +26,7 @@ export class FacetChipInputComponent implements OnInit {
 	public isRemoveOnSeverFlag: boolean = false;
 	@Input()
 	public isSelection: boolean = false;
+
 	
 	@Input()
 	selectedValues: Array<string>=[];
@@ -53,8 +54,7 @@ export class FacetChipInputComponent implements OnInit {
 	    for (let propName in changes) {
 	    	let changedProp = changes[propName];
 	    	if(!this.isSelection && propName.toLowerCase() === "facet" && changedProp.currentValue !== undefined){
-	    		this.selectedValues = this.facet.values;
-	    		console.log(this.selectedValues);
+	    		this.selectedValues = changedProp.currentValue['values'];
 	    	}
 	    }
 	}

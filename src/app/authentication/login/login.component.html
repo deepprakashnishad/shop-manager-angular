@@ -10,20 +10,20 @@
       	<mat-card>
 	        <form fxLayout="column" [formGroup]="loginForm">
 	          <p class="h4" fxFlexAlign.gt-xs="center">Sign In</p>
-	          <mat-form-field>
-	            <input matInput placeholder="Username" type="text" id="inputUsername" formControlName="inputUsername" class="form-control" mdbInputDirective>
+	          <mat-form-field appearance="outline">
+	            <input matInput placeholder="Phone Number or Mail ID" type="text" id="inputUsername" formControlName="inputUsername" class="form-control" mdbInputDirective>
 	            <span matPrefix>
 	            	<i class="fa fa-user prefix grey-text"></i>&nbsp;&nbsp;
 	            </span>
 	          </mat-form-field>
-	          <mat-form-field>
+	          <mat-form-field appearance="outline">
 	            <input matInput placeholder="Password" [type]="hide?'password':'text'" id="inputPassword" formControlName="inputPassword" class="form-control">
 	            <span matPrefix>
 	            	<i class="fa fa-lock prefix grey-text"></i>&nbsp;&nbsp;
 	            </span>
 	            <mat-icon class="mouse-hand" matSuffix (click)="hide = !hide">{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
 	          </mat-form-field>
-	          <mat-checkbox formControlName="inputRememberMe" ngDefaultControl>Remember Me</mat-checkbox>
+	          <mat-checkbox [hidden]="true" formControlName="inputRememberMe" ngDefaultControl>Remember Me</mat-checkbox>
 	          <div class="text-center py-4 mt-3">
 	            <button mat-raised-button type="reset"  [disabled]="loginForm.invalid" color="primary" (click)="login();">Login</button>
 	          </div>
@@ -34,38 +34,30 @@
         <form [formGroup]="cardForm" fxLayout="column">
           <p class="h4" fxFlexAlign="center">Sign up</p>
 
-          <!-- Material input text -->
-          <mat-form-field>
-            <input matInput type="text" id="materialFormCardUsernameEx" formControlName="materialFormCardUsernameEx" class="form-control" placeholder="Username">
-            <span matPrefix>
-            	<i class="fa fa-user prefix grey-text"></i>&nbsp;&nbsp;
-            </span>
-          </mat-form-field>
-
-          <mat-form-field>
+          <mat-form-field appearance="outline">
           	<input matInput type="text" id="materialFormCardNameEx" formControlName="materialFormCardNameEx" placeholder="Name" class="form-control" placeholder="Name">
           	<span matPrefix>
             	<i class="fa fa-user prefix grey-text"></i>&nbsp;&nbsp;
             </span>
           </mat-form-field>
 
-          <mat-form-field>
-            <input type="email" id="materialFormCardEmailEx" formControlName="materialFormCardEmailEx" class="form-control" matInput placeholder="Email">
-            <span matPrefix>
-            	<i class="fa fa-envelope prefix grey-text"></i>&nbsp;&nbsp;
-            </span>
-          </mat-form-field>
-
           <!-- Material input email -->
-          <mat-form-field>
-            <input type="text" id="materialFormCardMobile" formControlName="materialFormCardMobile" class="form-control" matInput placeholder="Mobile">
+          <mat-form-field appearance="outline">
+            <input type="text" id="materialFormCardMobile" formControlName="materialFormCardMobile" class="form-control" matInput placeholder="Phone Number">
             <span matPrefix>
             	<i class="fa fa-mobile prefix grey-text"></i>&nbsp;&nbsp;
             </span>
           </mat-form-field>
 
+          <mat-form-field appearance="outline">
+            <input type="email" id="materialFormCardEmailEx" formControlName="materialFormCardEmailEx" class="form-control" matInput placeholder="Mail ID">
+            <span matPrefix>
+            	<i class="fa fa-envelope prefix grey-text"></i>&nbsp;&nbsp;
+            </span>
+          </mat-form-field>
+
           <!-- Material input password -->
-          <mat-form-field>
+          <mat-form-field class="password" appearance="outline">
             <input [type]="hide?'password':'text'" id="materialFormCardPasswordEx" formControlName="materialFormCardPasswordEx" class="form-control" matInput placeholder="Password" />
             <span matPrefix>
             	<i class="fa fa-lock prefix grey-text"></i>&nbsp;&nbsp;
@@ -73,7 +65,7 @@
             <mat-icon class="mouse-hand" matSuffix (click)="hide = !hide">{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
           </mat-form-field>
 
-          <mat-form-field>
+          <mat-form-field class="password" appearance="outline">
           	<span matPrefix>
             	<i class="fa fa-lock prefix grey-text"></i>&nbsp;&nbsp;
             </span>

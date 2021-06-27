@@ -2,7 +2,7 @@
 	<app-store-selector *ngIf="false" [store]="store" (storeSelected)="storeSelected($event)"></app-store-selector>
 	<div class="container" *ngIf="true">
 		<div fxLayout="row wrap" fxLayoutGap="8px">
-			<mat-form-field>
+			<mat-form-field *ngIf="false">
 				<input matInput type="number" [(ngModel)]="costPrice" placeholder="Cost price per unit">
 			</mat-form-field>
 			<mat-form-field>
@@ -10,6 +10,9 @@
 			</mat-form-field>
 			<mat-form-field>
 				<input matInput type="number" [(ngModel)]="stock" placeholder="In Stock">
+			</mat-form-field>
+			<mat-form-field>
+				<input matInput type="number" [(ngModel)]="maxAlwdQty" placeholder="Max Allowed Qty for purchase">
 			</mat-form-field>
 		</div>
 		<mat-list>
@@ -26,7 +29,7 @@
 		</mat-list>
 		<div *ngIf="sellPrice" fxLayout="row wrap" fxLayoutGap="5px">
 			<mat-form-field>
-				<input matInput type="text" [(ngModel)]="saleDetail.title" placeholder="Sale Title" maxlength="50" required="true">
+				<input matInput type="text" [(ngModel)]="saleDetail.title" placeholder="Sale Title" maxlength="50">
 			</mat-form-field>
 			<!-- <mat-form-field>
 				<input matInput type="number" [ngModel]="sellPrice*saleDetail.qty" placeholder="Total Price" disabled="">

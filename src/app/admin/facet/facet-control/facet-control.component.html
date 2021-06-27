@@ -1,6 +1,7 @@
 <div *ngFor="let entry of queue|keyvalue">
 	<mat-form-field fxFlex="23">
-		<input matInput aria-label="Facet" [matAutocomplete]="auto" required="" disabled="" [value]="entry.key.title">
+		<input matInput aria-label="Facet" 
+			[matAutocomplete]="auto" required="" disabled="" [value]="entry.key.title">
 	</mat-form-field>
 	<mat-form-field>
 	  <mat-label>Select an option</mat-label>

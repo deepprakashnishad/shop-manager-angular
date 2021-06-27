@@ -13,7 +13,7 @@ export class CartComponent implements OnInit {
   @Input("isEditable") isEditable: boolean = true;
   @Input("displayActionButton") displayActionButton: boolean = true;
   @Input("buttonText") buttonText: string = "Checkout";
-  @Input("buttonRoute") buttonRoute: Array<string> = ["order-review"];
+  @Input("buttonRoute") buttonRoute: Array<string> = ["/order-review"];
   @Input("buttonIcon") buttonIcon: string = "point_of_sale";
 
   @Input("loadCartFromServer") loadCartFromServer: boolean = false;

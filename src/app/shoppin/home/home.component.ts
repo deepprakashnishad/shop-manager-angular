@@ -4,6 +4,11 @@ import { SectionService } from 'src/app/admin/shoppin/section-editor/section.ser
 import { Banner } from '../../admin/banner/banner';
 import { BannerService } from '../../admin/banner/banner.service';
 
+import SwiperCore, { EffectFlip, Pagination, Navigation } from "swiper/core";
+
+// install Swiper modules
+SwiperCore.use([EffectFlip, Pagination, Navigation]);
+
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',

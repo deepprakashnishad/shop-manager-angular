@@ -2,6 +2,8 @@
 @import '@angular/material/theming';
 // @import '@angular/material/prebuilt-themes/pink-bluegrey.css';
 @import "~angular-notifier/styles.scss";
+@import "./themes/everythingsatvik.scss";
+@import '~swiper/swiper-bundle';
 @include mat-core();
 
 html, body{
@@ -14,8 +16,8 @@ html, body{
 }
 
 
-$candy-app-primary: mat-palette($mat-amber);
-$candy-app-accent:  mat-palette($mat-indigo, A400, A200, A700);
+/* $candy-app-primary: mat-palette($mat-amber);
+$candy-app-accent:  mat-palette($mat-white, A400, A200, A700);
 
 // The warn palette is optional (defaults to red).
 $candy-app-warn:    mat-palette($mat-red);
@@ -31,7 +33,7 @@ $candy-app-theme: mat-light-theme((
 ));
 
 
-@include angular-material-theme($candy-app-theme);
+@include angular-material-theme($candy-app-theme); */
 
 @-webkit-keyframes fadeout {
 	0% {opacity: 1;}
@@ -112,6 +114,11 @@ mat-form-field{
     width: 100%;
   }
 
+  .responsive-img {
+    width: 100%;
+    height: auto;
+  }
+
   .center{
     text-align: center;
   }
@@ -121,13 +128,51 @@ mat-form-field{
     font-size: large;
   }
 
-  .secondary-title{
-    color: green;
+  .primary-title{
+    color: #f93a04;
     font-weight: bold;
+    font-size: large;
+  }
+
+  .primary-subtitle{
+    color: #f93a04;
+  }
+
+  .secondary-title{
+    color:  #296003;
+    font-weight: bold;
+    font-size: large;
+  }
+
+  .secondary-title{
+    color:  #296003;
   }
 
   div.floating-button-container{
     position: fixed;
     right: 30px;
     bottom: 15px;
+  }
+
+.arrow-container{
+  height:40px;
+  background:red;
+  color:#fff;
+  padding-left: 8px;
+  font-size: larger;
+  font-weight: bold;
+  position:relative;
+  width:200px;
+  text-align:center;
+  line-height:40px;
+}
+.arrow-container:after{
+    content:"";
+    position:absolute;
+    height:0;
+    width:0;
+    left:100%;
+    top:0;
+    border:20px solid transparent;
+    border-left: 20px solid red;
 }

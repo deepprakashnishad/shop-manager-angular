@@ -1,9 +1,18 @@
 .full-image{
     height: auto;
 }
+
 @media(min-width: 768px){
     .full-image{
         max-width: 100%;
+    }
+
+    .image-container{
+        padding: 32px;
+    }
+    
+    .info-container{
+        padding: 32px;
     }
 }
 
@@ -11,12 +20,34 @@
     .full-image{
         max-width: 50%;
     }
+
+    .image-container{
+        padding: 32px;
+    }
+    
+    .info-container{
+        padding: 32px;
+    }
 }
 
 @media(max-width: 400px){
     .full-image{
         max-width: 100%;
     }
+
+    .image-container{
+        padding: 16px;
+    }
+    
+    .info-container{
+        padding: 16px;
+    }
+}
+
+.guide-image-container{
+    border: 1px solid #d3d3d3;
+    border-radius: 5px;
+    padding: 4px;
 }
 
 ul.discount-list{
@@ -32,8 +63,8 @@ ul.discount-list{
 }
 
 .product-name{
-    font-size: large;
-    color: #888888;
+    font-size: larger;
+    font-weight: bold;
 }
 
 .product-lname{
@@ -43,12 +74,13 @@ ul.discount-list{
 .price{
     font-size: large;
     font-weight: bold;
+    color: #f93a04;
 }
 
 .original-price{
     font-size: large;
     text-decoration: line-through;
-    color: #888888;
+    color: #f93a04;
 }
 
 .rating-container{
@@ -64,3 +96,18 @@ ul.discount-list{
     width: 100%;
     min-width: unset !important;
 }
+
+.full-height{
+    height: 100%;
+}
+
+.ingredients{
+    color: #296003;
+}
+
+.ingredients-title{
+    color: #296003;
+    font-weight: bold;
+    font-size: large;
+}
+

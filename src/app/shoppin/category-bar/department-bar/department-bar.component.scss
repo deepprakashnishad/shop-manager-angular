@@ -1,0 +1,27 @@
+.category-item{
+    border: 2px solid #f93a04;
+    color: #f93a04;
+    border-radius: 15px;
+    min-width: 50px;
+    min-height: 50px;
+    text-align: center;
+    align-items: center;
+}
+
+.selected-category{
+    border: 2px dotted #296003;
+    color: #296003;
+    border-radius: 15px;
+    min-width: 50px;
+    min-height: 50px;
+    text-align: center;
+    align-items: center;
+}
+
+.example-viewport{
+    overflow-x: hidden;
+}
+
+.item-container{
+    overflow-x: auto;
+}

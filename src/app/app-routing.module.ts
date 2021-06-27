@@ -19,6 +19,9 @@ import { ProductComponent } from './admin/product/product.component';
 import { SidenavComponent } from './admin/sidenav/sidenav.component';
 import { StaticPageComponent } from './static-page/static-page.component';
 import { DeliveryComponent } from './shoppin/delivery/delivery.component';
+import { ActivityLogComponent } from './admin/activity-log/activity-log.component';
+import { PickupPointComponent } from './admin/shoppin/order/pickup-point/pickup-point.component';
+import { SectionEditorComponent } from './admin/shoppin/section-editor/section-editor.component';
 // import {HomeComponent} from './shoppin/home/home.component';
 
 const routes: Routes = [
@@ -54,7 +57,7 @@ const routes: Routes = [
 		data: { title: "Delivery" }
 	},
 
-	/* {
+	{
 		path: 'admin', 
 		component: SidenavComponent,
 		canActivate: [AuthGuardService], 
@@ -154,15 +157,37 @@ const routes: Routes = [
 				canDeactivate:[CanDeactivateGuardService],
 				data: { title: 'Role', permissions: []}
 			},
-		
+			{
+				path: 'activity-log', 
+				component: ActivityLogComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Activity Log', permissions: ['SHOP_EDITOR']}
+			},	
+			{
+				path: 'pickup-point', 
+				component: PickupPointComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Permission', permissions: []}
+			},
+			{
+				path: 'create-edit-section', 
+				component: SectionEditorComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Permission', permissions: []}
+			},	
+			{path: 'person', loadChildren: './../person/person.module#PersonModule', canLoad: [AuthGuardService],
+				data:{title: 'Person', resources: ['CREATE_PERSON', 'UPDATE_PERSON', 'DELETE_PERSON']}},
 		]
-	}, */
+	},
 	
 	/* {path: 'person', loadChildren: './person/person.module#PersonModule', canLoad: [AuthGuardService],
 		data:{title: 'Person', resources: ['CREATE_PERSON', 'UPDATE_PERSON', 'DELETE_PERSON']}}, */
 
-	{path: 'admin', loadChildren: './admin/admin.module#AdminModule', canLoad: [AuthGuardService],
-		data:{title: 'Admin', resources: []}},
+	/* {path: 'admin', loadChildren: './admin/admin.module#AdminModule', canLoad: [AuthGuardService],
+		data:{title: 'Admin', resources: []}}, */
 ];
 
 @NgModule({

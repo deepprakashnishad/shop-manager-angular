@@ -43,7 +43,7 @@ export class CategoryComponent implements OnInit {
 
   openAddEditCategoryDialog(category: Category){
     const dialogRef = this.dialog.open(AddEditCategoryComponent,{
-      height: '400px',
+      height: '700px',
       width: '900px',
     });
 

@@ -50,7 +50,9 @@ import { ColorPickerModule } from 'ngx-color-picker';
 import { ProductSelectorComponent } from './product/product-selector/product-selector.component';
 import { ShoppinModule } from '../shoppin/shoppin.module';
 import { SelectionProductCardComponent } from './product/selection-product-card/selection-product-card.component';
-
+import { ActivityLogComponent } from './activity-log/activity-log.component';
+import { NgxJsonViewerModule } from 'ngx-json-viewer';
+import { DeliveryComponent } from './delivery/delivery.component';
 
 @NgModule({
   declarations: [
@@ -98,13 +100,16 @@ import { SelectionProductCardComponent } from './product/selection-product-card/
     SectionEditorComponent,
     CreateEditSectionComponent,
     ProductSelectorComponent,
-    SelectionProductCardComponent
+    SelectionProductCardComponent,
+    ActivityLogComponent,
+    DeliveryComponent
   ],
   imports: [
     SharedModule,
     QuillModule,
     AdminRoutingModule,
     ColorPickerModule,
+    NgxJsonViewerModule,
     ShoppinModule
   ],
   exports: [

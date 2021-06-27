@@ -23,6 +23,12 @@ export class ProductService {
   			catchError(this.handleError('Get Token', null)));
   }
 
+  getProductsByCategory(selectedCategoryId: string): Observable<any> {
+  	return this.http.get<any>(`${this.productUrl}/getProductByCategoryId?categoryId=${selectedCategoryId}`)
+  		.pipe(
+  			catchError(this.handleError('Get Token', null)));
+  }
+
   getProductById(productId): Observable<Product>{
     return this.http.get<Product>(`${this.productUrl}/${productId}`)
       .pipe(
@@ -36,7 +42,15 @@ export class ProductService {
   }
 
   getByFilter(filterCriteria): Observable<Array<Product>>{
-    return this.http.get<Product>(`${this.productUrl}/getByFilter?filter=${filterCriteria}`)
+    var criteriaStr = "";
+    for(var criteria in filterCriteria){
+      if(criteriaStr.length>0){
+        criteriaStr = `${criteriaStr}&${criteria}=${filterCriteria[criteria]}`;
+      }else{
+        criteriaStr = `${criteria}=${filterCriteria[criteria]}`;
+      }
+    }
+    return this.http.get<Product>(`${this.productUrl}/getByFilter?${criteriaStr}`)
       .pipe(
         catchError(this.handleError('Get Token', null))); 
   }

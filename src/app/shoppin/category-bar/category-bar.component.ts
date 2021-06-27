@@ -1,5 +1,6 @@
 import { trigger, state, style, transition, animate } from '@angular/animations';
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Router } from '@angular/router';
 import { Category } from '../../admin/category/category';
 import { CategoryService } from '../../admin/category/category.service';
 import { CategoryTreeNode } from '../../admin/category/CategoryTreeNode';
@@ -32,10 +33,12 @@ export class CategoryBarComponent implements OnInit {
   categories: Array<CategoryTreeNode>;
   isCategoryBarOpen: boolean = false;
 
+  @Output("categorySelected") categorySelected: EventEmitter<any> = new EventEmitter();
+
   constructor(
-    private categoryService: CategoryService
+    private categoryService: CategoryService,
+    private router: Router
   ) { 
-    console.log("Haribol");
   }
 
   ngOnInit() {
@@ -50,5 +53,9 @@ export class CategoryBarComponent implements OnInit {
 
   open(){
     this.isCategoryBarOpen = true;
+  }
+
+  itemSelected(item){
+    this.router.navigate(['/product-list'], {queryParams: {taxonomy: item.ancestors}});
   }
 }

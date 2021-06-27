@@ -7,6 +7,7 @@ import { OrderDetailComponent } from './order/order-detail/order-detail.componen
 import { OrderListComponent } from './order/order-list/order-list.component';
 import { OrderReviewComponent } from './order/order-review/order-review.component';
 import { PaymentPageComponent } from './payment-page/payment-page.component';
+import { ProductByCategoryComponent } from './product/product-by-category/product-by-category.component';
 import { ProductDetailComponent } from './product/product-detail/product-detail.component';
 import { ProductListComponent } from './product/product-list/product-list.component';
 
@@ -50,6 +51,13 @@ const routes: Routes = [
 	{
 		path: 'payment-page', 
 		component: PaymentPageComponent,
+		canActivate: [AuthGuardService], 
+		canDeactivate:[CanDeactivateGuardService],
+		data: { title: 'Order Review', isLoggedIn: true, loginErrorMessage:"Please login to checkout", permissions: []}
+	},
+	{
+		path: 'product-by-category', 
+		component: ProductByCategoryComponent,
 		canActivate: [AuthGuardService], 
 		canDeactivate:[CanDeactivateGuardService],
 		data: { title: 'Order Review', isLoggedIn: true, loginErrorMessage:"Please login to checkout", permissions: []}

@@ -18,4 +18,7 @@ export class MenuItemComponent implements OnInit {
   ngOnInit() {
   }
 
+  itemSelected(item){
+    this.router.navigate(['/product-list'], {queryParams:{taxonomy: item.ancestors}});
+  }
 }

@@ -11,6 +11,7 @@ import { Facet } from './../../facet/facet';
 import { Observable } from 'rxjs';
 import { NotifierService } from 'angular-notifier';
 import { AngularFireStorage } from '@angular/fire/storage';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-create-product',
@@ -39,6 +40,7 @@ export class CreateProductComponent implements OnInit {
   		private productService: ProductService,
       private facetService: FacetService,
       private notifierService: NotifierService,
+      private location: Location,
       private afs: AngularFireStorage
 	) { 
   		
@@ -47,8 +49,8 @@ export class CreateProductComponent implements OnInit {
   	ngOnInit() {
 	  	this.productForm = this.fb.group({
 	  		cntlName: ['', [Validators.required]],
-	  		cntlLName: ['', [Validators.required]],
-        taxCntl: ['', [Validators.required]]
+	  		cntlLName: [''],
+        taxCntl: ['']
 	  	});
   	}
 
@@ -176,6 +178,7 @@ export class CreateProductComponent implements OnInit {
 
     saveFacets($event, facetType){
       if(facetType==="primary"){
+        console.log($event);
         this.product.attrs = $event;
       }else if(facetType==="secondary"){
         this.product.sattrs = $event;
@@ -226,5 +229,11 @@ export class CreateProductComponent implements OnInit {
       }else{
         console.log(this.product);
       }
+    }
+
+    navigateBack(){
+      console.log("Hare Krishna");
+      
+      this.location.back();
     }
 }

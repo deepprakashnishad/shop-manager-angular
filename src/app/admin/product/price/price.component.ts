@@ -25,9 +25,10 @@ export class PriceComponent implements OnInit {
 	index: number;
 
 	store: Store;
-	costPrice: number;
+	costPrice: number=0.0;
 	sellPrice: number;
 	stock: number;
+  maxAlwdQty: number = 99;
 	currency: string="INR";
 	saleDetail: SaleDetail;
 	saleDetailList: SaleDetail[];
@@ -123,15 +124,13 @@ export class PriceComponent implements OnInit {
   }
 
   addSaleDetail(){
-  	if(this.saleDetail.title !== undefined && this.saleDetail.title !== ""){
-      if(this.saleDetailList ===null || this.saleDetailList === null){
-        this.saleDetailList = [];
-      }
-  		this.saleDetailList.push(this.saleDetail);
-  		this.saleDetail = {qty:1, saleStartDate: (new Date()).toString(), title:"", salePrice:0.0, discount:0.0,
-  		discountPercentage:0.0,
-  		saleEndDate: (new Date(new Date().setFullYear(new Date().getFullYear() + 1))).toString()};
-  	}
+    if(this.saleDetailList ===null || this.saleDetailList === null){
+      this.saleDetailList = [];
+    }
+    this.saleDetailList.push(this.saleDetail);
+    this.saleDetail = {qty:1, saleStartDate: (new Date()).toString(), title:"", salePrice:0.0, discount:0.0,
+    discountPercentage:0.0,
+    saleEndDate: (new Date(new Date().setFullYear(new Date().getFullYear() + 1))).toString()};
   }
 
   deleteSaleDetail(saleDetail, index){
@@ -176,7 +175,8 @@ export class PriceComponent implements OnInit {
       sellPrice: this.sellPrice,
       currency: this.currency,
       discount: this.saleDetailList,
-      qty: this.stock
+      qty: this.stock,
+      maxAlwdQty: this.maxAlwdQty
     };
 
     this.productService.updateProduct(data).subscribe((result)=>{

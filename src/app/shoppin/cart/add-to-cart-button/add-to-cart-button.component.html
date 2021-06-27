@@ -1,6 +1,6 @@
 <div class="full-width">
-  <button class="full-width" *ngIf="qty===0" mat-raised-button color="accent"  (click)="updateQuantity(qty+1)">
-    Add to cart <mat-icon>add_shopping_cart</mat-icon>
+  <button class="outline-button" *ngIf="qty===0" mat-raised-button color="accent"  (click)="updateQuantity(qty+1)">
+    Add Item <mat-icon>add_shopping_cart</mat-icon>
   </button>
 </div>
 <div class="qty-controller" *ngIf="qty>0" fxLayout fxLayoutAlign="center center">
@@ -9,8 +9,6 @@
     <mat-form-field>
       <div style="text-align:center;">
         <input type="number" matInput [formControl]="qtyControl" [(ngModel)]="qty" readonly>
-        <!-- <input type="number" matInput [formControl]="qtyControl" [(ngModel)]="qty" 
-        (ngModelChange)="updateQuantity($event)"> -->
       </div>
     </mat-form-field>
   </form>

@@ -1,8 +1,8 @@
 import { Injectable, Inject } from '@angular/core';
 import { environment } from './../../../environments/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
-import { retry, catchError } from 'rxjs/operators';
+import { Observable, of, throwError } from 'rxjs';
+import { retry, catchError, tap } from 'rxjs/operators';
 import { Category } from './category';
 import { CategoryTreeNode } from './CategoryTreeNode';
 
@@ -19,6 +19,12 @@ export class CategoryService {
   ) {
      this.categoryUrl = environment.baseurl + '/category';
      this.categoryTreeUrl = environment.baseurl + '/CategoryTree'
+  }
+
+  getDepartments(): Observable<Array<Category>> {
+  	return this.http.get<Category>(`${this.categoryUrl}?isDepartment=true`)
+  		.pipe(
+  			catchError(this.handleError('Get Token', null)));
   }
 
   getCategories(): Observable<Array<Category>> {
@@ -79,6 +85,13 @@ export class CategoryService {
     return this.http.get<CategoryTreeNode>(`${this.categoryUrl}/fetchCategoryTree`)
       .pipe(
         catchError(this.handleError('Get Token', null)));   
+  }
+
+  getSearchOptions(searchStr): Observable<Array<any>> {
+    var opts = [];
+  	return opts.length ?
+    of(opts) :
+    this.http.get<any>(`${this.categoryUrl}/getSearchOptions?searchStr=${searchStr}`).pipe(tap(data => opts = data));
   }
 
   private handleError<T> (operation = 'operation', result?: T) {

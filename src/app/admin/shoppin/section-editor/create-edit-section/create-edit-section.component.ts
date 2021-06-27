@@ -14,6 +14,7 @@ export class CreateEditSectionComponent implements OnInit {
 
   title: string = "Create Section";
   section: Section = new Section();
+  uploadPath: string;
 
   constructor(
     public dialogRef: MatDialogRef<CreateEditSectionComponent>,
@@ -27,7 +28,7 @@ export class CreateEditSectionComponent implements OnInit {
 
     if(this.title.indexOf("Create")===-1 && this.data.section){
       this.section = this.data.section;
-      console.log(this.section);
+      this.uploadPath = `categories/${this.section.id}`;
     }
   }
 
@@ -46,5 +47,9 @@ export class CreateEditSectionComponent implements OnInit {
         this.dialogRef.close(this.section);
       });
     }
+  }
+
+  uploadCompleted($event){
+    this.section.imgs = $event;
   }
 }

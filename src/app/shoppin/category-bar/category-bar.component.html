@@ -10,7 +10,7 @@
       </span>
       <!-- Leaf node buttons here -->
       <span *ngIf="!item.childrens || item.childrens.length === 0">
-        <button mat-button [routerLink]="item.id">
+        <button mat-button (click)="itemSelected(item)">
           {{item.title}}
         </button>
       </span>
@@ -31,9 +31,9 @@
         </button>
         <app-menu-item #menu [items]="item.childrens"></app-menu-item>
       </span>
-      <!-- Leaf node buttons here -->
+      <!-- Leaf node buttons here --> 
       <span *ngIf="!item.childrens || item.childrens.length === 0">
-        <button mat-button [routerLink]="item.id">
+        <button mat-button (click)="itemSelected(item)">
           {{item.title}}
         </button>
       </span>

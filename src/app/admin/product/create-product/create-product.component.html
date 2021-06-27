@@ -1,3 +1,7 @@
+<div fxLayout fxLayoutAlign="end start" style="background-color: white;">
+	<button class="back-button" mat-icon-button color="primary" (click)="navigateBack()"><mat-icon>close</mat-icon></button>	
+</div>
+
 <mat-vertical-stepper linear>
 	<mat-step [stepControl]="productForm" label="Product title &amp; brand">
 		<form [formGroup]="productForm" fxLayout fxLayoutGap="16px">
@@ -5,11 +9,11 @@
 				<input type="text" matInput formControlName="cntlName" required="true" [(ngModel)]="product.name" placeholder="Name" />
 			</mat-form-field>
 			<mat-form-field>
-				<input type="text" matInput formControlName="cntlLName" required="true" [(ngModel)]="product.lname" placeholder="Full Name" />
+				<input type="text" matInput formControlName="cntlLName" [(ngModel)]="product.lname" placeholder="Full Name" />
 			</mat-form-field>
 			<app-brand-selector matInput (brandSelected)="brandSelected($event)" [brand]="product.brand"></app-brand-selector>
 			<mat-form-field>
-				<input type="text" matInput formControlName="taxCntl" required="true" [(ngModel)]="product.tax" placeholder="Tax(SGST+CGST In percent)" />
+				<input type="text" matInput formControlName="taxCntl" [(ngModel)]="product.tax" placeholder="Tax(SGST+CGST In percent)" />
 			</mat-form-field>
 	    </form>
 		<button mat-raised-button color="primary" (click)="createProduct()">Save</button>
@@ -28,9 +32,6 @@
 				</div>
 			</cdk-virtual-scroll-viewport>
 		</div>
-		<!-- <li *ngFor="let image of product?.assets?.imgs" style="list-style: none;">
-			<img [src]="image" height="200vh" width="200vh"/>
-		</li> -->
 		<button mat-raised-button color="primary" matStepperPrevious>Previous</button>
 		<button mat-raised-button color="primary" (click)="updateProduct()">Save</button>
 		<button mat-raised-button color="primary" matStepperNext>Next</button>

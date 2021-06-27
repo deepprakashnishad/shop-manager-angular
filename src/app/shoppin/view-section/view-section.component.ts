@@ -1,9 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { Router } from '@angular/router';
 import { Product } from 'src/app/admin/product/product';
 import { ProductService } from 'src/app/admin/product/product.service';
 import { Section } from 'src/app/admin/shoppin/section-editor/section';
-import { SectionService } from 'src/app/admin/shoppin/section-editor/section.service';
 
 @Component({
   selector: 'app-view-section',
@@ -14,30 +13,32 @@ export class ViewSectionComponent implements OnInit {
 
   @Input() section: Section;
   products: Array<Product>;
+  sectionImage: string;
 
   constructor(
     private productService: ProductService,
-    private router: Router
+    private router: Router,
   ) { }
 
   ngOnInit() {
-    if(this.section.type.toLowerCase().includes("custom")){
-      this.productService.getByIds(this.section.productIds).subscribe(result=>{
-        this.products = result;
-      });
-    }else{
-      /* this.productService.getByFilter(this.section.productIds).subscribe(result=>{
-        this.products = result;
-      }); */
+    this.productService.getByFilter(this.section.productIds).subscribe(result=>{
+      this.products = result;
+    });
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    //Called before any other lifecycle hook. Use it to inject dependencies, but avoid any serious work here.
+    //Add '${implements OnChanges}' to the class.
+    if(changes['section'] && changes['section']['currentValue']){
+      if(this.section?.imgs?.downloadUrl){
+        this.sectionImage = this.section.imgs['downloadUrl'];
+      }
     }
   }
 
-  navigateToProductGrid(){
-    console.log("Hello");
-    console.log(this.section.type.toLowerCase());
-    
+  navigateToProductGrid(){    
     if(this.section.type.toLowerCase().includes("custom")){
-      this.router.navigate(['product-list', {queryParams: {ids: this.section.productIds}}]);
+      this.router.navigate(['product-list'], {queryParams: {productIds: this.section.productIds.join(",")}});
     }
   }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit, HostBinding } from '@angular/core';
+import { Component, OnInit, HostBinding, Input } from '@angular/core';
 import {
   trigger,
   state,
@@ -33,6 +33,7 @@ import {
 export class CartFloatingButtonComponent implements OnInit {
 
   isActive: boolean = false;
+  @Input("isAbsolute") isAbsolute: boolean = true;
 
   constructor() { }
 

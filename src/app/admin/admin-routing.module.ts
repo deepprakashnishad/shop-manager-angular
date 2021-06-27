@@ -20,6 +20,8 @@ import { HomeComponent } from './home/home.component';
 import { OrderComponent } from './shoppin/order/order.component';
 import { PickupPointComponent } from './shoppin/order/pickup-point/pickup-point.component';
 import { SectionEditorComponent } from './shoppin/section-editor/section-editor.component';
+import { ActivityLogComponent } from './activity-log/activity-log.component';
+import { DeliveryComponent } from './delivery/delivery.component';
 
 const routes: Routes = [
 	
@@ -83,6 +85,13 @@ const routes: Routes = [
 				data: { title: 'Static Pages', permissions: ['SHOP_EDITOR']}		
 			},
 			{
+				path: 'delivery',
+				component: DeliveryComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Static Pages', permissions: ['SHOP_EDITOR']}		
+			},
+			{
 				path: 'order',
 				component: OrderComponent,
 				canActivate: [AuthGuardService], 
@@ -141,6 +150,13 @@ const routes: Routes = [
 				canActivate: [AuthGuardService], 
 				canDeactivate:[CanDeactivateGuardService],
 				data: { title: 'Role', permissions: []}
+			},	
+			{
+				path: 'activity-log', 
+				component: ActivityLogComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Activity Log', permissions: ['SHOP_EDITOR']}
 			},	
 			{path: 'person', loadChildren: './../person/person.module#PersonModule', canLoad: [AuthGuardService],
 				data:{title: 'Person', resources: ['CREATE_PERSON', 'UPDATE_PERSON', 'DELETE_PERSON']}},

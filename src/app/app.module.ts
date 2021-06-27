@@ -11,20 +11,13 @@ import {AngularFireAuth} from '@angular/fire/auth';
 import { AppComponent } from './app.component';
 import { httpInterceptorProviders } from './http-interceptors/index';
 import { NavigationComponent } from './navigation/navigation.component';
-import { HomeComponent } from './shoppin/home/home.component';
 import { environment } from '../environments/environment';
 import { QuillModule } from 'ngx-quill';
 import { NotifierModule, NotifierOptions } from 'angular-notifier';
-import { CategoryBarComponent } from './shoppin/category-bar/category-bar.component';
-import { MenuItemComponent } from './shoppin/category-bar/menu-item/menu-item.component';
 import { MatCarouselModule } from '@ngbmodule/material-carousel';
-import { ProductComponent } from './shoppin/product/product.component';
-import { ProdHorizontalListComponent } from './shoppin/product/prod-horizontal-list/prod-horizontal-list.component';
-import { ProdCardComponent } from './shoppin/product/prod-card/prod-card.component';
-import { CartComponent } from './shoppin/cart/cart.component';
 import { ShoppinModule } from './shoppin/shoppin.module';
-import { AdminModule } from './admin/admin.module';
 import { StaticPageComponent } from './static-page/static-page.component';
+import { AdminModule } from './admin/admin.module';
 
 const notifierDefaultOptions: NotifierOptions = {
   position: {
@@ -70,7 +63,7 @@ const notifierDefaultOptions: NotifierOptions = {
   declarations: [				
       AppComponent,
       NavigationComponent,
-      StaticPageComponent
+      StaticPageComponent,
    ],
   imports: [
     BrowserModule,
@@ -79,17 +72,17 @@ const notifierDefaultOptions: NotifierOptions = {
     AuthenticationModule,
     NotifierModule.withConfig(notifierDefaultOptions),
     ShoppinModule,
-    // AdminModule,
+    AdminModule,
     SharedModule,
     QuillModule.forRoot(),
-    AngularFireModule.initializeApp(environment.firebase, "fir-erp-944d6"),
+    AngularFireModule.initializeApp(environment.firebase, environment.firebase.projectId),
     AngularFireStorageModule,
     AppRoutingModule,
     MatCarouselModule.forRoot()
   ],
   providers: [
     httpInterceptorProviders, AngularFireAuth, 
-    { provide: BUCKET, useValue: 'fir-erp-944d6.appspot.com' },
+    { provide: BUCKET, useValue: environment.firebase.storageBucket },
   ],
   bootstrap: [AppComponent],
   schemas: [NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA]

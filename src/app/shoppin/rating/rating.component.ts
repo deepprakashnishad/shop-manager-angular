@@ -13,7 +13,7 @@ export class RatingComponent implements OnInit {
   @Input("givenTo") givenTo;
   @Input("type") type;
   @Input("ratings") ratings:Array<Rating>=[];
-  options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  options: Intl.DateTimeFormatOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
 
   constructor(
     private ratingService: RatingService

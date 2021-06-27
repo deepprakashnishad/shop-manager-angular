@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject,ViewChild } from '@angular/core';
+import { Component, OnInit, Inject,ViewChild, ChangeDetectorRef } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 import { CategoryChipInputComponent } from './../category-chip-input/category-chip-input.component';
@@ -25,8 +25,9 @@ export class AddEditCategoryComponent implements OnInit {
 
 	errors: Array<string> = [];
 	categoryForm: FormGroup;
-	category: Category;
+	category: Category = new Category();
   title: string;
+  uploadPath: string;
  
   constructor(
   	private categoryService: CategoryService,
@@ -34,6 +35,7 @@ export class AddEditCategoryComponent implements OnInit {
   	public dialogRef: MatDialogRef<AddEditCategoryComponent>,
     private authenticationService: AuthenticationService,
     private notifier: NotifierService,
+    private cdr: ChangeDetectorRef,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) { }
 
@@ -42,19 +44,21 @@ export class AddEditCategoryComponent implements OnInit {
   		title: ['', Validators.required],
   		isDepartment: [false]
   	});
+  }
 
-  	if(this.data && this.data.category){
+  ngAfterViewInit(): void {
+    if(this.data && this.data.category){
   		this.category = this.data.category;
       this.categoryInput.categories = this.category.childrens;
       this.primaryFacetsInput.facets = this.category.primaryFacets;
       this.secondaryFacetsInput.facets = this.category.secondaryFacets;
       this.filterFacetsInput.facets = this.category.filterFacets;
-
+      this.uploadPath = `categories/${this.category.id}`;
       this.title = `Edit ${this.data.category.title}`;
   	}else{
-  		this.category = new Category();
       this.title = "Add New Category";
-  	}
+  	}    
+    this.cdr.detectChanges();
   }
 
   save(category){
@@ -77,5 +81,9 @@ export class AddEditCategoryComponent implements OnInit {
   			this.errors.push(error.error.msg);
   		});
   	}
+  }
+
+  uploadCompleted($event){
+    this.category.imgs = $event;
   }
 }

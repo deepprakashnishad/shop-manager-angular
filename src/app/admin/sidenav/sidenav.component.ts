@@ -56,9 +56,11 @@ export class SidenavComponent implements OnDestroy, OnInit, AfterViewInit {
     {path: '/admin/role', title: 'Role'},
     {path: '/admin/person', title: 'Users'},
     {path: '/admin/static-pages', title: 'Static Page'},
+    {path: '/admin/delivery', title: 'Delivery'},
     {path: '/admin/order', title: 'Orders'},
     {path: '/admin/pickup-point', title: 'Pickup Points'},
-    {path: '/admin/create-edit-section', title: 'Section Editor'}
+    {path: '/admin/create-edit-section', title: 'Section Editor'},
+    {path: '/admin/activity-log', title: 'Activity Logs'},
   ];
 
 	ngAfterViewInit() {}

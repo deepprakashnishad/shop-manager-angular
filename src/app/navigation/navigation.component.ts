@@ -1,4 +1,4 @@
-import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { Component, HostListener, Inject, NgZone, OnInit, Renderer2, ViewChild } from '@angular/core';
 import {Router, RoutesRecognized} from '@angular/router';
 import {AuthenticationService} from '../authentication/authentication.service';
 import { Title } from '@angular/platform-browser';
@@ -6,6 +6,11 @@ import { StaticPageService } from '../admin/static-page/static-page.service';
 import { Page } from '../admin/static-page/page';
 import { trigger, state, style, transition, animate } from '@angular/animations';
 import { CategoryBarComponent } from '../shoppin/category-bar/category-bar.component';
+import {CdkScrollable, ScrollDispatcher} from '@angular/cdk/scrolling';
+import { map } from 'rxjs/operators';
+import { DOCUMENT } from '@angular/common';
+import ScrollManager from 'window-scroll-manager';
+
 
 @Component({
 	selector: 'app-navigation',
@@ -37,13 +42,20 @@ export class NavigationComponent implements OnInit {
 	name: String;
 	pages: Array<Page> = [];
 	@ViewChild(CategoryBarComponent) categoryBar: CategoryBarComponent;
+	@ViewChild("navToolbar") navToolbar;
+
+	private readonly SHRINK_TOP_SCROLL_POSITION = 5;
+	shrinkToolbar = false;
+	elementPosition: any;
 
   	constructor(
 		private authenticationService: AuthenticationService,
 		private router: Router,
 		private pageService: StaticPageService,
 		private titleService: Title,
-		private renderer: Renderer2
+		private renderer: Renderer2,
+		private scrollDispatcher: ScrollDispatcher,
+		private ngZone: NgZone,
 	) { }
 
 	ngOnInit() {
@@ -65,12 +77,23 @@ export class NavigationComponent implements OnInit {
 			this.pages = result;
 		})
 
-		this.renderer.listen('window', 'click', (e: Event)=>{
-			/* if(this.categoryBar.isCategoryBarOpen){
-				this.categoryBar.isCategoryBarOpen = false;
-			} */
-		});
+		this.renderer.listen('window', 'click', (e: Event)=>{});	
 	}
+
+	ngAfterViewInit(): void {
+	}
+
+	/* @HostListener('document:keydown', ['$event']) handleKeydown(e: KeyboardEvent){
+		console.log(e);
+    } */
+
+	@HostListener('document:scroll', []) scrollHandler(){
+		console.log("I am scrolled");
+    }
+
+	@HostListener('window:scroll', []) windowScrollHandler(){
+		console.log("I am scrolled");
+    }
 
 	toggleLoginStatus(isLoggedIn){
 		if(isLoggedIn){

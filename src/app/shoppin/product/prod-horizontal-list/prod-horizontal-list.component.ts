@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { Product } from 'src/app/admin/product/product';
 import { ProductService } from 'src/app/admin/product/product.service';
 
@@ -10,7 +10,8 @@ import { ProductService } from 'src/app/admin/product/product.service';
 })
 export class ProdHorizontalListComponent implements OnInit {
 
-  products: Array<Product> = [];
+  @Input("products") products: Array<Product> = [];
+  @Input("slidesPerView") slidesPerView = 3;
 
   constructor(
     private productService: ProductService
@@ -18,9 +19,6 @@ export class ProdHorizontalListComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.productService.getProducts().subscribe(result=>{
-      this.products = result;
-    });
+    
   }
-
 }

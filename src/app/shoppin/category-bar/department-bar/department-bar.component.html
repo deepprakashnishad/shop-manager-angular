@@ -1,0 +1,18 @@
+<!-- <div class="item-container" fxLayout>
+  <div class="item-card" *ngFor="let category of categories; let i=index;">
+    <div class="category-item">{{category.title}}</div>
+  </div>
+</div> -->
+
+<swiper 
+  [slidesPerView]="3"
+  [spaceBetween]="50"
+  [navigation]="true"
+  >
+  <ng-template class="clickable" swiperSlide *ngFor="let category of categories; let i=index;">
+    <div [ngClass]="selectedCategoryId && selectedCategoryId===category.id?'selected-category':'category-item'" fxLayout fxLayoutAlign="center center" (click)="navigateByDepartment(category)">
+      <img *ngIf="category.imgs" [src]="category.imgs['downloadUrl']" height="45px" width="45px"/>
+      {{category.title}}
+    </div>
+  </ng-template>
+</swiper>
