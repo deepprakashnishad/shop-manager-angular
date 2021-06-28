@@ -22,6 +22,7 @@ import { DeliveryComponent } from './shoppin/delivery/delivery.component';
 import { ActivityLogComponent } from './admin/activity-log/activity-log.component';
 import { PickupPointComponent } from './admin/shoppin/order/pickup-point/pickup-point.component';
 import { SectionEditorComponent } from './admin/shoppin/section-editor/section-editor.component';
+import { DeliveryConfigComponent } from './admin/delivery-config/delivery-config.component';
 // import {HomeComponent} from './shoppin/home/home.component';
 
 const routes: Routes = [
@@ -170,6 +171,13 @@ const routes: Routes = [
 				canActivate: [AuthGuardService], 
 				canDeactivate:[CanDeactivateGuardService],
 				data: { title: 'Permission', permissions: []}
+			},
+			{
+				path: 'delivery',
+				component: DeliveryConfigComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'Static Pages', permissions: ['SHOP_EDITOR']}		
 			},
 			{
 				path: 'create-edit-section', 

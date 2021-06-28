@@ -21,7 +21,7 @@ import { OrderComponent } from './shoppin/order/order.component';
 import { PickupPointComponent } from './shoppin/order/pickup-point/pickup-point.component';
 import { SectionEditorComponent } from './shoppin/section-editor/section-editor.component';
 import { ActivityLogComponent } from './activity-log/activity-log.component';
-import { DeliveryComponent } from './delivery/delivery.component';
+import { DeliveryConfigComponent } from './delivery-config/delivery-config.component';
 
 const routes: Routes = [
 	
@@ -86,7 +86,7 @@ const routes: Routes = [
 			},
 			{
 				path: 'delivery',
-				component: DeliveryComponent,
+				component: DeliveryConfigComponent,
 				canActivate: [AuthGuardService], 
 				canDeactivate:[CanDeactivateGuardService],
 				data: { title: 'Static Pages', permissions: ['SHOP_EDITOR']}		

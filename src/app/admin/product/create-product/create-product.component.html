@@ -19,7 +19,7 @@
 		<button mat-raised-button color="primary" (click)="createProduct()">Save</button>
 	</mat-step>
 	<mat-step label="Images" optional="true">
-		<app-uploader [uploadPath]="uploadPath" (imageUploaded)="uploadCompleted($event)"></app-uploader> 
+		<app-uploader [uploadPath]="uploadPath" [maxAllowedFileSize]="512" (imageUploaded)="uploadCompleted($event)"></app-uploader> 
 		<div class="cdk-virtual-scroll-data-source-example" *ngIf="product?.assets?.imgs.length>0">
 			<cdk-virtual-scroll-viewport orientation="horizontal" itemSize="5" class="example-viewport">
 				<div *cdkVirtualFor="let image of product?.assets?.imgs; let i = index">

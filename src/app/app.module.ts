@@ -14,7 +14,6 @@ import { NavigationComponent } from './navigation/navigation.component';
 import { environment } from '../environments/environment';
 import { QuillModule } from 'ngx-quill';
 import { NotifierModule, NotifierOptions } from 'angular-notifier';
-import { MatCarouselModule } from '@ngbmodule/material-carousel';
 import { ShoppinModule } from './shoppin/shoppin.module';
 import { StaticPageComponent } from './static-page/static-page.component';
 import { AdminModule } from './admin/admin.module';
@@ -78,7 +77,6 @@ const notifierDefaultOptions: NotifierOptions = {
     AngularFireModule.initializeApp(environment.firebase, environment.firebase.projectId),
     AngularFireStorageModule,
     AppRoutingModule,
-    MatCarouselModule.forRoot()
   ],
   providers: [
     httpInterceptorProviders, AngularFireAuth, 

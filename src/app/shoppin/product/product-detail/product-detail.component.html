@@ -41,7 +41,7 @@
         <a class="outline-button" [routerLink]="'/'" mat-raised-button color="accent">Continue Shopping</a>
       </div>
       <br/><br/><br/>
-      <div *ngIf="product?.attrs && product?.attrs['Weight']">
+      <div *ngIf="product?.attrs && product?.attrs['Ingredients']">
         <div class="ingredients-title">Ingredients</div>
         <div class="ingredients">
           {{product.attrs['Ingredients']?.replace(",", ", ")}}
