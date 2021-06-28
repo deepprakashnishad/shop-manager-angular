@@ -41,6 +41,10 @@ export class AddToCartButtonComponent implements OnInit {
     }
 
     if(qty > this.product.qty){
+      var msg = `Only ${this.product.qty} ${this.product.qty===1?'is': 'are'} available`;
+      if(this.product.qty===0){
+        msg = "Out of stock";
+      }
       this.notifierService.notify("error", `Only ${this.product.qty} ${this.product.qty===1?'is': 'are'} available`);
       return;
     }

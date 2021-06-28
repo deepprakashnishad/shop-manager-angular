@@ -3,7 +3,7 @@
     Add Item <mat-icon>add_shopping_cart</mat-icon>
   </button>
 </div>
-<div class="qty-controller" *ngIf="qty>0" fxLayout fxLayoutAlign="center center">
+<div *ngIf="qty>0" fxLayout fxLayoutAlign="center center">
   <button color="accent" mat-icon-button (click)="updateQuantity(qty-1)"><mat-icon>remove_circle_outline</mat-icon></button>
   <form>
     <mat-form-field>

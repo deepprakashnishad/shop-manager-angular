@@ -2,7 +2,7 @@
   <mat-card-content>
     <div class="img-container responsive-img" fxLayout="column" fxFlexAlign="center space-between">
       <img fxFlexAlign="center" class="mouse-hand" [src]="product?.assets?.imgs[0]?.downloadUrl" height="180px" width="180px" (click)="showDetail()"/>
-      <div>{{product.brand.lname}}</div>
+      <div>{{product.brand.sname? product.brand.sname: product.brand.lname}}</div>
       <div class="full-width title  mouse-hand"  (click)="showDetail()">{{product.name}}</div>
       <div class="weight">{{product.attrs["Weight"]}}</div>
     </div>
@@ -13,9 +13,14 @@
             <span class="price">&nbsp;{{product.sellPrice | currency:'INR':'symbol-narrow'}}&nbsp;</span>
           </div>
           <div class="price">{{product.discount[0].salePrice | currency:'INR':'symbol-narrow'}}</div>
+          <div class="full-width center discount" 
+            *ngIf="product.discount!=null && product.discount[0]!=null">
+              {{product.discount[0]?.title?
+                product.discount[0]?.title: 
+                product.discount[0]?.discountPercentage+"% off"}}
+          </div>
         </div>
         <div class="price" *ngIf="product.discount==null || product.discount?.length===0">{{product.sellPrice | currency:'INR':'symbol-narrow'}}</div>
-        <div class="full-width center discount" *ngIf="product.discount!=null">{{product.discount[0].title}}</div>
       </div>   
       <app-add-to-cart-button [product]="product"></app-add-to-cart-button>
     </div>

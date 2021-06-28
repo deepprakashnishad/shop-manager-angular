@@ -1,5 +1,6 @@
 mat-card{
     padding: 0px;
+    max-width: 200px;
 }
 
 mat-card-content{
@@ -25,13 +26,6 @@ mat-card-content{
     font-weight: bold;
 }
 
-.qty-controller{
-    border: 1px solid;
-    border-radius: 5px;
-    border-color: goldenrod;
-    text-align: center;
-}
-
 .price{
     font-size: medium;
     font-weight: bold;
@@ -45,4 +39,5 @@ mat-card-content{
 .price-container{
     background-color: #f3f3f3;
     padding: 8px;
+    min-height: 75px;
 }

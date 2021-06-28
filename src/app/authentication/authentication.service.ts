@@ -25,7 +25,7 @@ export class AuthenticationService {
   redirectUrl: string;
   loginUrl: string;
   signupUrl: string;
-  isLoggedIn: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(true);
+  isLoggedIn: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
   constructor(
   	private http: HttpClient,
@@ -34,6 +34,9 @@ export class AuthenticationService {
   ) {
   	this.loginUrl = environment.baseurl+'/UserLogin/login';
   	this.signupUrl = environment.baseurl+'/UserLogin';
+    if(this.getTokenOrOtherStoredData("isLoggedIn")){
+      this.isLoggedIn.next(true);
+    }
   }
 
   authorizeUser(accessListReqd: string[]):boolean{
