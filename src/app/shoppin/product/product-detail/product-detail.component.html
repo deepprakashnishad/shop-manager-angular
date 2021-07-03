@@ -20,7 +20,9 @@
           </ng-template>
         </swiper>
       </div>
-      <img  fxFlexOrder.lt-md="1" fxFlexOrder.gt-sm="2" class="full-image" [src]="selectedImage" [@fade]="state" (@fade.done)="onDone($event)" />
+      <div fxFlexOrder.lt-md="1" fxFlexOrder.gt-sm="2">
+        <img class="responsive full-width" [src]="selectedImage" [@fade]="state" (@fade.done)="onDone($event)" />
+      </div>
     </div>
     <div class="info-container" fxlayout="column" fxLayoutGap="10px" fxFlex="50%">
       <div class="product-name">{{product?.name}}</div>

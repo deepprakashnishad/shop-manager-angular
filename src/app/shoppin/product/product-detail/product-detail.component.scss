@@ -6,6 +6,7 @@
 @media(min-width: 768px){
     .full-image{
         max-width: 100%;
+        object-fit: contain;
     }
 
     .image-container{

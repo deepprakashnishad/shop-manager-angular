@@ -1,6 +1,8 @@
 export const environment = {
   production: true,
   baseurl: "https://master-erp.herokuapp.com",
+  // baseurl: "https://fir-erp-944d6.web.app/api",
+  // baseurl: "http://localhost:5000",
   firebase:{
   	apiKey: "AIzaSyCYXMDwOfmUgxRqWUQPgPST2292-UmNz2M",
     authDomain: "fir-erp-944d6.firebaseapp.com",
