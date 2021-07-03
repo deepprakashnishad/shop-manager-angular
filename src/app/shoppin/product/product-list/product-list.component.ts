@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Product } from 'src/app/admin/product/product';
-import { ProductService } from 'src/app/admin/product/product.service';
+import { ProductService } from './../../product.service';
 
 export const STRING_SEARCH = "STRING_SEARCH";
 export const FILTER_SEARCH = "FILTER_SEARCH";

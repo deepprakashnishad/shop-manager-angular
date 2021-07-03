@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { Router } from '@angular/router';
 import { Product } from 'src/app/admin/product/product';
-import { ProductService } from 'src/app/admin/product/product.service';
+import { ProductService } from './../product.service';
 import { Section } from 'src/app/admin/shoppin/section-editor/section';
 
 @Component({

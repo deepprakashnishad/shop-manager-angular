@@ -46,7 +46,6 @@ export class LoginComponent implements OnInit{
       materialFormCardMobile: ['', [Validators.maxLength(10), Validators.required, Validators.minLength(10), Validators.pattern('[0-9]*')]],
       materialFormCardPasswordEx: ['', [Validators.required, Validators.minLength(4)]],
       materialFormCardConfirmPass: ['', Validators.required],
-      materialFormCardUsernameEx: ['', [Validators.required, Validators.minLength(4)]]
     }, {validator: MismatchPasswordValidator});
 
     this.loginForm = fb.group({
@@ -75,9 +74,8 @@ export class LoginComponent implements OnInit{
       const password = this.cardForm.get('materialFormCardPasswordEx').value;
       const email = this.cardForm.get('materialFormCardEmailEx').value;
       const mobile = this.cardForm.get('materialFormCardMobile').value;
-      const username = this.cardForm.get('materialFormCardUsernameEx').value;
       this.authService.signup(
-        {name: name, password: password, email: email, mobile: mobile, username: username}
+        {name: name, password: password, email: email, mobile: mobile}
         ).subscribe((authResponse) =>  {
           this.authResponse = authResponse;
           if (authResponse) {

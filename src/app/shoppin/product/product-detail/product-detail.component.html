@@ -28,11 +28,18 @@
       <div class="sub-title">Brand: {{product?.brand?.lname}}</div>
       <div class="sub-title" *ngIf="product?.attrs && product?.attrs['Weight']">Net Weight: {{product?.attrs['Weight']}}</div>
       <br/>
-      <div class="price" *ngIf="product.discount==null || product.discount?.length===0">{{product.sellPrice | currency:'INR':'symbol-narrow'}}</div>
+      <div class="price" *ngIf="product.discount==null || product.discount?.length===0">
+        {{product.sellPrice | currency:'INR':'symbol-narrow'}}
+      </div>
       <div *ngIf="product.discount?.length>0" fxLayout fxLayoutGap="10px">
         <div class="original-price">{{product.sellPrice | currency:'INR':'symbol-narrow'}}</div>
         <div class="price">{{product.discount[0].salePrice | currency:'INR':'symbol-narrow'}}</div>
-        <div class="secondary-title">{{product.discount[0].title}}</div>
+        <div class="secondary-title" 
+          *ngIf="product.discount!=null && product.discount[0]!=null">
+            {{product.discount[0]?.title?
+              product.discount[0]?.title: 
+              product.discount[0]?.discountPercentage+"% off"}}
+        </div>
       </div>
       <span>(Inclusive of all taxes)</span>
       <br/><br/><br/>

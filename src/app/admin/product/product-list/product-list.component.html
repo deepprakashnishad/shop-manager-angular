@@ -1,6 +1,6 @@
 <a mat-raised-button color="accent" routerLink="add">Add New Product</a>
 	<h3 [hidden]="productList.length===0">No product found</h3>
-	<div class="mat-elevation-z8" *ngIf="productList.length>0">
+	<div class="mat-elevation-z8" [hidden]="productList.length<=0">
 		<mat-form-field>
 			<input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
 		</mat-form-field>
@@ -12,7 +12,7 @@
 
 		  <ng-container matColumnDef="brand">
 		    <th mat-header-cell *matHeaderCellDef mat-sort-header> Brand </th>
-		    <td mat-cell *matCellDef="let element"> {{element.brand.lname}} </td>
+		    <td mat-cell *matCellDef="let element"> {{element.brand.sname}} </td>
 		  </ng-container>
 
 		  <ng-container matColumnDef="price">
@@ -31,8 +31,8 @@
 		  </ng-container>
 
 		  <ng-container matColumnDef="attr">
-		    <th mat-header-cell *matHeaderCellDef> Attributes </th>
-		    <td mat-cell *matCellDef="let element"> {{element.attr}} </td>
+		    <th mat-header-cell *matHeaderCellDef mat-sort-header> Max Qty </th>
+		    <td mat-cell *matCellDef="let element"> {{element.maxAlwdQty}} </td>
 		  </ng-container>
 
 		  <ng-container matColumnDef="status">

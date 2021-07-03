@@ -47,7 +47,7 @@ export class SectionService {
 
   updateProductIds(sectionId, productIds){
     return this.http.put<Section>(`${this.sectionUrl}`, {
-      "sectionId": sectionId,
+      "id": sectionId,
       "productIds": productIds
     })
     .pipe(

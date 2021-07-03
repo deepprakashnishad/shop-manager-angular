@@ -27,7 +27,7 @@ export class StaticPageComponent implements OnInit {
   ngOnInit() {
     this.page$ = this.route.paramMap.pipe(
       switchMap((params: ParamMap) =>
-      this.pageService.getPageById(params.get('id')))
+      this.pageService.getPageById(params.get('routeName')))
     );
 
     this.page$.subscribe((page)=>{

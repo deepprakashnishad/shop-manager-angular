@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { Product } from 'src/app/admin/product/product';
-import { ProductService } from 'src/app/admin/product/product.service';
+import { ProductService } from './../../product.service';
 
 @Component({
   selector: 'app-prod-horizontal-list',

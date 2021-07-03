@@ -4,8 +4,8 @@
 
 export const environment = {
   production: false,
-  // baseurl: "http://localhost:1337",
-  baseurl: "https://cook-zen.herokuapp.com/",
+  baseurl: "http://localhost:1337",
+  // baseurl: "https://cook-zen.herokuapp.com",
   firebase:{
   	apiKey: "AIzaSyCwOc-4ZQRxCj9QhUP73TKGzDhDJM2llN0",
     authDomain: "ng-erp-3dcfb.firebaseapp.com",

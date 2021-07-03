@@ -21,6 +21,7 @@ import { NotifierModule } from 'angular-notifier';
 import { AddressCardComponent } from './address/address-card/address-card.component';
 import { AddEditAddressComponent } from './address/add-edit-address/add-edit-address.component';
 import { AddressComponent } from './address/address.component';
+import { PersonModule } from '../person/person.module';
 
 @NgModule({
   declarations: [

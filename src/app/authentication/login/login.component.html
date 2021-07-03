@@ -17,7 +17,7 @@
 	            </span>
 	          </mat-form-field>
 	          <mat-form-field appearance="outline">
-	            <input matInput placeholder="Password" [type]="hide?'password':'text'" id="inputPassword" formControlName="inputPassword" class="form-control">
+	            <input matInput placeholder="Password" [type]="hide?'password':'text'" id="inputPassword" formControlName="inputPassword" class="form-control" (keyup.enter)="login()">
 	            <span matPrefix>
 	            	<i class="fa fa-lock prefix grey-text"></i>&nbsp;&nbsp;
 	            </span>
@@ -58,7 +58,7 @@
 
           <!-- Material input password -->
           <mat-form-field class="password" appearance="outline">
-            <input [type]="hide?'password':'text'" id="materialFormCardPasswordEx" formControlName="materialFormCardPasswordEx" class="form-control" matInput placeholder="Password" />
+            <input [type]="hide?'password':'text'" id="materialFormCardPasswordEx" formControlName="materialFormCardPasswordEx" class="form-control" matInput placeholder="Password" (keyup.enter)="onSubmit()" />
             <span matPrefix>
             	<i class="fa fa-lock prefix grey-text"></i>&nbsp;&nbsp;
             </span>
@@ -69,7 +69,7 @@
           	<span matPrefix>
             	<i class="fa fa-lock prefix grey-text"></i>&nbsp;&nbsp;
             </span>
-            <input type="password" id="materialFormCardConfirmPass" formControlName="materialFormCardConfirmPass" class="form-control" matInput placeholder="Confirm Password">
+            <input type="password" id="materialFormCardConfirmPass" formControlName="materialFormCardConfirmPass" class="form-control" matInput placeholder="Confirm Password" (keyup.enter)="onSubmit()">
             <mat-error *ngIf="cardForm.errors?.passwordMismatched && cardForm.controls['materialFormCardConfirmPass'].touched && cardForm.controls['materialFormCardPasswordEx'].touched && cardForm.controls['materialFormCardConfirmPass'].dirty &&
             cardForm.controls['materialFormCardPasswordEx'].dirty">Passwords do not match</mat-error>
           </mat-form-field>

@@ -11,7 +11,7 @@
   >
   <ng-template class="clickable" swiperSlide *ngFor="let category of categories; let i=index;">
     <div [ngClass]="selectedCategoryId && selectedCategoryId===category.id?'selected-category':'category-item'" fxLayout fxLayoutAlign="center center" (click)="navigateByDepartment(category)">
-      <img *ngIf="category.imgs" [src]="category.imgs['downloadUrl']" height="45px" width="45px"/>
+      <img *ngIf="category.imgs && category.imgs['downloadUrl']" [src]="category.imgs['downloadUrl']" height="45px" width="45px"/>
       {{category.title}}
     </div>
   </ng-template>

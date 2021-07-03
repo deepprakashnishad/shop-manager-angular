@@ -18,11 +18,13 @@ import { StoreComponent } from './admin/store/store.component';
 import { ProductComponent } from './admin/product/product.component';
 import { SidenavComponent } from './admin/sidenav/sidenav.component';
 import { StaticPageComponent } from './static-page/static-page.component';
+import { StaticPageComponent as AdminStaticPageComponent } from './admin/static-page/static-page.component';
 import { DeliveryComponent } from './shoppin/delivery/delivery.component';
 import { ActivityLogComponent } from './admin/activity-log/activity-log.component';
 import { PickupPointComponent } from './admin/shoppin/order/pickup-point/pickup-point.component';
 import { SectionEditorComponent } from './admin/shoppin/section-editor/section-editor.component';
 import { DeliveryConfigComponent } from './admin/delivery-config/delivery-config.component';
+import { PersonComponent } from './person/person.component';
 // import {HomeComponent} from './shoppin/home/home.component';
 
 const routes: Routes = [
@@ -48,7 +50,7 @@ const routes: Routes = [
 		data: { title: 'Product Detail', permissions: []}
 	},
 	{
-		path: 'static-page/:id',
+		path: 'static-page/:routeName',
 		component: StaticPageComponent,
 		data: { title: "Order Review" }
 	},
@@ -113,7 +115,7 @@ const routes: Routes = [
 			},
 			{
 				path: 'static-pages',
-				component: StaticPageComponent,
+				component: AdminStaticPageComponent,
 				canActivate: [AuthGuardService], 
 				canDeactivate:[CanDeactivateGuardService],
 				data: { title: 'Static Pages', permissions: ['SHOP_EDITOR']}		
@@ -142,6 +144,13 @@ const routes: Routes = [
 						component: ProductDetailComponent
 					},
 				]
+			},
+			{
+				path: 'person',
+				component: PersonComponent,
+				canActivate: [AuthGuardService], 
+				canDeactivate:[CanDeactivateGuardService],
+				data: { title: 'product', permissions: ['CREATE_PERSON', 'UPDATE_PERSON', 'DELETE_PERSON']},				
 			},
 			{
 				path: 'permission', 

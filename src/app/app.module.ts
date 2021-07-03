@@ -17,6 +17,7 @@ import { NotifierModule, NotifierOptions } from 'angular-notifier';
 import { ShoppinModule } from './shoppin/shoppin.module';
 import { StaticPageComponent } from './static-page/static-page.component';
 import { AdminModule } from './admin/admin.module';
+import { PersonModule } from './person/person.module';
 
 const notifierDefaultOptions: NotifierOptions = {
   position: {
@@ -72,6 +73,7 @@ const notifierDefaultOptions: NotifierOptions = {
     NotifierModule.withConfig(notifierDefaultOptions),
     ShoppinModule,
     AdminModule,
+    PersonModule,
     SharedModule,
     QuillModule.forRoot(),
     AngularFireModule.initializeApp(environment.firebase, environment.firebase.projectId),

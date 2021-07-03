@@ -58,9 +58,7 @@ const routes: Routes = [
 	{
 		path: 'product-by-category', 
 		component: ProductByCategoryComponent,
-		canActivate: [AuthGuardService], 
-		canDeactivate:[CanDeactivateGuardService],
-		data: { title: 'Order Review', isLoggedIn: true, loginErrorMessage:"Please login to checkout", permissions: []}
+		data: { title: 'Product List', permissions: []}
 	}
   ];
   

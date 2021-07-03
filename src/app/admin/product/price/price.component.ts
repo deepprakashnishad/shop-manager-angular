@@ -73,6 +73,7 @@ export class PriceComponent implements OnInit {
       this.costPrice = result['costPrice'];
       this.sellPrice = result['sellPrice'];
       this.stock = result['qty'];
+      this.maxAlwdQty = result['maxAlwdQty'];
       this.saleDetailList = result['discount'];
     });
     /* if(this.priceType==="product" && this.productId){
@@ -192,14 +193,14 @@ export class PriceComponent implements OnInit {
   	if(field==="SALE_PRICE"){
   		this.saleDetail.discount = +(this.sellPrice*qty-value).toFixed(2);
   		this.saleDetail.discountPercentage = 
-  			+((this.saleDetail.discount/(this.sellPrice*qty))*100).toFixed(2);
+  			+((this.saleDetail.discount/(this.sellPrice*qty))*100).toFixed(1);
   	}else if(field==="DISCOUNT"){
   		this.saleDetail.salePrice = +(this.sellPrice*qty-value).toFixed(2);
   		this.saleDetail.discountPercentage = 
-  			+((value/this.sellPrice*qty)*100).toFixed(2);
+  			+((value/this.sellPrice*qty)*100).toFixed(1);
   	}else if(field==="DISCOUNT_PERCENT"){
-  		this.saleDetail.discount = +((value*this.sellPrice*qty)/100).toFixed(2);
-  		this.saleDetail.salePrice = +(this.sellPrice*qty-this.saleDetail.discount).toFixed(2);
+  		this.saleDetail.discount = +((value*this.sellPrice*qty)/100).toFixed(1);
+  		this.saleDetail.salePrice = +(this.sellPrice*qty-this.saleDetail.discount).toFixed(1);
   	}else if(field==="QUANTITY"){
   		this.saleDetail.discount = +(this.saleDetail.discountPercentage * value * this.sellPrice/100).toFixed(2);
   		this.saleDetail.salePrice = +(this.sellPrice * value - this.saleDetail.discount).toFixed(2);

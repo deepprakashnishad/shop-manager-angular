@@ -64,7 +64,7 @@ export class CreateProductComponent implements OnInit {
         this.product$.subscribe((product)=>{
           this.product = product;
           this.uploadPath = `products/${this.product.id}`;
-          console.log(this.uploadPath);
+          
           if(this.product.assets===undefined || this.product.assets===null){
             this.product.assets = {imgs:[]};
           }
