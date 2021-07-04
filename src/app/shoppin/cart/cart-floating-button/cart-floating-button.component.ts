@@ -15,11 +15,13 @@ import {
     trigger('openClose', [
       state('open', style({
         opacity: 1,
-        transform: 'scale(1)'
+        transform: 'scale(1)',
       })),
       state('closed', style({
         opacity: 0,
-        transform: 'scale(0)'
+        transform: 'scale(0)',
+        height: 0,
+        width: 0
       })),
       transition('open => closed', [
         animate('300ms')

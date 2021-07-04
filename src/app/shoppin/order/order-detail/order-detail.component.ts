@@ -42,7 +42,12 @@ export class OrderDetailComponent implements OnInit {
     this.paymentService.checkOrderPayment(orderId, paymentId, transactionId, pg_order_id, channel).subscribe(
       result=>{
         if(result['success']){
-          this.notifier.notify("success", "Payment status updated successfully");
+          var balance = result['netPrice'] - result['amountPaid'];
+          if(balance > 0){
+            this.notifier.notify("error", `Rs ${balance} is remaining for payment`);
+            this.notifier.notify("success",`Rs ${result['amountPaid']} has been been recieved`);
+          }
+          
           this.order = result;
         }
     });
