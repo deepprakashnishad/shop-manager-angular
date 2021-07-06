@@ -24,8 +24,15 @@ export class StaticPageService {
 		catchError(this.handleError('Get Token', null)));
   }
 
-  getPageById(routeName): Observable<Page>{
-    return this.http.get<Page>(`${this.pageUrl}/getPages?routeName=${routeName}`)
+  getPageByQuery(filter): Observable<Page>{
+    var url = `${this.pageUrl}/getPages?`;
+    if(filter['id']){
+      url = `${url}id=${filter['id']}&`;
+    }
+    if(filter['routeName']){
+      url = `${url}routeName=${filter['routeName']}`;
+    }
+    return this.http.get<Page>(url)
       .pipe(
         catchError(this.handleError('Get Token', null))); 
   }

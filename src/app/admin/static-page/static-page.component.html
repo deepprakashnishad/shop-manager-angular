@@ -2,7 +2,7 @@
 <form [formGroup]="pageForm">
   <div fxLayout fxLayoutGap="16px">
     <mat-select *ngIf="pages.length>0" (selectionChange)="selectedPageChanged($event)">
-      <mat-option *ngFor="let page of pages" [value]="page.id">{{page.title}}</mat-option>
+      <mat-option *ngFor="let page of pages" [value]="page">{{page.title}}</mat-option>
     </mat-select>
     <mat-form-field>
       <mat-label>Page Title</mat-label>

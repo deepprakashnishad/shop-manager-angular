@@ -191,19 +191,19 @@ export class PriceComponent implements OnInit {
   salePriceCalculator(value, field){
   	var qty = this.saleDetail.qty;
   	if(field==="SALE_PRICE"){
-  		this.saleDetail.discount = +(this.sellPrice*qty-value).toFixed(2);
+  		this.saleDetail.discount = +(this.sellPrice*qty-value).toFixed(0);
   		this.saleDetail.discountPercentage = 
   			+((this.saleDetail.discount/(this.sellPrice*qty))*100).toFixed(1);
   	}else if(field==="DISCOUNT"){
-  		this.saleDetail.salePrice = +(this.sellPrice*qty-value).toFixed(2);
+  		this.saleDetail.salePrice = +(this.sellPrice*qty-value).toFixed(0);
   		this.saleDetail.discountPercentage = 
   			+((value/this.sellPrice*qty)*100).toFixed(1);
   	}else if(field==="DISCOUNT_PERCENT"){
   		this.saleDetail.discount = +((value*this.sellPrice*qty)/100).toFixed(1);
   		this.saleDetail.salePrice = +(this.sellPrice*qty-this.saleDetail.discount).toFixed(1);
   	}else if(field==="QUANTITY"){
-  		this.saleDetail.discount = +(this.saleDetail.discountPercentage * value * this.sellPrice/100).toFixed(2);
-  		this.saleDetail.salePrice = +(this.sellPrice * value - this.saleDetail.discount).toFixed(2);
+  		this.saleDetail.discount = +(this.saleDetail.discountPercentage * value * this.sellPrice/100).toFixed(0);
+  		this.saleDetail.salePrice = +(this.sellPrice * value - this.saleDetail.discount).toFixed(0);
   	}
   }
 }

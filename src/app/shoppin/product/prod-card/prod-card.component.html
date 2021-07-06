@@ -10,9 +10,9 @@
       <div fxLayout fxLayoutAlign="space-between center">
         <div *ngIf="product.discount?.length>0" fxLayout fxLayoutAlign="center center" fxLayoutGap="10px">
           <div class="original">
-            <span class="price">&nbsp;{{product.sellPrice | currency:'INR':'symbol-narrow'}}&nbsp;</span>
+            <span class="price">&nbsp;{{product.sellPrice | currency:'INR':'symbol-narrow':'1.0-0'}}&nbsp;</span>
           </div>
-          <div class="price">{{product.discount[0].salePrice | currency:'INR':'symbol-narrow'}}</div>
+          <div class="price">{{product.discount[0].salePrice | currency:'INR':'symbol-narrow':'1.0-0'}}</div>
           <div class="full-width center discount" 
             *ngIf="product.discount!=null && product.discount[0]!=null">
               {{product.discount[0]?.title?
@@ -20,7 +20,7 @@
                 product.discount[0]?.discountPercentage+"% off"}}
           </div>
         </div>
-        <div class="price" *ngIf="product.discount==null || product.discount?.length===0">{{product.sellPrice | currency:'INR':'symbol-narrow'}}</div>
+        <div class="price" *ngIf="product.discount==null || product.discount?.length===0">{{product.sellPrice | currency:'INR':'symbol-narrow':'1.0-0'}}</div>
       </div>   
       <app-add-to-cart-button [product]="product"></app-add-to-cart-button>
     </div>

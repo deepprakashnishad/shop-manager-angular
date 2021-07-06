@@ -42,7 +42,7 @@ export class StaticPageComponent implements OnInit {
   }
 
   selectedPageChanged(event){
-    this.pageService.getPageById(event.value).subscribe(result=>{
+    this.pageService.getPageByQuery({'id': event.value.id}).subscribe(result=>{
       this.page = result;
       this.pageForm.get("isActive").setValue(this.page.status);
     });
