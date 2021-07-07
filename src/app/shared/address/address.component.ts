@@ -57,7 +57,7 @@ export class AddressComponent implements OnInit {
       AddEditAddressComponent,
       {
         data:{
-          "forType": this.fulfillmentType
+          "forType": this.forType
         },
         height: "80%",
         width: "80%"

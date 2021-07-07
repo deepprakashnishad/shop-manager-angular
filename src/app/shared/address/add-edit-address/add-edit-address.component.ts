@@ -36,7 +36,7 @@ export class AddEditAddressComponent implements OnInit {
       cntlState: [this.address.state, Validators.required],
       cntlCity: [this.address.city, Validators.required],
       cntlPincode: [this.address.pincode, Validators.required],
-      cntlLandmark: [this.address.landmark, Validators.required],
+      cntlLandmark: [this.address.landmark],
       cntlCountry: [this.address.country, Validators.required],
       cntlMob1: [this.address.mob1, Validators.required],
       cntlMob2: [this.address.mob2],
@@ -70,6 +70,8 @@ export class AddEditAddressComponent implements OnInit {
         this.address.state = postOffices[0]['State'];
         this.address.country = postOffices[0]['Country'];
         this.address.city = postOffices[0]['District'];
+
+        console.log(this.address);
       }
     });
   }

@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NotifierService } from 'angular-notifier';
 import { CartItem } from './cart';
+import { environment } from '../../../environments/environment';
 import { CartService } from './cart.service';
 
 @Component({
@@ -21,6 +22,9 @@ export class CartComponent implements OnInit {
   totalAmount: number;
   displayedColumns: string[] = ['position', 'name', 'unitPrice', 'qty',  'subTotal', 'action'];
   tableFooterColumns: string[] = ['title', 'total'];
+  
+  deliveryCharges = environment.deliveryCharges;
+  minOrderFreeDelivery = environment.minOrderFreeDelivery;
 
   constructor(
     private cartService: CartService,
