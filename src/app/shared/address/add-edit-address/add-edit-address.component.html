@@ -1,5 +1,5 @@
 <div class="container">
-  <form [formGroup]="addressForm" fxLayout="column" fxLayoutGap="16px"  mat-dialog-content>
+  <form [formGroup]="addressForm" fxLayout="column" fxLayoutGap="16px" mat-dialog-content>
     <mat-form-field>
       <input type="text" matInput formControlName="cntlName" required="true" [(ngModel)]="address.name" placeholder="Recipient Name" />
     </mat-form-field>
@@ -7,13 +7,15 @@
       <input type="text" matInput formControlName="cntlLine1" required="true" [(ngModel)]="address.line1" placeholder="Address Line 1" />
     </mat-form-field>
     <mat-form-field>
-      <input type="text" matInput formControlName="cntlLine2" [(ngModel)]="address.line2" placeholder="Address Line 2(Optional)"/>
-    </mat-form-field>
-    <mat-form-field>
-      <input type="text" matInput (change)="getPincodeDetail()" formControlName="cntlPincode" required="true" [(ngModel)]="address.pincode" placeholder="Pincode" />
+      <input type="text" matInput formControlName="cntlLine2" [(ngModel)]="address.line2" placeholder="Address Line 2(Optional)" />
     </mat-form-field>
     <mat-form-field>
       <input type="text" matInput formControlName="cntlArea" required="true" [(ngModel)]="address.area" placeholder="Area" />
+    </mat-form-field>
+    <mat-form-field>
+      <input type="text" matInput (change)="getPincodeDetail()"
+             formControlName="cntlPincode" required="true"
+             [(ngModel)]="address.pincode" placeholder="Pincode" />
     </mat-form-field>
     <mat-form-field>
       <input type="text" matInput formControlName="cntlLandmark" [(ngModel)]="address.landmark" placeholder="Landmark" />

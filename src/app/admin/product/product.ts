@@ -24,10 +24,12 @@ export class Product{
     discount: Array<SaleDetail>;
     sellPrice: number;
     costPrice: number;
-    ratings: Array<Rating>;
+  ratings: Array<Rating>;
+  sortIndex: number;
 
     constructor(){
         this.desc = {shortDesc: [{lang:"en", val:""}], longDesc:[{lang:"en", val:""}]};
-        this.assets = {imgs:[]};
+      this.assets = { imgs: [] };
+      this.sortIndex = 999;
     }
 }

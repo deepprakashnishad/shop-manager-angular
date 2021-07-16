@@ -11,9 +11,11 @@ export class Category{
 	secondaryFacets: Array<Facet>;
 	filterFacets: Array<Facet>;
 	status: string;
-	imgs: any;
+  imgs: any;
+  sortIndex: number;
 
 	constructor(){
-		this.imgs = {downloadUrl: ""}
+    this.imgs = { downloadUrl: "" };
+    this.sortIndex = 9999;
 	}
 }

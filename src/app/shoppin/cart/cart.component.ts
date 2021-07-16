@@ -44,6 +44,7 @@ export class CartComponent implements OnInit {
     }else{
       this.cart = this.cartService.getCartFromStorage();
     }
+    console.log(this.cart);
   }
 
   updateQuantity(element, qty){

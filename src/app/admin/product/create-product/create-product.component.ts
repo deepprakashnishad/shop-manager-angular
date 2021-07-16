@@ -50,7 +50,8 @@ export class CreateProductComponent implements OnInit {
 	  	this.productForm = this.fb.group({
 	  		cntlName: ['', [Validators.required]],
 	  		cntlLName: [''],
-        taxCntl: ['']
+        taxCntl: [''],
+        sortIndex: [''],
 	  	});
   	}
 

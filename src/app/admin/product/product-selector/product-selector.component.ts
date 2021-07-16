@@ -1,6 +1,9 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { NotifierService } from 'angular-notifier';
+import { concat } from 'rxjs';
+import { Category } from '../../category/category';
+import { CategoryTreeNode } from '../../category/CategoryTreeNode';
 import { Product } from '../product';
 import { ProductService } from '../product.service';
 
@@ -36,6 +39,24 @@ export class ProductSelectorComponent implements OnInit {
     }else if(index>-1){
       this.selectedProductIds.splice(index, 1);
     };
+  }
+
+  categoryUpdated(categoryNode) {
+    this.productService.getProductsByCategory(categoryNode.category).subscribe(result => {
+      delete result['success'];
+      delete result['msg'];
+      this.products = [];
+      var keys = Object.keys(result);
+      for (let key of keys) {
+        this.products = this.products.concat(result[key]);
+      }
+      //this.products = result;
+      //if (this.products && Object.keys(this.products).length > 0) {
+      //  this.isProductExists = true;
+      //} else {
+      //  this.isProductExists = false;
+      //}
+    });
   }
 
   isProductSelected(productId){

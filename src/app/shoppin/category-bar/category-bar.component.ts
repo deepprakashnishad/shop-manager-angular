@@ -1,5 +1,5 @@
 import { trigger, state, style, transition, animate } from '@angular/animations';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { Category } from '../../admin/category/category';
 import { CategoryService } from '../../admin/category/category.service';
@@ -32,6 +32,7 @@ export class CategoryBarComponent implements OnInit {
 
   categories: Array<CategoryTreeNode>;
   isCategoryBarOpen: boolean = false;
+  @Input("navigateOnSelection") navigateOnSelection = true;
 
   @Output("categorySelected") categorySelected: EventEmitter<any> = new EventEmitter();
 
@@ -55,7 +56,12 @@ export class CategoryBarComponent implements OnInit {
     this.isCategoryBarOpen = true;
   }
 
-  itemSelected(item){
-    this.router.navigate(['/product-list'], {queryParams: {taxonomy: item.ancestors}});
+  itemSelected(item) {
+    if (this.navigateOnSelection) {
+      this.router.navigate(['/product-list'], { queryParams: { taxonomy: item.ancestors } });
+    } else {
+      this.categorySelected.emit(item);
+    }
+    
   }
 }

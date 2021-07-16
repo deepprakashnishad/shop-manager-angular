@@ -19,6 +19,7 @@ export class AddEditAddressComponent implements OnInit {
   constructor(
     private addressService: AddressService,
     private fb: FormBuilder,
+    private notifier: NotifierService,
     public dialofRef: MatDialogRef<AddEditAddressComponent>,
     @Inject(MAT_DIALOG_DATA) public data: Address
   ) { }
@@ -43,7 +44,11 @@ export class AddEditAddressComponent implements OnInit {
     });
   }
 
-  save(){
+  save() {
+    if (!this.address.pincode.match("\d{6,6}")){
+      this.notifier.notify("error", "Invalid pincode");
+      return;
+    }
     if(this.address !==null && this.address?.id){
       this.addressService.update(this.address).subscribe(result=>{
         if(result['success']){
@@ -63,7 +68,11 @@ export class AddEditAddressComponent implements OnInit {
     this.dialofRef.close({result: false});
   }
 
-  getPincodeDetail(){
+  getPincodeDetail() {
+    if (!this.address.pincode.match("^[0-9]{6,6}$")) {
+      this.notifier.notify("error", "Invalid pincode");
+      return;
+    }
     this.addressService.getPincodeDetail(this.address.pincode).subscribe(result=>{
       if(result[0]['Status']==='Success'){
         var postOffices = result[0]['PostOffice'];
