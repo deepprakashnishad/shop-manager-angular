@@ -10,6 +10,7 @@ import {CdkScrollable, ScrollDispatcher} from '@angular/cdk/scrolling';
 import { map } from 'rxjs/operators';
 import { DOCUMENT } from '@angular/common';
 import ScrollManager from 'window-scroll-manager';
+import { environment } from '../../environments/environment';
 
 
 @Component({
@@ -40,9 +41,10 @@ export class NavigationComponent implements OnInit {
 	isLoggedIn: boolean  = false;
 	isSidebarOpen: boolean = false;
 	name: String;
-	pages: Array<Page> = [];
+  pages: Array<Page> = [];
 	@ViewChild(CategoryBarComponent) categoryBar: CategoryBarComponent;
-	@ViewChild("navToolbar") navToolbar;
+  @ViewChild("navToolbar") navToolbar;
+  minOrder = environment.minOrderFreeDelivery;
 
 	private readonly SHRINK_TOP_SCROLL_POSITION = 5;
 	shrinkToolbar = false;

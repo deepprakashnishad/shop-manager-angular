@@ -48,8 +48,9 @@
         <div *ngIf="element.product.discount==null || element.product.discount?.length==0">{{element.qty*element.product.sellPrice}}</div>
         <div *ngIf="element.product.discount?.length>0">{{element.qty*element.product.discount[0].salePrice}}</div>
       </td>
-      <td mat-footer-cell *matFooterCellDef> 
-        {{getTotalCost()>=minOrderFreeDelivery?getTotalCost():getTotalCost()+deliveryCharges | currency:'INR':'symbol-narrow' : '1.0-0'}} 
+      <td mat-footer-cell *matFooterCellDef>
+        <span *ngIf="displayTotalWithDelivery">{{getTotalCost()>=minOrderFreeDelivery?getTotalCost():getTotalCost()+deliveryCharges | currency:'INR':'symbol-narrow' : '1.0-0'}}</span>
+        <span *ngIf="!displayTotalWithDelivery">{{getTotalCost()}}</span>        
       </td>
     </ng-container>
 

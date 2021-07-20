@@ -126,7 +126,9 @@ export class CartService implements OnDestroy {
   }
 
   deleteLocalCart(){
-    localStorage.removeItem("cart");
+    //localStorage.removeItem("cart");
+    localStorage.setItem("cart", JSON.stringify([]));
+    this.onSubject.next({ key: "cart", value: [] });
   }
 
   updateLocalCart(product: Product, qty){

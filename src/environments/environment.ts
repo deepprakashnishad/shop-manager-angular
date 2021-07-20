@@ -4,8 +4,8 @@
 
 export const environment = {
   production: false,
-  minOrderFreeDelivery: 1000,
-  deliveryCharges: 150,
+  minOrderFreeDelivery: 500,
+  deliveryCharges: 100,
   baseurl: "http://localhost:1337",
   // baseurl: "https://cook-zen.herokuapp.com",
   firebase:{

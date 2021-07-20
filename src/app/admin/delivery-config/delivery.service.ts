@@ -23,6 +23,13 @@ export class DeliveryService {
        catchError(this.handleError('Upload pincode in bulk', null)));
   }
 
+  checkPincodeAvailability(pincode) {
+    return this.http.get<any>(
+      `${this.deliveryUrl}/checkPincodeAvailability/${pincode}`)
+      .pipe(
+        catchError(this.handleError('Check pincode for delivery', null)));
+  }
+
   private handleError<T> (operation = 'operation', result?: T) {
     return (error: any): Observable<T> => {
       // Let the app keep running by returning an empty result.

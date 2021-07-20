@@ -45,8 +45,20 @@ export class AddEditAddressComponent implements OnInit {
   }
 
   save() {
-    if (!this.address.pincode.match("\d{6,6}")){
+    var pincodeMatches = this.address.pincode.match("[0-9]{6}");
+    var mob1Matches = this.address.mob1.match("^[6-9][0-9]{9}$");
+    if (!pincodeMatches || pincodeMatches?.length === 0 ||
+      pincodeMatches[0] !== this.address.pincode) {
       this.notifier.notify("error", "Invalid pincode");
+      return;
+    }
+    if (!mob1Matches || mob1Matches?.length === 0 ||
+      mob1Matches[0] !== this.address.mob1) {
+      this.notifier.notify("error", "Invalid mobile number");
+      return;
+    }
+    if (this.address.mob2?.match("^[6-9][0-9]{9}$")?.length === 0 && this.address.mob2?.length > 0) {
+      this.notifier.notify("error", "Invalid second mobile number");
       return;
     }
     if(this.address !==null && this.address?.id){

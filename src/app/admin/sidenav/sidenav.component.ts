@@ -51,7 +51,8 @@ export class SidenavComponent implements OnDestroy, OnInit, AfterViewInit {
     {path: '/admin/category', title: 'Category'},
     {path: '/admin/brand', title: 'Brand'},
     {path: '/admin/facet', title: 'Attributes'},
-    {path: '/admin/banner', title: 'Banner'},
+    { path: '/admin/banner', title: 'Banner' },
+    { path: '/admin/create-edit-section', title: 'Section Editor' },
     {path: '/admin/permission', title: 'Permissions'},
     {path: '/admin/role', title: 'Role'},
     {path: '/admin/person', title: 'Users'},
@@ -59,7 +60,6 @@ export class SidenavComponent implements OnDestroy, OnInit, AfterViewInit {
     {path: '/admin/delivery', title: 'Delivery'},
     {path: '/admin/order', title: 'Orders'},
     {path: '/admin/pickup-point', title: 'Pickup Points'},
-    {path: '/admin/create-edit-section', title: 'Section Editor'},
     {path: '/admin/activity-log', title: 'Activity Logs'},
   ];
 

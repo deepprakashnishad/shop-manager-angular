@@ -4,13 +4,10 @@
     "\\src",
     "\\src\\app",
     "\\src\\app\\admin",
-    "\\src\\app\\admin\\brand",
-    "\\src\\app\\admin\\brand\\add-edit-brand",
     "\\src\\app\\authentication",
     "\\src\\app\\authentication\\auth-routing",
-    "\\src\\app\\authentication\\forgot-password",
-    "\\src\\app\\shoppin\\cart\\cart-floating-button"
+    "\\src\\app\\authentication\\forgot-password"
   ],
-  "SelectedNode": "\\src\\app\\admin\\brand\\add-edit-brand\\add-edit-brand.component.html",
+  "SelectedNode": "\\src\\app\\admin\\brand",
   "PreviewInSolutionExplorer": false
 }

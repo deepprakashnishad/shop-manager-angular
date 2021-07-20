@@ -11,7 +11,7 @@
 				<a class="pageLink" [routerLink]="'static-page/about-us'">
 					About Us
 				</a>
-				<span><h4>Free shipping above {{1000 | currency:'INR':'symbol':'3.0'}}</h4></span>
+				<span><h4>Free shipping above {{minOrder | currency:'INR':'symbol':'3.0'}}</h4></span>
 				<div>
 					<span>
 						<a class="pageLink" [routerLink]="'/order-list'">
@@ -34,7 +34,8 @@
 			</div>
 		</div>
 		<div>
-			<app-cart-floating-button [isAbsolute]="true"></app-cart-floating-button>
+			<!--<app-cart-floating-button [isAbsolute]="true"></app-cart-floating-button>-->
+			<app-pincode-checker></app-pincode-checker>
 		</div>
 		<div fxLayout fxHide.gt-sm>
 			<div fxFlexAlign="center">Welcome {{isLoggedIn?name:'User'}}</div>
@@ -47,7 +48,7 @@
 	<mat-toolbar-row *ngIf="shrinkToolbar" class="narrow-navbar" fxLayout fxLayoutAlign="space-between center">
 		<a class="brand" routerLink="/">
 			<span>
-				<img height="150vh" width="150vh" src="/assets/images/logo.jpeg"/>
+				<img height="150" width="150" src="/assets/images/logo.jpeg"/>
 			</span>
 		</a>
 		<div class="middle-container">

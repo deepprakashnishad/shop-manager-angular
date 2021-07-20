@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
-  minOrderFreeDelivery: 1000,
-  deliveryCharges: 150,
+  minOrderFreeDelivery: 500,
+  deliveryCharges: 100,
   baseurl: "https://master-erp.herokuapp.com",
   // baseurl: "https://fir-erp-944d6.web.app/api",
   // baseurl: "http://localhost:5000",
