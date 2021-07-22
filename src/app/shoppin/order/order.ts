@@ -1,6 +1,7 @@
 import { SaleDetail } from "src/app/admin/product/sale-detail";
 import { Payment } from "src/app/payment/payment";
 import { Address } from "src/app/shared/address/address";
+import { Brand } from "../../admin/brand/brand";
 
 export class Order{
     id: string;
@@ -56,6 +57,7 @@ export class Fulfillment{
 export class OrderItem{
     id: string;
     prodId: string;
+    brand: Brand;
     sName: string;
     lName: string;
     qty: number;
@@ -73,7 +75,8 @@ export class OrderItem{
             item.qty = ele['qty'];
             item.tax = ele['tax'];
             item.discount = ele['discount'];
-            item.sellPrice = ele['sellPrice'];
+          item.sellPrice = ele['sellPrice'];
+          item.brand = ele['brand'];
             items.push(item);
         });
         return items;

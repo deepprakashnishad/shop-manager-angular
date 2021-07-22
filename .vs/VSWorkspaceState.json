@@ -3,11 +3,13 @@
     "",
     "\\src",
     "\\src\\app",
-    "\\src\\app\\admin",
     "\\src\\app\\authentication",
-    "\\src\\app\\authentication\\auth-routing",
-    "\\src\\app\\authentication\\forgot-password"
+    "\\src\\app\\authentication\\login",
+    "\\src\\app\\shared\\address\\add-edit-address",
+    "\\src\\app\\shoppin\\order",
+    "\\src\\app\\shoppin\\order\\order-review",
+    "\\src\\environments"
   ],
-  "SelectedNode": "\\src\\app\\admin\\brand",
+  "SelectedNode": "\\src\\app\\authentication\\login\\login.component.ts",
   "PreviewInSolutionExplorer": false
 }

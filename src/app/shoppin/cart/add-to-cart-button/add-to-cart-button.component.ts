@@ -34,28 +34,17 @@ export class AddToCartButtonComponent implements OnInit {
     }    
   }
 
-  updateQuantity(qty){
-    if(qty > this.product.maxAlwdQty){
-      this.notifierService.notify("error", `Maximum allowed quantity is ${this.product.maxAlwdQty}`);
-      return;
+  updateQuantity(qty) {
+    if (this.cartService.validateNewQuantity(this.product, qty)) {
+      this.qty = qty;
+      this.cartService.updateCart(this.product, this.qty).subscribe(result => {
+        if (result) {
+          this.notifierService.notify("success", "Cart updated successfully");
+        } else {
+          this.notifierService.notify("success", "Cart updated successfully");
+        }
+      });
     }
-
-    if(qty > this.product.qty){
-      var msg = `Only ${this.product.qty} ${this.product.qty===1?'is': 'are'} available`;
-      if(this.product.qty===0){
-        msg = "Out of stock";
-      }
-      this.notifierService.notify("error", `Only ${this.product.qty} ${this.product.qty===1?'is': 'are'} available`);
-      return;
-    }
-    this.qty = qty;
-    this.cartService.updateCart(this.product, this.qty).subscribe(result=>{
-      if(result){
-        this.notifierService.notify("success", "Cart updated successfully");
-      }else{
-        this.notifierService.notify("success", "Cart updated successfully");
-      }
-    });
   }
 
 }

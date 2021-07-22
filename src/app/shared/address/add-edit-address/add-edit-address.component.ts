@@ -32,7 +32,7 @@ export class AddEditAddressComponent implements OnInit {
     this.addressForm = this.fb.group({
       cntlName: [this.address.name, Validators.required],
       cntlLine1: [this.address.line1, Validators.required],
-      cntlLine2: [this.address.line2],
+      //cntlLine2: [this.address.line2],
       cntlArea: [this.address.area, Validators.required],
       cntlState: [this.address.state, Validators.required],
       cntlCity: [this.address.city, Validators.required],
@@ -40,7 +40,7 @@ export class AddEditAddressComponent implements OnInit {
       cntlLandmark: [this.address.landmark],
       cntlCountry: [this.address.country, Validators.required],
       cntlMob1: [this.address.mob1, Validators.required],
-      cntlMob2: [this.address.mob2],
+      //cntlMob2: [this.address.mob2],
     });
   }
 
@@ -55,10 +55,6 @@ export class AddEditAddressComponent implements OnInit {
     if (!mob1Matches || mob1Matches?.length === 0 ||
       mob1Matches[0] !== this.address.mob1) {
       this.notifier.notify("error", "Invalid mobile number");
-      return;
-    }
-    if (this.address.mob2?.match("^[6-9][0-9]{9}$")?.length === 0 && this.address.mob2?.length > 0) {
-      this.notifier.notify("error", "Invalid second mobile number");
       return;
     }
     if(this.address !==null && this.address?.id){

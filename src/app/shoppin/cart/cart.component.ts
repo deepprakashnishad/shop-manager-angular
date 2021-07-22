@@ -47,14 +47,16 @@ export class CartComponent implements OnInit {
     }
   }
 
-  updateQuantity(element, qty){
-    this.cartService.updateCart(element.product, qty).subscribe(result=>{
-      if(result){
-        this.notifier.notify("success", "Cart updated successfully");
-      }else{
-        this.notifier.notify("success", "Cart updated successfully");
-      }
-    });
+  updateQuantity(element, qty) {
+    if (this.cartService.validateNewQuantity(element.product, qty)) {
+      this.cartService.updateCart(element.product, qty).subscribe(result => {
+        if (result) {
+          this.notifier.notify("success", "Cart updated successfully");
+        } else {
+          this.notifier.notify("success", "Cart updated successfully");
+        }
+      });
+    }    
   }
 
   getTotalCost(){

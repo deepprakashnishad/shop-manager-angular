@@ -10,6 +10,7 @@ import { AuthenticationService } from '../../authentication/authentication.servi
 import { Product } from 'src/app/admin/product/product';
 import { CartItem } from 'src/app/shoppin/cart/cart';
 import { J } from '@angular/cdk/keycodes';
+import { NotifierService } from 'angular-notifier';
 
 @Injectable({
   providedIn: 'root'
@@ -22,6 +23,7 @@ export class CartService implements OnDestroy {
 
   constructor(
     private http: HttpClient,
+    private notifier: NotifierService,
     private authService: AuthenticationService
   ) { 
     this.url = environment.baseurl + "/Cart";
@@ -185,6 +187,23 @@ export class CartService implements OnDestroy {
 
   getLocalCart(): Observable<any>{
     return JSON.parse(localStorage.getItem("cart"));
+  }
+
+  validateNewQuantity(product, qty) {
+    if (qty > product.maxAlwdQty) {
+      this.notifier.notify("error", `Maximum allowed quantity is ${product.maxAlwdQty}`);
+      return false;
+    }
+
+    if (qty > product.qty) {
+      var msg = `Only ${product.qty} ${product.qty === 1 ? 'is' : 'are'} available`;
+      if (product.qty === 0) {
+        msg = "Out of stock";
+      }
+      this.notifier.notify("error", `Only ${product.qty} ${product.qty === 1 ? 'is' : 'are'} available`);
+      return false;
+    }
+    return true;
   }
 
     /**
