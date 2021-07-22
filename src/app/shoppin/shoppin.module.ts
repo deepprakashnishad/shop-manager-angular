@@ -28,6 +28,7 @@ import { SearchBarComponent } from './search-bar/search-bar.component';
 import { DepartmentBarComponent } from './category-bar/department-bar/department-bar.component';
 import { SwiperModule } from 'swiper/angular';
 import { ProductByCategoryComponent } from './product/product-by-category/product-by-category.component';
+import { PincodeCheckerComponent } from './delivery/pincode-checker/pincode-checker.component';
 
 @NgModule({
   declarations: [
@@ -55,7 +56,8 @@ import { ProductByCategoryComponent } from './product/product-by-category/produc
     ProductListComponent,
     SearchBarComponent,
     DepartmentBarComponent,
-    ProductByCategoryComponent
+    ProductByCategoryComponent,
+    PincodeCheckerComponent
   ],
   imports: [
     SharedModule,
@@ -63,7 +65,13 @@ import { ProductByCategoryComponent } from './product/product-by-category/produc
     SwiperModule,
     PaymentModule
   ],
-  exports: [CategoryBarComponent, SearchBarComponent, CartFloatingButtonComponent, DepartmentBarComponent],
+  exports: [
+    CategoryBarComponent,
+    SearchBarComponent,
+    CartFloatingButtonComponent,
+    DepartmentBarComponent,
+    PincodeCheckerComponent
+  ],
   entryComponents:[CreateRatingComponent]
 })
 export class ShoppinModule { }

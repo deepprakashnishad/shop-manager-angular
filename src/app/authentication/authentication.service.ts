@@ -25,6 +25,7 @@ export class AuthenticationService {
   redirectUrl: string;
   loginUrl: string;
   signupUrl: string;
+  private requestPasswordResetCodeUrl: string;
   isLoggedIn: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
   constructor(
@@ -33,7 +34,8 @@ export class AuthenticationService {
     private notifier: NotifierService
   ) {
   	this.loginUrl = environment.baseurl+'/UserLogin/login';
-  	this.signupUrl = environment.baseurl+'/UserLogin';
+    this.signupUrl = environment.baseurl + '/UserLogin';
+    this.requestPasswordResetCodeUrl = environment.baseurl + '/UserLogin/resetPassword';
     if(this.getTokenOrOtherStoredData("isLoggedIn")){
       this.isLoggedIn.next(true);
     }
@@ -111,6 +113,14 @@ export class AuthenticationService {
   			retry(2),
   			catchError(this.handleError('login', null))
   		);
+  }
+
+  requestPasswordResetCode(username) {
+    return this.http.post(this.requestPasswordResetCodeUrl, { "username": username})
+      .pipe(
+        retry(2),
+        catchError(this.handleError('login', null))
+      );
   }
 
   logout(): void{

@@ -41,7 +41,8 @@ export class AddEditCategoryComponent implements OnInit {
 
   ngOnInit() {
   	this.categoryForm = this.fb.group({
-  		title: ['', Validators.required],
+      title: ['', Validators.required],
+      sortIndex: [''],
   		isDepartment: [false]
   	});
   }

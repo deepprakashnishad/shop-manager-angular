@@ -39,8 +39,18 @@ export class BrandSelectorComponent implements OnInit {
 	ngOnChanges(changes: SimpleChanges): void {
 		//Called before any other lifecycle hook. Use it to inject dependencies, but avoid any serious work here.
 		//Add '${implements OnChanges}' to the class.
-		if(changes.brand && changes.brand.currentValue!==undefined){
-			this.brand = changes.brand.currentValue;
+    if (changes.brand && changes.brand.currentValue !== undefined) {
+      if (typeof changes.brand.currentValue === "string") {
+        for (var i = 0; i < this.brands.length; i++) {
+          if (this.brands[i].id === changes.brand.currentValue) {
+            this.brand = this.brands[i];
+            break;
+          }
+        }
+      } else {
+        this.brand = changes.brand.currentValue;
+      }
+			
 			this.brandControl.setValue(this.brand);
 		}
 	}

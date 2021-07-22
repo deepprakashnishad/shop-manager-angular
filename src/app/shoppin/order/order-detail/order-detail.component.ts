@@ -13,7 +13,7 @@ import { OrderService } from '../order.service';
 export class OrderDetailComponent implements OnInit {
 
   order: Order = new Order();
-  displayedColumns: string[] = ['position', 'name', 'unitPrice', 'qty',  'subTotal'];
+  displayedColumns: string[] = ['position', 'name', 'brand', 'unitPrice', 'qty',  'subTotal'];
   displayedPaymentColumns: string[] = ['position', 'channel', 'amount', 'status',  'action'];
   tableFooterColumns: string[] = ['title', 'total'];
 

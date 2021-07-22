@@ -3,7 +3,8 @@ import { Routes, RouterModule } from '@angular/router';
 import {AuthGuardService} from './../auth-guard.service';
 import {CanDeactivateGuardService} from '../can-deactivate-guard.service';
 
-import {LoginComponent} from '../login/login.component';
+import { LoginComponent } from '../login/login.component';
+import { ForgotPasswordComponent } from '../forgot-password/forgot-password.component';
 // import {PermissionComponent} from '../../admin/permission/permission.component';
 // import {RoleComponent} from '../role/role.component';
 
@@ -12,7 +13,12 @@ const routes: Routes = [
 		path: 'login', 
 		component: LoginComponent,
 		data: { title: 'Login/Signup'}
-	},	
+  },
+  {
+    path: 'forgot-password',
+    component: ForgotPasswordComponent,
+    data: { title: 'Login/Signup' }
+  },
 
 	/* {
 		path: 'permission', 

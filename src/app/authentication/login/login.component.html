@@ -23,9 +23,13 @@
 	            </span>
 	            <mat-icon class="mouse-hand" matSuffix (click)="hide = !hide">{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
 	          </mat-form-field>
-	          <mat-checkbox [hidden]="true" formControlName="inputRememberMe" ngDefaultControl>Remember Me</mat-checkbox>
+            <div fxLayout fxLayoutAlign="space-between center">
+              <mat-checkbox [hidden]="true" formControlName="inputRememberMe" ngDefaultControl>Remember Me</mat-checkbox>
+              <button mat-button color="primary" [routerLink]="'/forgot-password'">Forgot Password</button>
+            </div>
+	          
 	          <div class="text-center py-4 mt-3">
-	            <button mat-raised-button type="reset"  [disabled]="loginForm.invalid" color="primary" (click)="login();">Login</button>
+	            <button mat-raised-button type="submit"  [disabled]="loginForm.invalid" color="primary" (click)="login();">Login</button>
 	          </div>
 	        </form>
         </mat-card>

@@ -4,9 +4,13 @@ import {SharedModule} from '../shared/shared.module';
 import { LoginComponent } from './login/login.component';
 import { RoleComponent } from '../admin/role/role.component';
 import { PermissionComponent } from '../admin/permission/permission.component';
+import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 
 @NgModule({
-  declarations: [LoginComponent],
+  declarations: [
+    LoginComponent,
+    ForgotPasswordComponent
+  ],
   imports: [
     SharedModule,
     AuthRoutingModule

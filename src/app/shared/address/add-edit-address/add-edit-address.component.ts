@@ -19,6 +19,7 @@ export class AddEditAddressComponent implements OnInit {
   constructor(
     private addressService: AddressService,
     private fb: FormBuilder,
+    private notifier: NotifierService,
     public dialofRef: MatDialogRef<AddEditAddressComponent>,
     @Inject(MAT_DIALOG_DATA) public data: Address
   ) { }
@@ -31,7 +32,7 @@ export class AddEditAddressComponent implements OnInit {
     this.addressForm = this.fb.group({
       cntlName: [this.address.name, Validators.required],
       cntlLine1: [this.address.line1, Validators.required],
-      cntlLine2: [this.address.line2],
+      //cntlLine2: [this.address.line2],
       cntlArea: [this.address.area, Validators.required],
       cntlState: [this.address.state, Validators.required],
       cntlCity: [this.address.city, Validators.required],
@@ -39,11 +40,23 @@ export class AddEditAddressComponent implements OnInit {
       cntlLandmark: [this.address.landmark],
       cntlCountry: [this.address.country, Validators.required],
       cntlMob1: [this.address.mob1, Validators.required],
-      cntlMob2: [this.address.mob2],
+      //cntlMob2: [this.address.mob2],
     });
   }
 
-  save(){
+  save() {
+    var pincodeMatches = this.address.pincode.match("[0-9]{6}");
+    var mob1Matches = this.address.mob1.match("^[6-9][0-9]{9}$");
+    if (!pincodeMatches || pincodeMatches?.length === 0 ||
+      pincodeMatches[0] !== this.address.pincode) {
+      this.notifier.notify("error", "Invalid pincode");
+      return;
+    }
+    if (!mob1Matches || mob1Matches?.length === 0 ||
+      mob1Matches[0] !== this.address.mob1) {
+      this.notifier.notify("error", "Invalid mobile number");
+      return;
+    }
     if(this.address !==null && this.address?.id){
       this.addressService.update(this.address).subscribe(result=>{
         if(result['success']){
@@ -63,7 +76,11 @@ export class AddEditAddressComponent implements OnInit {
     this.dialofRef.close({result: false});
   }
 
-  getPincodeDetail(){
+  getPincodeDetail() {
+    if (!this.address.pincode.match("^[0-9]{6,6}$")) {
+      this.notifier.notify("error", "Invalid pincode");
+      return;
+    }
     this.addressService.getPincodeDetail(this.address.pincode).subscribe(result=>{
       if(result[0]['Status']==='Success'){
         var postOffices = result[0]['PostOffice'];

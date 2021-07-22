@@ -21,7 +21,7 @@ export class ViewSectionComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.productService.getByFilter(this.section.productIds).subscribe(result=>{
+    this.productService.getByFilter({ productIds: this.section.productIds.join(",") }).subscribe(result => {
       this.products = result;
     });
   }
