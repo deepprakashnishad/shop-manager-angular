@@ -6,3 +6,9 @@ mat-card-title{
         font-size: 16px;   
     }
 }
+
+.container > mat-card:first-child {
+    background: #731539;
+    color: #FFFFFF;
+    margin: 15px;
+}

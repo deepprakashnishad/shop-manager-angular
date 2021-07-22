@@ -80,9 +80,6 @@ export class NavigationComponent implements OnInit {
 		this.renderer.listen('window', 'click', (e: Event)=>{});	
 	}
 
-	ngAfterViewInit(): void {
-	}
-
 	/* @HostListener('document:keydown', ['$event']) handleKeydown(e: KeyboardEvent){
 		console.log(e);
     } */
@@ -104,13 +101,13 @@ export class NavigationComponent implements OnInit {
 		}
 	}
 
-	toggleSidebar(){
+	toggleSidebar(){		
 		this.categoryBar.isCategoryBarOpen = false;
 		this.isSidebarOpen = !this.isSidebarOpen;
 	}
 
 	openCategoryDrawer(){
-		this.isSidebarOpen = !this.isSidebarOpen;
-		this.categoryBar.isCategoryBarOpen = true;
+		//this.isSidebarOpen = !this.isSidebarOpen;		
+		this.categoryBar.isCategoryBarOpen = this.categoryBar.isCategoryBarOpen ? false : true;
 	}
 }

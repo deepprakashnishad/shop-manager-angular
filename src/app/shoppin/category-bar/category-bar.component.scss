@@ -13,17 +13,25 @@
   }
 
   .sidebar{
-    background-color: white;
+    background-color: #731539;
+    color: #FFF;
     position: absolute;
     right: 0;
-    width: fit-content;
+    width: 245px;
     height: 100%;
-    padding: 5%;
+    padding: 5% 15%;
     z-index: 100;
-    overflow: auto;
+    overflow: auto;   
+    top: 90px;    
   
     button{
       text-align: left;
       padding: 0;
+
+      &:hover {
+        font-weight: bold !important;
+      }
     }
   }
+
+ 

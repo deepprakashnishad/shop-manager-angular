@@ -1,7 +1,6 @@
 a.pageLink, .nav-icon {
   padding: 0 14px;
-  color:#f93a04;
-  font-size: x-large;
+  color:#731539;  
 }
 
 .example-spacer {
@@ -11,10 +10,12 @@ a.pageLink, .nav-icon {
 .brand{
 	color: white;
 	text-decoration: none;
+  margin-top: 4px;
 }
 
 ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
   background-color: white;
+  color: #731539;
   border-radius: 5px;
 }
 
@@ -28,14 +29,16 @@ a{
 }
 
 .sidebar{
-  background-color: white;
+  background-color: #731539;
+  color: #FFF;
   position: absolute;
   right: 0;
-  width: fit-content;
-  height: 100%;
+  width: 245px;
+  height: 80%;
   padding: 5%;
   z-index: 100;
   overflow: auto;
+  top: 20%;
 
   button{
     text-align: left;
@@ -53,6 +56,17 @@ a{
   mat-toolbar{
     padding: 10px 10px;
   }
+
+  .wide-navbar {
+    justify-content: center !important;
+    overflow: hidden;
+  }
+
+  .toggle-menu {
+    position: absolute;
+    right: 0;
+    top: 12%;
+  }
 }
 
 mat-toolbar{
@@ -62,7 +76,7 @@ mat-toolbar{
 
 .wide-navbar{
   height: 18vh;
-  background-color: white;
+  background-color: white;  
 }
 
 .narrow-navbar{
@@ -73,4 +87,43 @@ mat-toolbar{
 .middle-container{
   max-width: 60vw;
   width: 100%;
+}
+
+.navbar {
+  border-bottom: 1px solid #afa6a6;
+  padding: 0;
+  height: 26vh;
+}
+
+.top-section {
+  background-color : #731539;  
+  z-index: 1;
+
+  div {
+    height: 50px;
+    align-items: center !important;
+  }
+
+  h4 {
+    color: #fff;
+  }
+
+  .right-section {
+    position: absolute;
+    top: 12px;
+    right: 40px;
+    font-size: 14px;
+
+      a {        
+        color: #FFF;
+      }
+  }
+}
+
+.slider-section {
+  padding: 0;
+}
+
+.mat-divider {
+  border-top-color: #FFF;
 }

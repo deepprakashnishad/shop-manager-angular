@@ -6,6 +6,8 @@
 @import '~swiper/swiper-bundle';
 @include mat-core();
 
+@import url('https://use.fontawesome.com/releases/v5.1.1/css/all.css');
+
 html, body{
 	height:100%;
   width: 100%;
@@ -176,4 +178,8 @@ mat-form-field{
     top:0;
     border:20px solid transparent;
     border-left: 20px solid red;
+}
+
+.mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar {
+  background-color: #731539;
 }

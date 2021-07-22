@@ -21,9 +21,9 @@
     [@openClose]="isCategoryBarOpen?'open':'closed'" 
     class="sidebar" 
     fxLayout="column" 
-    fxLayoutGap="16px"
+    fxLayoutGap="10px"
     fxHide.gt-md>
-    <div *ngFor="let item of categories">
+    <div *ngFor="let item of categories"> 
       <!-- Handle branch node buttons here -->
       <span *ngIf="item.childrens && item.childrens.length > 0">
         <button class="department" mat-button [matMenuTriggerFor]="menu.childMenu">

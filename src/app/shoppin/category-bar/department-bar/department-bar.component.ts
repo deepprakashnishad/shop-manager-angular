@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Category } from 'src/app/admin/category/category';
 import { CategoryService } from 'src/app/admin/category/category.service';
+import { CategoryTreeNode } from '../../../admin/category/CategoryTreeNode';
 import SwiperCore, { Navigation } from 'swiper/core';
 
 SwiperCore.use([Navigation]);
@@ -14,6 +15,7 @@ SwiperCore.use([Navigation]);
 export class DepartmentBarComponent implements OnInit {
 
   categories: Array<Category>;
+  categoryMenuItems: Array<CategoryTreeNode>;
   selectedCategoryId: string;
 
   constructor(
@@ -30,6 +32,10 @@ export class DepartmentBarComponent implements OnInit {
 
     this.categoryService.getDepartments().subscribe(result=>{
       this.categories = result;
+    });
+
+    this.categoryService.fetchCategoryTree().subscribe(result=>{
+      this.categoryMenuItems = result;      
     });
   }
 
