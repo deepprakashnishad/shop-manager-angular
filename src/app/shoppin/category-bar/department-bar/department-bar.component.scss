@@ -105,3 +105,28 @@
 .menu-col-1:last-of-type{
   margin-right: 0;
 }
+
+.menu-icon{
+  display: flex !important;
+  align-items: center;
+  align-content: center;
+  position: relative;
+  margin-left: 15px;
+
+  img{
+    margin-right: 3px;
+    position: absolute;
+    left: -18px;
+    top: 26%;
+  }
+
+  .fa-angle-down {
+    margin-left: 3px;
+  }
+
+}
+
+.no-img {
+  margin: 0;
+  padding-left: 0 !important;
+}

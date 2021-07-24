@@ -1,7 +1,7 @@
 <div class="main-container" fxLayout="column" fxLayoutGap="2px" fxLayoutAlign="space-between">
 	<header>
 		<app-progress-spinner></app-progress-spinner>
-		<app-navigation></app-navigation>
+		<app-navigation *ngIf="isShowNavigation"></app-navigation> 
 	</header>
 	<!-- Main -->
 	<main class="main-container" fxFlex="grow" fxLayout="column" fxLayoutAlign="start">

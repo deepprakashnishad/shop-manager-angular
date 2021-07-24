@@ -150,18 +150,18 @@ $mat-dark-theme-background: (
 // Theme Config
 
 body {
-  --primary-color: #f93a04;
+  --primary-color: #731539;
   --primary-lighter-color: #fdc4b4;
-  --primary-darker-color: #f62502;
+  --primary-darker-color: #731539;
   --text-primary-color: #{$light-primary-text};
   --text-primary-lighter-color: #{$dark-primary-text};
   --text-primary-darker-color: #{$light-primary-text};
 }   
 $mat-primary: (
-  main: #f93a04,
+  main: #731539,
   lighter: #fdc4b4,
-  darker: #f62502,
-  200: #f93a04, // For slide toggle,
+  darker: #731539,
+  200: #731539, // For slide toggle,
   contrast : (
     main: $light-primary-text,
     lighter: $dark-primary-text,
@@ -250,13 +250,13 @@ h4{
 }
 
 .primary-border{
-  border: 1px solid #f93a04;
+  border: 1px solid #731539;
   padding: 12px;
 }
 
 //Border
 .mat-form-field-appearance-outline .mat-form-field-outline {
-    color: #f93a04;
+    color: #731539;
     border-width: 3px;
 }
 

@@ -21,7 +21,11 @@
   <div class="container megha-menu" fxLayoutAlign="center">
       <ul class="menu-main">
           <li *ngFor="let category of categories; let i=index;"> 
-            <a href="">{{ category.title }} <i class="fas fa-angle-down"></i></a> 
+            <a class="menu-icon" [ngClass]="{'no-img': i == 3 || i == 5}" href="">
+              <span><img *ngIf="i != 3 && i != 5" [src]="category.imgs['downloadUrl']" height="25px" width="25px" /></span>
+              {{ category.title }} 
+              <i *ngIf="i != 3 && i != 5" class="fas fa-angle-down"></i>
+            </a> 
             <div class="menu-sub">
                   <div class="menu-col-1">                     
                       <ul>

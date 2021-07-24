@@ -21,7 +21,7 @@
 				<img height="150vh" width="150vh" src="/assets/images/logo.jpeg"/>
 			</span>
 		</a>
-		<div fxLayout="column" style="padding-top: 25px;">
+		<div fxLayout="column" style="padding-top: 25px; align-items: center;">
 			<div class="middle-container" fxLayout="row" fxLayoutAlign="space-between" fxLayoutGap="4px" fxHide.lt-md>				
 				<div class="full-width">
 					<app-search-bar></app-search-bar>
@@ -38,7 +38,7 @@
 		</div>
 		<div>
 			<!--<app-cart-floating-button [isAbsolute]="true"></app-cart-floating-button>-->
-			<app-pincode-checker></app-pincode-checker>
+			<app-pincode-checker fxHide fxShow.gt-md></app-pincode-checker>
 		</div>
 		<div fxLayout fxHide.gt-sm>
 			<div fxHide fxShow.gt-md fxFlexAlign="center">Welcome {{isLoggedIn?name:'User'}}</div>
