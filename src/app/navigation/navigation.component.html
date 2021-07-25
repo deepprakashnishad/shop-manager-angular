@@ -2,7 +2,7 @@
 <mat-toolbar class="navbar" #navToolbar>
 	<mat-toolbar-row class="top-section">
 		<div class="full-width" fxLayout fxLayoutAlign="center">				
-				<span><h4>Free shipping above {{1000 | currency:'INR':'symbol':'3.0'}}</h4></span>
+				<span><h4>Free shipping above {{minOrder | currency:'INR':'symbol':'3.0'}}</h4></span>
 			    <div fxHide fxShow.gt-md class="right-section">
 					<a class="pageLink" [routerLink]="'static-page/about-us'">
 						About Us
