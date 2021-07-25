@@ -35,7 +35,8 @@ export class DepartmentBarComponent implements OnInit {
     });
 
     this.categoryService.fetchCategoryTree().subscribe(result=>{
-      this.categoryMenuItems = result;      
+      this.categoryMenuItems = result;    
+      this.prepareCategoryMenuItems();       
     });
   }
 
@@ -45,6 +46,25 @@ export class DepartmentBarComponent implements OnInit {
 
   navigateByDepartment(category){
     this.router.navigate(['/product-by-category'], {queryParams: category});
+  }
+
+  prepareCategoryMenuItems() {
+    this.categoryMenuItems.forEach(category => {
+          if (category.childrens.length > 0) {              
+            category.childrens = category.childrens.reduce((resultArray, item, index) => { 
+              const chunkIndex = Math.floor(index/5);             
+            
+              if(!resultArray[chunkIndex]) {
+                resultArray[chunkIndex] = [] // start a new chunk
+              }
+            
+              resultArray[chunkIndex].push(item)
+            
+              return resultArray
+            }, [])
+
+          }
+     })     
   }
 
 }
