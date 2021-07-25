@@ -1,6 +1,6 @@
 <app-progress-spinner></app-progress-spinner>
 <mat-toolbar class="navbar" #navToolbar>
-	<mat-too-row class="top-section">
+	<mat-toolbar-row class="top-section">
 		<div class="full-width" fxLayout fxLayoutAlign="center">				
 				<span><h4>Free shipping above {{1000 | currency:'INR':'symbol':'3.0'}}</h4></span>
 			    <div fxHide fxShow.gt-md class="right-section">
@@ -14,7 +14,7 @@
 					</span>					
 				</div> 
 			</div> 
-	</mat-too-row>
+	</mat-toolbar-row>
 	<mat-toolbar-row *ngIf="!shrinkToolbar" class="wide-navbar" fxLayout fxLayoutAlign="space-around center">
 		<a class="brand" routerLink="/">
 			<span>
