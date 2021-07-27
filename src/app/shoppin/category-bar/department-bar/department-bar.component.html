@@ -21,37 +21,10 @@
   <div class="container megha-menu" fxLayoutAlign="center">
       <ul class="menu-main">
           <li *ngFor="let category of categories; let i=index;"> 
-            <a class="menu-icon" [ngClass]="{'no-img': i == 3 || i == 5}" href="">
+            <button mat-button class="menu-icon" [ngClass]="{'no-img': i == 3 || i == 5}" (click)="navigateByDepartment(category)">
               <span><img *ngIf="i != 3 && i != 5" [src]="category.imgs['downloadUrl']" height="25px" width="25px" /></span>
               {{ category.title }} 
-              <i *ngIf="i != 3 && i != 5" class="fas fa-angle-down"></i>
-            </a> 
-            <div class="menu-sub">
-                  <div class="menu-col-1">                     
-                      <ul>
-                          <li><a href="">Link 01</a></li>
-                          <li><a href="">Link 02</a></li>
-                          <li><a href="">Link 03</a></li>
-                      </ul>
-                  </div>
-                  <div class="menu-col-1">                     
-                      <ul>
-                          <li><a href="">Link 01</a></li>
-                          <li><a href="">Link 02</a></li>
-                          <li><a href="">Link 03</a></li>
-                          <li><a href="">Link 04</a></li>
-                          <li><a href="">Link 05</a></li>
-                      </ul>
-                  </div>
-                  <div class="menu-col-1">                      
-                      <ul>
-                          <li><a href="">Link 01</a></li>
-                          <li><a href="">Link 02</a></li>
-                          <li><a href="">Link 03</a></li>
-                          <li><a href="">Link 04</a></li>
-                      </ul>
-                  </div>                  
-              </div>
+            </button> 
           </li>         
       </ul>
   </div>

@@ -16,7 +16,7 @@ export const environment = {
     measurementId: "G-H2ZHX2GTFD"
   },
   razorpay: {
-    keyId: "rzp_test_b7LBMUxa5MhnOu"
+    keyId: "rzp_live_A7YIuGnymBRrLJ"
   }
 };
 

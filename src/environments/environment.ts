@@ -3,6 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
+  appName: "Everything Satvik",
+  logoUrl: "https://fir-erp-944d6.web.app/assets/images/logo.jpeg",
   production: false,
   minOrderFreeDelivery: 500,
   deliveryCharges: 100,
@@ -19,7 +21,7 @@ export const environment = {
     measurementId: "G-D2C3VW9PWB"
   },
   razorpay: {
-    keyId: "rzp_test_b7LBMUxa5MhnOu"
+    keyId: "rzp_test_Q9NIpgY9GRaaty"
   }
 };
 
