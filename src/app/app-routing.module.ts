@@ -1,8 +1,7 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule,PreloadAllModules } from '@angular/router';
+import { Routes, RouterModule } from '@angular/router';
 import {AuthGuardService} from './authentication/auth-guard.service';
 import {CanDeactivateGuardService} from './authentication/can-deactivate-guard.service';
-import {AppComponent} from './app.component';
 import { HomeComponent } from './shoppin/home/home.component';
 import { ProductDetailComponent } from './shoppin/product/product-detail/product-detail.component';
 import { BannerComponent } from './admin/banner/banner.component';
@@ -26,7 +25,7 @@ import { SectionEditorComponent } from './admin/shoppin/section-editor/section-e
 import { DeliveryConfigComponent } from './admin/delivery-config/delivery-config.component';
 import { PersonComponent } from './person/person.component';
 import { OrderComponent } from './admin/shoppin/order/order.component';
-// import {HomeComponent} from './shoppin/home/home.component';
+import { ComingSoonComponent } from './shoppin/coming-soon/coming-soon.component';
 
 const routes: Routes = [
 	/* {
@@ -40,8 +39,13 @@ const routes: Routes = [
 	/* {path: '', loadChildren: './shoppin/shoppin.module#ShoppinModule', canLoad: [],
 		data:{title: 'Everything Satvik', resources: []}}, */
 
+  {
+    path: '',
+    component: ComingSoonComponent,
+    data: { title: 'Comming Soon', permissions: [] }
+  },
 	{
-		path: '', 
+		path: 'home', 
 		component: HomeComponent,
 		data: { title: 'Home', permissions: []}
 	},

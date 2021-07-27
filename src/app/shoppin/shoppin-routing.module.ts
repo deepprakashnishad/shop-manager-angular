@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule, PreloadAllModules } from '@angular/router';
 import { AuthGuardService } from '../authentication/auth-guard.service';
 import { CanDeactivateGuardService } from '../authentication/can-deactivate-guard.service';
+import { ComingSoonComponent } from './coming-soon/coming-soon.component';
 import { HomeComponent } from './home/home.component';
 import { OrderDetailComponent } from './order/order-detail/order-detail.component';
 import { OrderListComponent } from './order/order-list/order-list.component';
@@ -12,8 +13,13 @@ import { ProductDetailComponent } from './product/product-detail/product-detail.
 import { ProductListComponent } from './product/product-list/product-list.component';
 
 const routes: Routes = [
+  {
+    path: '',
+    component: ComingSoonComponent,
+    data: { title: 'Home', permissions: [] }
+  },
 	{
-		path: '', 
+		path: 'home', 
 		component: HomeComponent,
 		data: { title: 'Home', permissions: []}
 	},
@@ -60,7 +66,7 @@ const routes: Routes = [
 		component: ProductByCategoryComponent,
 		data: { title: 'Product List', permissions: []}
 	}
-  ];
+];
   
 
 @NgModule({

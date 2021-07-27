@@ -62,8 +62,7 @@ const notifierDefaultOptions: NotifierOptions = {
 @NgModule({
   declarations: [				
       AppComponent,
-      NavigationComponent,
-      StaticPageComponent,
+    StaticPageComponent,
    ],
   imports: [
     BrowserModule,

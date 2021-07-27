@@ -1,8 +1,8 @@
 <app-progress-spinner></app-progress-spinner>
 <mat-toolbar class="navbar" #navToolbar>
-	<mat-too-row class="top-section">
+	<mat-toolbar-row class="top-section">
 		<div class="full-width" fxLayout fxLayoutAlign="center">				
-				<span><h4>Free shipping above {{1000 | currency:'INR':'symbol':'3.0'}}</h4></span>
+				<span><h4>Free shipping above {{minOrder | currency:'INR':'symbol':'3.0'}}</h4></span>
 			    <div fxHide fxShow.gt-md class="right-section">
 					<a class="pageLink" [routerLink]="'static-page/about-us'">
 						About Us
@@ -14,7 +14,7 @@
 					</span>					
 				</div> 
 			</div> 
-	</mat-too-row>
+	</mat-toolbar-row>
 	<mat-toolbar-row *ngIf="!shrinkToolbar" class="wide-navbar" fxLayout fxLayoutAlign="space-around center">
 		<a class="brand" routerLink="/">
 			<span>
@@ -38,7 +38,7 @@
 		</div>
 		<div>
 			<!--<app-cart-floating-button [isAbsolute]="true"></app-cart-floating-button>-->
-			<app-pincode-checker fxHide fxShow.gt-md></app-pincode-checker>
+			<app-pincode-checker fxShow.gt-md></app-pincode-checker>
 		</div>
 		<div fxLayout fxHide.gt-sm>
 			<div fxHide fxShow.gt-md fxFlexAlign="center">Welcome {{isLoggedIn?name:'User'}}</div>
@@ -59,9 +59,6 @@
 				<app-department-bar></app-department-bar>
 			</div>
 		</div>
-		<!--<div>
-			<app-cart-floating-button [isAbsolute]=false fxHide.lt-md></app-cart-floating-button>
-		</div>-->
 		<div fxLayout fxHide.gt-sm>
 			<div fxFlexAlign="center">Welcome {{isLoggedIn?name:'User'}}</div>
 			<button mat-icon-button (click)="toggleSidebar()">

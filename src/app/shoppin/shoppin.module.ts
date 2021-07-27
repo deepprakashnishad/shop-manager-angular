@@ -29,6 +29,8 @@ import { DepartmentBarComponent } from './category-bar/department-bar/department
 import { SwiperModule } from 'swiper/angular';
 import { ProductByCategoryComponent } from './product/product-by-category/product-by-category.component';
 import { PincodeCheckerComponent } from './delivery/pincode-checker/pincode-checker.component';
+import { ComingSoonComponent } from './coming-soon/coming-soon.component';
+import { NavigationComponent } from '../navigation/navigation.component';
 
 @NgModule({
   declarations: [
@@ -57,7 +59,9 @@ import { PincodeCheckerComponent } from './delivery/pincode-checker/pincode-chec
     SearchBarComponent,
     DepartmentBarComponent,
     ProductByCategoryComponent,
-    PincodeCheckerComponent
+    PincodeCheckerComponent,
+    NavigationComponent,  
+    ComingSoonComponent
   ],
   imports: [
     SharedModule,

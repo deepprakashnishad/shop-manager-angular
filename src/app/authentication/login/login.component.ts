@@ -109,20 +109,22 @@ export class LoginComponent implements OnInit{
       const password = this.loginForm.get('inputPassword').value;
       this.rememberMe = this.loginForm.controls['inputRememberMe'].value;
       this.authService.login(
-        {username: username, password: password}
-        ).subscribe((authResponse) =>  {
-          this.authResponse = authResponse;
-          if (this.authResponse) {
-            this.openSnackBar('Login successful', 'Dismiss');
-            this.storeData(this.authResponse);
-            this.clearForm();
-            let redirectUrl = this.authService.redirectUrl ? this.authService.redirectUrl : ''
-            this.router.navigate([redirectUrl]);
-          }
-        }, error => {
-            this.notifier.notify("error", error.error.msg);
-            this.errors.push(error.error.msg);
-        });
+        { username: username, password: password }
+      ).subscribe((authResponse) => {
+        this.authResponse = authResponse;
+        if (this.authResponse) {
+          this.openSnackBar('Login successful', 'Dismiss');
+          this.storeData(this.authResponse);
+          this.clearForm();
+          let redirectUrl = this.authService.redirectUrl ? this.authService.redirectUrl : ''
+          this.router.navigate([redirectUrl]);
+        }
+      }, error => {
+        this.notifier.notify("error", error.error.msg);
+        this.errors.push(error.error.msg);
+      });
+    } else {
+      this.notifier.notify("error",  "Username and password required");
     }
   }
 
@@ -157,6 +159,11 @@ export class LoginComponent implements OnInit{
       permissionList.push(permissions[i].permission);
     }
     return permissionList.join(',');
+  }
+
+  navigateTo(path) {
+    console.log("Navigation called");
+    //this.router.navigate([path]);
   }
 }
 

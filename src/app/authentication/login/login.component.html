@@ -11,7 +11,7 @@
 	        <form fxLayout="column" [formGroup]="loginForm">
 	          <p class="h4" fxFlexAlign.gt-xs="center">Sign In</p>
 	          <mat-form-field appearance="outline">
-	            <input matInput placeholder="Phone Number or Mail ID" type="text" id="inputUsername" formControlName="inputUsername" class="form-control" mdbInputDirective>
+	            <input matInput placeholder="Phone Number or Mail ID" type="text" id="inputUsername" formControlName="inputUsername" class="form-control">
 	            <span matPrefix>
 	            	<i class="fa fa-user prefix grey-text"></i>&nbsp;&nbsp;
 	            </span>
@@ -25,7 +25,7 @@
 	          </mat-form-field>
             <div fxLayout fxLayoutAlign="space-between center">
               <mat-checkbox [hidden]="true" formControlName="inputRememberMe" ngDefaultControl>Remember Me</mat-checkbox>
-              <button mat-button color="primary" [routerLink]="'/forgot-password'">Forgot Password</button>
+              <a mat-button color="primary" [routerLink]="'/forgot-password'">Forgot Password</a>
             </div>
 	          
 	          <div class="text-center py-4 mt-3">
