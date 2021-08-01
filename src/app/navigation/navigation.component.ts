@@ -11,6 +11,7 @@ import { map } from 'rxjs/operators';
 import { DOCUMENT } from '@angular/common';
 import ScrollManager from 'window-scroll-manager';
 import { environment } from '../../environments/environment';
+import { DepartmentBarComponent } from '../shoppin/category-bar/department-bar/department-bar.component';
 
 
 @Component({
@@ -20,12 +21,12 @@ import { environment } from '../../environments/environment';
 	animations: [
 		trigger('openClose', [
 			state('open', style({
-				opacity: 1,
-				transform: 'translateX(0%)'
+        opacity: 1,
+        width:"80%"
 			})),
 			state('closed', style({
-				opacity: 0.5,
-				transform: 'translateX(100%)'
+        opacity: 0,
+        width: "0%"
 			})),
 			transition('open => closed', [
 				animate('300ms')
@@ -42,7 +43,7 @@ export class NavigationComponent implements OnInit {
 	isSidebarOpen: boolean = false;
 	name: String;
   pages: Array<Page> = [];
-	@ViewChild(CategoryBarComponent) categoryBar: CategoryBarComponent;
+  @ViewChild(DepartmentBarComponent) categoryBar: DepartmentBarComponent;
   @ViewChild("navToolbar") navToolbar;
   minOrder = environment.minOrderFreeDelivery;
 
@@ -104,12 +105,13 @@ export class NavigationComponent implements OnInit {
 	}
 
 	toggleSidebar(){		
-		this.categoryBar.isCategoryBarOpen = false;
-		this.isSidebarOpen = !this.isSidebarOpen;
+    this.isSidebarOpen = !this.isSidebarOpen;
+    this.categoryBar.isCategoryBarOpen = this.isSidebarOpen;
 	}
 
 	openCategoryDrawer(){
 		//this.isSidebarOpen = !this.isSidebarOpen;		
-		this.categoryBar.isCategoryBarOpen = this.categoryBar.isCategoryBarOpen ? false : true;
+    this.categoryBar.isCategoryBarOpen = !this.categoryBar?.isCategoryBarOpen;
+    console.log(this.categoryBar.isCategoryBarOpen);
 	}
 }

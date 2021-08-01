@@ -3,6 +3,12 @@ a.pageLink, .nav-icon {
   color:#731539;  
 }
 
+a.mobPageLink {
+  padding: 0 14px;
+  color: white;
+  align-self:flex-start;
+}
+
 .example-spacer {
   flex: 1 1 auto;
 }
@@ -11,6 +17,10 @@ a.pageLink, .nav-icon {
 	color: white;
 	text-decoration: none;
   margin-top: 4px;
+}
+
+.mob-welcome-msg{
+    font-size:14px;
 }
 
 ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
@@ -30,7 +40,6 @@ a{
 
 .sidebar{
   background-color: #731539;
-  color: #FFF;
   position: absolute;
   right: 0;
   width: 245px;
@@ -41,6 +50,7 @@ a{
   top: 20%;
 
   button{
+      color: white;
     text-align: left;
     padding: 0;
   }

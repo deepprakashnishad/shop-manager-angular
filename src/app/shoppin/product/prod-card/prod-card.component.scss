@@ -1,12 +1,13 @@
-mat-card{
-    padding: 0px;
-    max-width: 200px;
+mat-card {
+  padding: 0px;
+  justify-content: center;
 }
 
 mat-card-content{
     min-height: 295px;
     max-height: fit-content;
     padding: 0px;
+    
 }
 
 .weight{

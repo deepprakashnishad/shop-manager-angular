@@ -17,7 +17,7 @@
   </ng-template>
 </swiper> -->
 
-<nav>
+<nav fxHide.lt-lg>
   <div class="container megha-menu" fxLayoutAlign="center">
       <ul class="menu-main">
           <li *ngFor="let category of categories; let i=index;"> 
@@ -29,3 +29,14 @@
       </ul>
   </div>
 </nav>
+<div 
+     fxLayout="column"
+     fxLayoutGap="10px"
+     fxHide.gt-md>
+  <div class="mob-menu" *ngFor="let category of categories">
+    <button mat-button (click)="navigateByDepartment(category)">
+      <span><img [src]="category.imgs['downloadUrl']" height="25" width="25" /></span>
+      {{ category.title }}
+    </button>
+  </div>
+</div>

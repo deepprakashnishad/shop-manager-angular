@@ -62,6 +62,5 @@ export class CategoryBarComponent implements OnInit {
     } else {
       this.categorySelected.emit(item);
     }
-    
   }
 }
