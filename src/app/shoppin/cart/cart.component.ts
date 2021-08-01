@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, SimpleChange } from '@angular/core';
 import { NotifierService } from 'angular-notifier';
 import { CartItem } from './cart';
 import { environment } from '../../../environments/environment';
@@ -19,9 +19,11 @@ export class CartComponent implements OnInit {
   @Input("loadCartFromServer") loadCartFromServer: boolean = false;
 
   @Input("displayTotalWithDelivery") displayTotalWithDelivery: boolean = false;
+
+  @Input("isCompact") isCompact: boolean = false;
   cart: Array<CartItem>;
   totalAmount: number;
-  displayedColumns: string[] = ['position', 'name', 'unitPrice', 'qty',  'subTotal', 'action'];
+  displayedColumns: string[] = ['position', 'name', 'unitPrice', 'qty', 'subTotal', 'action'];
   tableFooterColumns: string[] = ['title', 'total'];
   
   deliveryCharges = environment.deliveryCharges;
@@ -67,4 +69,11 @@ export class CartComponent implements OnInit {
     return this.cartService.getTotalSavings();
   }
 
+  ngOnChanges(changes: { [propName: string]: SimpleChange }) {
+    if (changes['isCompact'] && changes['isCompact']['currentValue']) {
+      this.displayedColumns = ['name', 'unitPrice', 'qty', 'subTotal'];
+    } else {
+      this.displayedColumns = ['position', 'name', 'unitPrice', 'qty', 'subTotal', 'action'];
+    };
+  }
 }

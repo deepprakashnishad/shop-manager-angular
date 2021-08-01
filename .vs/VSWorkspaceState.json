@@ -2,9 +2,11 @@
   "ExpandedNodes": [
     "",
     "\\src",
-    "\\src\\app",
+    "\\src\\app\\shoppin\\category-bar",
+    "\\src\\app\\shoppin\\category-bar\\department-bar",
+    "\\src\\assets\\images",
     "\\src\\environments"
   ],
-  "SelectedNode": "\\src\\app\\directives",
+  "SelectedNode": "\\src\\environments\\environment.prod.ts",
   "PreviewInSolutionExplorer": false
 }

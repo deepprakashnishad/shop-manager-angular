@@ -14,7 +14,13 @@ export class TrackerViewComponent implements OnInit{
   @Input("fulfillment") fulfillment: Fulfillment;
   @ViewChild('stepper') public trackerStepper: MatStepper;
 
-  steps: Array<string> = ["New", "In Progress", "Packed and forward to delivery team", "In transit", "Delivered"];
+  steps: Array<any> = [
+    { status: "New", isCompleted: false },
+    { status: "In Progress", isCompleted: false },
+    { status: "Packed and forward to delivery team", isCompleted: false },
+    { status: "In transit", isCompleted: false },
+    { status: "Delivered", isCompleted: false }
+  ];
 
   constructor(
     private cd: ChangeDetectorRef
@@ -24,16 +30,26 @@ export class TrackerViewComponent implements OnInit{
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if(changes.orderStatus && changes.orderStatus.currentValue){
-      this.steps.every(element => {
-        if(element!==this.orderStatus){
+    if (changes.orderStatus && changes.orderStatus.currentValue) {
+      for (var i = 0; i < this.steps.length; i++) {
+        var element = this.steps[i];
+        if (element.status !== this.orderStatus) {
+          this.steps[i]['isCompleted'] = true;
           this.trackerStepper.next();
           this.cd.detectChanges();
-          return true;
-        }else{
-          return false;
+        } else {
+          return;
         }
-      });
+      }
+      //this.steps.every(element => {
+      //  if(element!==this.orderStatus){
+      //    this.trackerStepper.next();
+      //    this.cd.detectChanges();
+      //    return true;
+      //  }else{
+      //    return false;
+      //  }
+      //});
     }    
   }
 }

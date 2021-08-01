@@ -2,9 +2,9 @@
 <mat-toolbar class="navbar" #navToolbar>
 	<mat-toolbar-row class="top-section">
 		<div class="full-width" fxLayout fxLayoutAlign="center">				
-				<span><h4>Free shipping above {{minOrder | currency:'INR':'symbol':'3.0'}}</h4></span>
+				<h5>Free shipping above {{minOrder | currency:'INR':'symbol':'3.0'}}</h5>
 			    <div fxHide fxShow.gt-md class="right-section">
-					<a class="pageLink" [routerLink]="'static-page/about-us'">
+					<a class="pageLink" [routerLink]="'/static-page/about-us'">
 						About Us
 					</a>
 					<span>
@@ -18,7 +18,7 @@
 	<mat-toolbar-row *ngIf="!shrinkToolbar" class="wide-navbar" fxLayout fxLayoutAlign="space-around center">
 		<a class="brand" routerLink="/">
 			<span>
-				<img height="150vh" width="150vh" src="/assets/images/logo.jpeg"/>
+				<img height="110" width="110" src="/assets/images/logo.jpeg"/>
 			</span>
 		</a>
 		<div fxLayout="column" style="padding-top: 25px; align-items: center;">

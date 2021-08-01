@@ -2,6 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { NotifierService } from 'angular-notifier';
+import { DeliveryService } from '../../../admin/delivery-config/delivery.service';
 import { Address } from '../address';
 import { AddressService } from '../address.service';
 
@@ -18,6 +19,7 @@ export class AddEditAddressComponent implements OnInit {
 
   constructor(
     private addressService: AddressService,
+    private deliveryService: DeliveryService,
     private fb: FormBuilder,
     private notifier: NotifierService,
     public dialofRef: MatDialogRef<AddEditAddressComponent>,
@@ -46,30 +48,39 @@ export class AddEditAddressComponent implements OnInit {
 
   save() {
     var pincodeMatches = this.address.pincode.match("[0-9]{6}");
-    var mob1Matches = this.address.mob1.match("^[6-9][0-9]{9}$");
+    var mob1Matches = this.address.mob1.toString().match("^[6-9][0-9]{9}$");
     if (!pincodeMatches || pincodeMatches?.length === 0 ||
       pincodeMatches[0] !== this.address.pincode) {
       this.notifier.notify("error", "Invalid pincode");
       return;
     }
     if (!mob1Matches || mob1Matches?.length === 0 ||
-      mob1Matches[0] !== this.address.mob1) {
+      mob1Matches[0] !== this.address.mob1.toString()) {
       this.notifier.notify("error", "Invalid mobile number");
       return;
     }
-    if(this.address !==null && this.address?.id){
-      this.addressService.update(this.address).subscribe(result=>{
-        if(result['success']){
-          this.dialofRef.close({success: true, address: Address.fromJSON([result['address']])[0]});        
+
+    this.deliveryService.checkPincodeAvailability(this.address.pincode).subscribe(result => {
+      if (result.length > 0) {
+        if (this.address !== null && this.address?.id) {
+          this.addressService.update(this.address).subscribe(result => {
+            if (result['success']) {
+              this.dialofRef.close({ success: true, address: Address.fromJSON([result['address']])[0] });
+            }
+          })
+        } else {
+          this.addressService.add(this.address).subscribe(result => {
+            if (result['success']) {
+              this.dialofRef.close({ success: true, address: Address.fromJSON([result['address']])[0] });
+            }
+          });
         }
-      })
-    }else{
-      this.addressService.add(this.address).subscribe(result=>{
-        if(result['success']){
-          this.dialofRef.close({success: true, address: Address.fromJSON([result['address']])[0]});        
-        }
-      });
-    }
+      } else {
+        this.notifier.notify("error", "Pincode not available for service. We regret for the inconvenience caused");
+      }
+    });
+
+    
   }
 
   close(){
@@ -81,6 +92,7 @@ export class AddEditAddressComponent implements OnInit {
       this.notifier.notify("error", "Invalid pincode");
       return;
     }
+   
     this.addressService.getPincodeDetail(this.address.pincode).subscribe(result=>{
       if(result[0]['Status']==='Success'){
         var postOffices = result[0]['PostOffice'];

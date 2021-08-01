@@ -5,6 +5,7 @@ import { DeliveryService } from "../../../admin/delivery-config/delivery.service
 @Component({
   selector: 'app-pincode-checker',
   templateUrl: './pincode-checker.component.html',
+  styleUrls: ['./pincode-checker.component.scss']
 })
 export class PincodeCheckerComponent {
 

@@ -70,7 +70,8 @@ a{
 }
 
 mat-toolbar{
-  height: 25vh;
+  min-height: 25px;
+  height: 25px;
   background-color: white;
 }
 
@@ -92,27 +93,28 @@ mat-toolbar{
 .navbar {
   border-bottom: 1px solid #afa6a6;
   padding: 0;
-  height: 26vh;
+  height: 20vh;
 }
 
 .top-section {
   background-color : #731539;  
   z-index: 1;
-
+  height: 25px;
+  min-height: 25px;
   div {
-    height: 50px;
+    height: 25px;
     align-items: center !important;
   }
 
-  h4 {
+  h5 {
     color: #fff;
+    font-size:12px;
   }
 
   .right-section {
     position: absolute;
-    top: 12px;
     right: 40px;
-    font-size: 14px;
+    font-size: 12px;
 
       a {        
         color: #FFF;
@@ -126,4 +128,17 @@ mat-toolbar{
 
 .mat-divider {
   border-top-color: #FFF;
+}
+
+::ng-deep .mat-form-field-flex > .mat-form-field-infix {
+  padding: 0.4em 0px !important;
+}
+
+::ng-deep .mat-form-field-label-wrapper {
+  top: -1.5em;
+}
+
+::ng-deep .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {
+  transform: translateY(-1.1em) scale(.75);
+  width: 133.33333%;
 }

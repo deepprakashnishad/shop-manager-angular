@@ -4,7 +4,8 @@
     <div class="category-title">
       {{item.key}}
     </div>
-    <app-prod-horizontal-list [slidesPerView]="slidesPerView" [products]="item.value"></app-prod-horizontal-list>
+    <app-prod-grid-view [products]="item.value"></app-prod-grid-view>
+    <!--<app-prod-horizontal-list [slidesPerView]="slidesPerView" [products]="item.value"></app-prod-horizontal-list>-->
   </div>
 </div>
 <app-cart-floating-button [isAbsolute]=true></app-cart-floating-button>

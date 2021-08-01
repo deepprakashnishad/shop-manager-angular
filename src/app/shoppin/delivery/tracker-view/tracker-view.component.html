@@ -1,8 +1,8 @@
 <div class="container" fxLayout>
   <div fxFlex="50%">
     <mat-vertical-stepper [linear]="true" #stepper>
-      <mat-step *ngFor="let step of steps">
-        <ng-template matStepLabel>{{step}}</ng-template>
+      <mat-step [completed]="step.isCompleted" *ngFor="let step of steps">
+        <ng-template matStepLabel>{{step.status}}</ng-template>
       </mat-step>
     </mat-vertical-stepper>
   </div>

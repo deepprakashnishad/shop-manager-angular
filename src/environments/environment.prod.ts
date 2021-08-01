@@ -1,4 +1,6 @@
 export const environment = {
+  appName: "Everything Satvik",
+  logoUrl: "https://fir-erp-944d6.web.app/assets/images/logo.jpeg",
   production: true,
   minOrderFreeDelivery: 500,
   deliveryCharges: 100,
