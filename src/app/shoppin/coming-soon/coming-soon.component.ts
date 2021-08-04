@@ -10,7 +10,7 @@ import { Counter } from './counter.service';
 })
 export class ComingSoonComponent implements OnInit {
 
-  eventDate = "aug 2, 2021 08:00:00"
+  eventDate = "aug 13, 2021 00:00:01"
   message: string;
   result: string;
   constructor(
