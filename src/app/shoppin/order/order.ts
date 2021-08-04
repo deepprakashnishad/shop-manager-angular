@@ -16,7 +16,7 @@ export class Order{
     modeOfPayment: string;
     paymentDetails: Array<Payment>;
 
-    static fromJSON(data){
+    static fromJSON(data, fetchDetail = true){
         var order = new Order();
         order.id = data['id'];
         order.createdAt = data['createdAt'];
@@ -26,11 +26,22 @@ export class Order{
         order.amountPaid = data['amountPaid'];
         order.status = data['status'];
         order.modeOfPayment = data['modeOfPayment'];
-        order.items = OrderItem.fromJSONArray(data['items']);
-        order.fulfillment = Fulfillment.fromJSON(data.fulfillment);
-        order.paymentDetails = Payment.fromJSONArray(data['paymentDetails']);
+        if (fetchDetail) {
+          order.items = OrderItem.fromJSONArray(data['items']);
+          order.fulfillment = Fulfillment.fromJSON(data.fulfillment);
+          order.paymentDetails = Payment.fromJSONArray(data['paymentDetails']);
+        }
         return order;
     }
+
+  static fromJSONArray(dataList: Array<any>): Array<Order> {
+    let orders = [];
+    dataList.forEach(data => {
+      orders.push(this.fromJSON(data, false));
+    })
+
+    return orders;
+  }
 }
 
 export class Fulfillment{

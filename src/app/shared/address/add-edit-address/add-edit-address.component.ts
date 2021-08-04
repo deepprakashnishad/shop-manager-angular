@@ -93,15 +93,15 @@ export class AddEditAddressComponent implements OnInit {
       return;
     }
    
-    this.addressService.getPincodeDetail(this.address.pincode).subscribe(result=>{
-      if(result[0]['Status']==='Success'){
-        var postOffices = result[0]['PostOffice'];
-        this.address.state = postOffices[0]['State'];
-        this.address.country = postOffices[0]['Country'];
-        this.address.city = postOffices[0]['District'];
+    //this.addressService.getPincodeDetail(this.address.pincode).subscribe(result=>{
+    //  if(result[0]['Status']==='Success'){
+    //    var postOffices = result[0]['PostOffice'];
+    //    this.address.state = postOffices[0]['State'];
+    //    this.address.country = postOffices[0]['Country'];
+    //    this.address.city = postOffices[0]['District'];
 
-        console.log(this.address);
-      }
-    });
+    //    console.log(this.address);
+    //  }
+    //});
   }
 }

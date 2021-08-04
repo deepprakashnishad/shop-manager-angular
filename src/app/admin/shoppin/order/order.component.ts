@@ -12,9 +12,9 @@ import { OrderService } from 'src/app/shoppin/order/order.service';
 export class OrderComponent implements OnInit {
 
   statuses: Array<string> = ["In Progress"];
-  statusList: Array<string> = ["New", "In Progress", "In Transit", "Delivered"];
+  statusList: Array<string> = ["New", "In Progress", "In Transit", "Delivered", "Cancelled"];
   orders: Array<Order> = [];
-  displayedColumns: string[] = ['position', 'createdOn', 'netAmount',  'modeOfPayment', 'status', 'address', 'action'];
+  displayedColumns: string[] = ['position', 'createdOn', 'netAmount',  'modeOfPayment', 'amountPaid', 'status', 'address', 'action'];
   statusCntl = new FormControl();
   pageSize:number = 50;
   isEndReached: boolean = false;
@@ -28,14 +28,18 @@ export class OrderComponent implements OnInit {
     this.fetchOrders(0);
   }
 
-  fetchOrders(offset){
-    this.orderService.list(this.statuses.join(","), this.pageSize, offset).subscribe(orders=>{
-      this.isEndReached = orders.length<this.pageSize;
-      this.orders = orders;
+  fetchOrders(offset) {
+    if (offset === 0) {
+      this.orders = [];
+    }
+    this.orderService.list(this.statuses.join(","), this.pageSize, offset).subscribe(orders => {
+      this.isEndReached = orders.length < this.pageSize;
+      var newOrders = Order.fromJSONArray(orders);
+      this.orders = this.orders.concat(newOrders);
     });
   }
 
-  refresh(){
+  refresh() {
     this.fetchOrders(0);
   }
 
