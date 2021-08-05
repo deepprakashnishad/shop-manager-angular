@@ -18,6 +18,8 @@ import { ShoppinModule } from './shoppin/shoppin.module';
 import { StaticPageComponent } from './static-page/static-page.component';
 import { AdminModule } from './admin/admin.module';
 import { PersonModule } from './person/person.module';
+import { Navigation } from 'swiper';
+import { SwiperModule } from 'swiper/angular';
 
 const notifierDefaultOptions: NotifierOptions = {
   position: {
@@ -63,6 +65,7 @@ const notifierDefaultOptions: NotifierOptions = {
   declarations: [				
       AppComponent,
     StaticPageComponent,
+    NavigationComponent
    ],
   imports: [
     BrowserModule,

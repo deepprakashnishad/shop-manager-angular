@@ -1,9 +1,11 @@
 import { Component, NgZone, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { NotifierService } from 'angular-notifier';
 import { environment } from 'src/environments/environment';
 import { AuthenticationService } from '../authentication/authentication.service';
 import { CartService } from '../shoppin/cart/cart.service';
+import { OrderConfirmationComponent } from '../shoppin/order/order-confirmation/order-confirmation.component';
 import { OrderService } from '../shoppin/order/order.service';
 import { Payment } from './payment';
 import { PaymentService } from './payment.service';
@@ -55,6 +57,7 @@ export class PaymentComponent implements OnInit {
     private authenticationService: AuthenticationService,
     private paymentService: PaymentService,
     private router: Router,
+    private dialog: MatDialog,
     private zone: NgZone
   ) { 
   }
@@ -83,7 +86,6 @@ export class PaymentComponent implements OnInit {
           this.cartService.deleteLocalCart();
           if (result['payment_details']) {
             this.payment = Payment.fromJSON(result['payment_details']);
-            console.log(this.payment);
           }
 
           if (this.modeOfPayment === "cod") {
@@ -141,10 +143,17 @@ export class PaymentComponent implements OnInit {
       if (result['success']) {
         this.notifier.notify("success", result['msg']);
         this.notifier.notify("success", "Track your order from My Orders")
+        this.openConfirmationDialog();
         this.router.navigate(['/order-list']);
       } else {
         this.notifier.notify("error", result['msg']);
       }     
+    });
+  }
+
+  openConfirmationDialog() {
+    this.dialog.open(OrderConfirmationComponent, {
+      data: this.orderId,
     });
   }
 }

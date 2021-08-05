@@ -19,8 +19,7 @@ export class OrderListComponent implements OnInit {
 
   ngOnInit() {
     this.orderService.get().subscribe((result) => {
-      console.log(result);
-      this.orders.concat(Order.fromJSONArray(result));
+      this.orders = this.orders.concat(Order.fromJSONArray(result));
     });
   }
 

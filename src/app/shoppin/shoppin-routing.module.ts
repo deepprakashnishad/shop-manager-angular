@@ -15,7 +15,7 @@ import { ProductListComponent } from './product/product-list/product-list.compon
 const routes: Routes = [
   {
     path: '',
-    component: ComingSoonComponent,
+    component: HomeComponent,
     data: { title: 'Home', permissions: [] }
   },
 	{

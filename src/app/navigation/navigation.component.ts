@@ -5,11 +5,6 @@ import { Title } from '@angular/platform-browser';
 import { StaticPageService } from '../admin/static-page/static-page.service';
 import { Page } from '../admin/static-page/page';
 import { trigger, state, style, transition, animate } from '@angular/animations';
-import { CategoryBarComponent } from '../shoppin/category-bar/category-bar.component';
-import {CdkScrollable, ScrollDispatcher} from '@angular/cdk/scrolling';
-import { map } from 'rxjs/operators';
-import { DOCUMENT } from '@angular/common';
-import ScrollManager from 'window-scroll-manager';
 import { environment } from '../../environments/environment';
 import { DepartmentBarComponent } from '../shoppin/category-bar/department-bar/department-bar.component';
 
@@ -57,7 +52,6 @@ export class NavigationComponent implements OnInit {
 		private pageService: StaticPageService,
 		private titleService: Title,
 		private renderer: Renderer2,
-		private scrollDispatcher: ScrollDispatcher,
 		private ngZone: NgZone,
 	) { }
 

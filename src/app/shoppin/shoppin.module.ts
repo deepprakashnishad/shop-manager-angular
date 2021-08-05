@@ -30,8 +30,8 @@ import { SwiperModule } from 'swiper/angular';
 import { ProductByCategoryComponent } from './product/product-by-category/product-by-category.component';
 import { PincodeCheckerComponent } from './delivery/pincode-checker/pincode-checker.component';
 import { ComingSoonComponent } from './coming-soon/coming-soon.component';
-import { NavigationComponent } from '../navigation/navigation.component';
 import { ProductGridViewComponent } from './product/product-grid-view/product-grid-view.component';
+import { LightboxModule } from 'ngx-lightbox';
 
 @NgModule({
   declarations: [
@@ -61,15 +61,15 @@ import { ProductGridViewComponent } from './product/product-grid-view/product-gr
     SearchBarComponent,
     DepartmentBarComponent,
     ProductByCategoryComponent,
-    PincodeCheckerComponent,
-    NavigationComponent,  
+    PincodeCheckerComponent,  
     ComingSoonComponent
   ],
   imports: [
     SharedModule,
     ShoppinRoutingModule,
     SwiperModule,
-    PaymentModule
+    PaymentModule,
+    LightboxModule
   ],
   exports: [
     CategoryBarComponent,

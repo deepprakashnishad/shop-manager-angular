@@ -1,5 +1,5 @@
 <div class="container">
-  <div class="image-container" fxLayout.gt-sm fxLayout.lt-md="column" fxLayoutAlign="start center">
+  <div class="image-container" fxLayout.gt-sm fxLayout.lt-md="column" fxLayoutAlign="start start">
     <div fxLayout.lt-md="column" fxLayout.gt-sm="row" fxLayoutGap="12px" class="full-height" fxFlex.gt-sm="40%">
       <div fxFlexOrder.lt-md="2" fxFlexOrder.gt-sm="1" class="full-height">
         <swiper 
@@ -9,19 +9,26 @@
           [spaceBetween]="10"
           [width]="600"
           [height]="600">
-          <ng-template swiperSlide *ngFor="let image of product.assets.imgs">
+          <ng-template swiperSlide *ngFor="let image of product.assets.imgs; let i=index">
             <div class="guide-image-container">
               <img           
               [src]="image.downloadUrl"
-              width="75px"
-              height="75px"
+              width="75"
+              height="75"
               (click)="onImageSelected(image.downloadUrl)"/>
             </div>
           </ng-template>
         </swiper>
       </div>
       <div fxFlexOrder.lt-md="1" fxFlexOrder.gt-sm="2">
-        <img class="responsive full-width" [src]="selectedImage" [@fade]="state" (@fade.done)="onDone($event)" />
+        <!--<div class="responsive full-width">
+          <lib-ngx-image-zoom [thumbImage]=selectedImage
+                              [magnification]="1"></lib-ngx-image-zoom>
+        </div>-->
+        
+        <div class="zoomin">
+          <img class="responsive full-width" [src]="selectedImage" [@fade]="state" (@fade.done)="onDone($event)" />
+        </div>
       </div>
     </div>
     <div class="info-container" fxlayout="column" fxLayoutGap="10px" fxFlex="50%">

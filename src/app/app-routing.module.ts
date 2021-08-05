@@ -28,22 +28,16 @@ import { OrderComponent } from './admin/shoppin/order/order.component';
 import { ComingSoonComponent } from './shoppin/coming-soon/coming-soon.component';
 
 const routes: Routes = [
-	/* {
+	 {
 		path: '', 
 		component: HomeComponent,
 		canActivate: [AuthGuardService], 
     	canDeactivate:[CanDeactivateGuardService],
 		data: { title: 'Home', permissions: []}
-	},	 */
+	},	 
 
 	/* {path: '', loadChildren: './shoppin/shoppin.module#ShoppinModule', canLoad: [],
 		data:{title: 'Everything Satvik', resources: []}}, */
-
-  {
-    path: '',
-    component: ComingSoonComponent,
-    data: { title: 'Comming Soon', permissions: [] }
-  },
 	{
 		path: 'home', 
 		component: HomeComponent,
