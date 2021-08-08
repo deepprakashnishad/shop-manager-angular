@@ -14,8 +14,8 @@
       <ng-template #elseTemplate>
         Pick up point
       </ng-template>
-      
+
     </div>
-    <app-address-card *ngIf="fulfillment?.address" [address]="fulfillment?.address" [isEditable]=false></app-address-card>
+    <app-address-card [email]="email" *ngIf="fulfillment?.address" [address]="fulfillment?.address" [isEditable]=false></app-address-card>
   </div>
 </div>

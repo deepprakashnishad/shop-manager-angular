@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, SimpleChange } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AddEditAddressComponent } from '../add-edit-address/add-edit-address.component';
 import { Address } from '../address';
@@ -14,6 +14,7 @@ export class AddressCardComponent implements OnInit {
   @Input('address') address: Address = new Address();
   @Input('isSelected') isSelected: boolean = false;
   @Input("isEditable") isEditable: boolean = true;
+  @Input("email") email: string;
   @Output('addressModified') addressModified = new EventEmitter<any>();
 
   constructor(

@@ -9,7 +9,7 @@
           [spaceBetween]="10"
           [width]="600"
           [height]="600">
-          <ng-template swiperSlide *ngFor="let image of product.assets.imgs; let i=index">
+          <ng-template swiperSlide *ngFor="let image of product?.assets?.imgs; let i=index">
             <div class="guide-image-container">
               <img           
               [src]="image.downloadUrl"
@@ -25,14 +25,13 @@
           <lib-ngx-image-zoom [thumbImage]=selectedImage
                               [magnification]="1"></lib-ngx-image-zoom>
         </div>-->
-        
-        <div class="zoomin">
           <img class="responsive full-width" [src]="selectedImage" [@fade]="state" (@fade.done)="onDone($event)" />
-        </div>
       </div>
     </div>
     <div class="info-container" fxlayout="column" fxLayoutGap="10px" fxFlex="50%">
-      <div class="product-name">{{product?.name}}</div>
+      <div class="product-name">
+        {{product?.name}}
+      </div>
       <br/>
       <div class="sub-title">Brand: {{product?.brand?.lname}}</div>
       <div class="sub-title" *ngIf="product?.attrs && product?.attrs['Weight']">Net Weight: {{product?.attrs['Weight']}}</div>

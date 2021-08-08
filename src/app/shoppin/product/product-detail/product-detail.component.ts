@@ -17,6 +17,7 @@ import { MediaChange, MediaObserver, ScreenTypes } from '@angular/flex-layout';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { filter } from 'rxjs/internal/operators/filter';
+import { NotifierService } from 'angular-notifier';
 
 // install Swiper modules
 SwiperCore.use([Pagination]);
@@ -41,7 +42,8 @@ export class ProductDetailComponent implements OnInit {
   constructor(
     private productService: ProductService,
     private activatedRoute: ActivatedRoute,
-    private mediaObserver: MediaObserver
+    private mediaObserver: MediaObserver,
+    private notifier: NotifierService
   ) { 
     this.mediaObserver
       .asObservable()
@@ -58,9 +60,13 @@ export class ProductDetailComponent implements OnInit {
   ngOnInit() {
     const productId = this.activatedRoute.snapshot.paramMap.get("id");
 
-    this.productService.getProductById(productId).subscribe(result=>{
-      this.product = result;
-      this.selectedImage = this.product?.assets?.imgs[0]?.downloadUrl;
+    this.productService.getProductById(productId).subscribe(result => {
+      if (result['success'] === false) {
+        this.notifier.notify("error", result["msg"]);
+      } else {
+        this.product = result;
+        this.selectedImage = this.product?.assets?.imgs[0]?.downloadUrl;
+      }
     });
   }
 

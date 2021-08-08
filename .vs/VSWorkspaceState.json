@@ -6,10 +6,11 @@
     "\\src\\app\\admin",
     "\\src\\app\\admin\\shoppin",
     "\\src\\app\\admin\\shoppin\\order",
-    "\\src\\app\\shoppin",
+    "\\src\\app\\shoppin\\delivery\\tracker-view",
     "\\src\\app\\shoppin\\order",
-    "\\src\\app\\shoppin\\order\\order-list"
+    "\\src\\app\\shoppin\\order\\order-list",
+    "\\src\\app\\shoppin\\product\\product-detail"
   ],
-  "SelectedNode": "\\src\\app\\shoppin\\order\\order-list\\order-list.component.ts",
+  "SelectedNode": "\\src\\app\\admin\\shoppin\\order\\order.component.html",
   "PreviewInSolutionExplorer": false
 }

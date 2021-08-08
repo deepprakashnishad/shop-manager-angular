@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NotifierService } from 'angular-notifier';
 import { PaymentService } from 'src/app/payment/payment.service';
@@ -16,18 +16,23 @@ export class OrderDetailComponent implements OnInit {
   displayedColumns: string[] = ['position', 'name', 'brand', 'unitPrice', 'qty',  'subTotal'];
   displayedPaymentColumns: string[] = ['position', 'channel', 'amount', 'status',  'action'];
   tableFooterColumns: string[] = ['title', 'total'];
+  email: string="";
 
   constructor(
     private orderService: OrderService,
     private paymentService: PaymentService,
     private activatedRoute: ActivatedRoute,
-    private notifier: NotifierService
+    private notifier: NotifierService,
   ) { }
 
   ngOnInit() {
     this.activatedRoute.params.subscribe(result=>{
       this.orderService.getOrderDetail(result['id']).subscribe(order=>{
         this.order = Order.fromJSON(order);
+        if (order['personId'] && order['personId']['email']) {
+          this.email = order['personId']['email'];
+        }
+        
       }, error=>{
         if(error.error?.msg){
           this.notifier.notify("error", error.error.msg);
@@ -53,4 +58,7 @@ export class OrderDetailComponent implements OnInit {
     });
   }
 
+  processPaymentResult(result) {
+    window.location.reload();
+  }
 }

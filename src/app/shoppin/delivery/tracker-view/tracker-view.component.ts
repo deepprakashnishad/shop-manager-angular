@@ -8,10 +8,11 @@ import { Fulfillment } from '../../order/order';
   templateUrl: './tracker-view.component.html',
   styleUrls: ['./tracker-view.component.scss']
 })
-export class TrackerViewComponent implements OnInit{
+export class TrackerViewComponent implements OnInit {
 
-  @Input("orderStatus") orderStatus: string="New";
+  @Input("orderStatus") orderStatus: string = "New";
   @Input("fulfillment") fulfillment: Fulfillment;
+  @Input("email") email: string;
   @ViewChild('stepper') public trackerStepper: MatStepper;
 
   steps: Array<any> = [
@@ -50,6 +51,6 @@ export class TrackerViewComponent implements OnInit{
       //    return false;
       //  }
       //});
-    }    
+    }
   }
 }

@@ -13,6 +13,7 @@
     <div class="address-line">{{address.state}} - {{address.country}}</div>
     <div class="address-line">Pincode - {{address.pincode}}</div>
     <div class="address-line">{{address.mob1}}</div>
+    <div class="address-line" *ngIf="email">{{email}}</div>
     <div class="address-line" *ngIf="address.mob2!==''">{{address.mob2}}</div>
   </mat-card-content>
   <mat-divider *ngIf="isEditable"></mat-divider>

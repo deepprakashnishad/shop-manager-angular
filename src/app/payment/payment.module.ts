@@ -4,6 +4,7 @@ import { PaymentComponent } from './payment.component';
 import { MaterialModule } from '../material.module';
 import { FormsModule } from '@angular/forms';
 import { FlexLayoutModule } from '@angular/flex-layout';
+import { RazorpayButtonComponent } from './razorpay-payment-button/razorpay-payment-button.component';
 
 @NgModule({
   imports: [
@@ -14,9 +15,10 @@ import { FlexLayoutModule } from '@angular/flex-layout';
   ],
   declarations: [
     PaymentComponent,
+    RazorpayButtonComponent
   ],
   exports: [
-    PaymentComponent
+    PaymentComponent, RazorpayButtonComponent
   ]
 })
 export class PaymentModule { }
