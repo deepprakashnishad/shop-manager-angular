@@ -3,14 +3,13 @@
     "",
     "\\src",
     "\\src\\app",
-    "\\src\\app\\admin",
     "\\src\\app\\admin\\shoppin",
     "\\src\\app\\admin\\shoppin\\order",
-    "\\src\\app\\shoppin\\delivery\\tracker-view",
-    "\\src\\app\\shoppin\\order",
-    "\\src\\app\\shoppin\\order\\order-list",
+    "\\src\\app\\shoppin",
+    "\\src\\app\\shoppin\\order\\order-detail",
+    "\\src\\app\\shoppin\\product",
     "\\src\\app\\shoppin\\product\\product-detail"
   ],
-  "SelectedNode": "\\src\\app\\admin\\shoppin\\order\\order.component.html",
+  "SelectedNode": "\\package.json",
   "PreviewInSolutionExplorer": false
 }

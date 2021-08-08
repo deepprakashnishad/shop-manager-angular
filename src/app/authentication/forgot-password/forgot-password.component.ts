@@ -27,6 +27,12 @@ export class ForgotPasswordComponent implements OnInit{
   inputUsername: FormControl = new FormControl();
   useremail: string;
 
+  newPassword: string;
+  confirmPassword: string;
+  otp: string;
+
+  isMailRecieved:boolean = false;
+
   constructor(
     private authService: AuthenticationService,
     public snackBar: MatSnackBar,
@@ -43,6 +49,7 @@ export class ForgotPasswordComponent implements OnInit{
     if (this.validateEmail(this.useremail)) {
       this.authService.requestPasswordResetCode(this.useremail).subscribe(result => {
         if (result.success) {
+          this.isMailRecieved = true;
           this.notifier.notify("success", "Reset password code sent to email");
         } else {
           this.notifier.notify("error", "Email could not be sent");
@@ -54,10 +61,29 @@ export class ForgotPasswordComponent implements OnInit{
   }
 
   validateEmail(email) {
-  const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     var result = re.test(String(email).toLowerCase());
     console.log(result);
     return result;
-}
+  }
+
+  onResetPasswordClick() {
+    if (this.newPassword !== this.confirmPassword) {
+      this.notifier.notify("error", "New password and confirm password are not same");
+      return;
+    } else if (!this.newPassword || !this.otp) {
+      this.notifier.notify("error", "Password and OTP are required");
+      return;
+    }
+
+    this.authService.resetPassword(this.useremail, this.newPassword, this.otp).subscribe(result => {
+      if (result["success"]) {
+        this.notifier.notify("success", result["msg"]);
+      } else {
+        this.notifier.notify("error", result["msg"]);
+      }
+      
+    });
+  }
 }
 

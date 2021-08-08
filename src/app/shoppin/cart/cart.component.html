@@ -15,7 +15,7 @@
           <span class="name">{{element.product.name}}</span><br /><span class="brand">{{element.product?.brand?.sname}}</span>
         </td>
         <td mat-footer-cell *matFooterCellDef>
-          Total Savings:<br>
+          <!--Total Savings:<br>-->
           <span *ngIf="getTotalCost()<minOrderFreeDelivery">Delivery Charges</span>
           <span *ngIf="getTotalCost()>=minOrderFreeDelivery">Free Delivery</span>
         </td>
@@ -29,7 +29,7 @@
           <div *ngIf="element.product.discount?.length>0">{{element.product.discount[0].salePrice}}</div>
         </td>
         <td mat-footer-cell *matFooterCellDef>
-          {{getTotalSavings() | currency:'INR':'symbol-narrow' : '1.0-0'}}<br>
+          <!--{{getTotalSavings() | currency:'INR':'symbol-narrow' : '1.0-0'}}<br>-->
           <span [hidden]="getTotalCost()>=minOrderFreeDelivery">{{deliveryCharges}}</span>
         </td>
       </ng-container>

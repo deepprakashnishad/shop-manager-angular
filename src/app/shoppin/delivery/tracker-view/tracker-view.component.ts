@@ -18,7 +18,6 @@ export class TrackerViewComponent implements OnInit {
   steps: Array<any> = [
     { status: "New", isCompleted: false },
     { status: "In Progress", isCompleted: false },
-    { status: "Packed and forward to delivery team", isCompleted: false },
     { status: "In transit", isCompleted: false },
     { status: "Delivered", isCompleted: false }
   ];

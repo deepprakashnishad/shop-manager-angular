@@ -1,10 +1,11 @@
 <div class="container" fxLayout>
   <div fxFlex="50%">
-    <mat-vertical-stepper [linear]="true" #stepper>
+    <mat-vertical-stepper [linear]="true" #stepper *ngIf="orderStatus!=='Cancelled'"> 
       <mat-step [completed]="step.isCompleted" *ngFor="let step of steps">
         <ng-template matStepLabel>{{step.status}}</ng-template>
       </mat-step>
     </mat-vertical-stepper>
+    <div *ngIf="orderStatus==='Cancelled'">Status - Cancelled</div>
   </div>
   <div fxFlex="50%">
     <div class="title">

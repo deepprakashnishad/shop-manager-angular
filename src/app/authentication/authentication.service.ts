@@ -123,6 +123,23 @@ export class AuthenticationService {
       );
   }
 
+  resetPassword(username, password, otp) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Basic ' + btoa(otp + ':' + password),
+        AuthInterceptorSkipHeader: ''
+      })
+    };
+
+    return this.http.post<AuthResponse>(
+      this.signupUrl + "/updatePasswordWithResetCode", { "username": username }, httpOptions)
+      .pipe(
+        retry(2),
+        catchError(this.handleError('Reset Password', null))
+      );
+  }
+
   logout(): void{
     localStorage.clear();
     sessionStorage.clear();
