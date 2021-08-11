@@ -61,34 +61,38 @@
 		</div>
 	</mat-toolbar-row>
 	<mat-toolbar-row class="narrow-navbar" fxLayout fxLayoutAlign="space-between center" fxHide.gt-sm>
-		<div fxLayout fxHide.gt-sm>
-			<div fxFlexAlign="center" class="mob-welcome-msg">Welcome {{isLoggedIn?name:'User'}}</div>
-		</div>
+			<a class="brand" routerLink="/">
+				<span>
+					<img height="60" width="60" src="/assets/images/logo.jpeg" />
+				</span>
+			</a>
+			<div class="mob-welcome-msg">Welcome {{isLoggedIn?name:''}}</div>
 	</mat-toolbar-row>
 	<mat-toolbar-row class="narrow-navbar" fxLayout fxLayoutAlign="space-between center" fxHide.gt-sm>
-		<div>
-			<app-search-bar></app-search-bar>
+			<app-search-bar class="full-width"></app-search-bar>
 			<button mat-icon-button (click)="toggleSidebar()">
 				<mat-icon *ngIf="!isSidebarOpen">menu</mat-icon>
 				<mat-icon *ngIf="isSidebarOpen">close</mat-icon>
 			</button>
-		</div>
 	</mat-toolbar-row>
 </mat-toolbar>
 <div [hidden]="isSidebarOpen" [@openClose]="isSidebarOpen?'open':'closed'" class="sidebar" fxLayout="column" fxLayoutGap="16px" fxHide.gt-sm>
 	<app-pincode-checker></app-pincode-checker>
-	<span>
-		<button mat-button (click)="openCategoryDrawer()">Categories</button>
-	</span>
-	<app-department-bar></app-department-bar>
-	<mat-divider></mat-divider>
-	<a mat-button class="mobPageLink" [routerLink]="'/static-page/about-us'">
-		About Us
-	</a>
-	<a mat-button class="mobPageLink" [routerLink]="'/order-list'">
-		My Orders
-	</a>
-	<button mat-button (click)="toggleLoginStatus(isLoggedIn)">
-		{{isLoggedIn?'Logout':'Login'}} <mat-icon aria-label="isLoggedIn?:'Logout':'Login/Sign Up'">{{isLoggedIn?'logout':'lock'}}</mat-icon>
-	</button>
+		<a mat-button class="mobPageLink" [routerLink]="'/'">
+			Home
+		</a>
+		<span>
+			<button mat-button (click)="openCategoryDrawer()">Categories</button>
+		</span>
+		<app-department-bar></app-department-bar>
+		<mat-divider></mat-divider>
+		<a mat-button class="mobPageLink" [routerLink]="'/static-page/about-us'">
+			About Us
+		</a>
+		<a mat-button class="mobPageLink" [routerLink]="'/order-list'">
+			My Orders
+		</a>
+		<button mat-button (click)="toggleLoginStatus(isLoggedIn)">
+			{{isLoggedIn?'Logout':'Login'}} <mat-icon aria-label="isLoggedIn?:'Logout':'Login/Sign Up'">{{isLoggedIn?'logout':'lock'}}</mat-icon>
+		</button>
 </div>

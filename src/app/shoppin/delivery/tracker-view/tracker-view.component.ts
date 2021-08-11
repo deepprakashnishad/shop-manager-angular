@@ -14,6 +14,7 @@ export class TrackerViewComponent implements OnInit {
   @Input("fulfillment") fulfillment: Fulfillment;
   @Input("email") email: string;
   @ViewChild('stepper') public trackerStepper: MatStepper;
+  completedStepsCnt: number = 0;
 
   steps: Array<any> = [
     { status: "New", isCompleted: false },
@@ -33,11 +34,11 @@ export class TrackerViewComponent implements OnInit {
     if (changes.orderStatus && changes.orderStatus.currentValue) {
       for (var i = 0; i < this.steps.length; i++) {
         var element = this.steps[i];
-        if (element.status !== this.orderStatus) {
-          this.steps[i]['isCompleted'] = true;
-          this.trackerStepper.next();
-          this.cd.detectChanges();
-        } else {
+        this.steps[i]['isCompleted'] = true;
+        this.completedStepsCnt++;
+        //this.trackerStepper.next();
+        if (element.status === this.orderStatus) {          
+          //this.cd.detectChanges();
           return;
         }
       }

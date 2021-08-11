@@ -20,11 +20,7 @@
           </ng-template>
         </swiper>
       </div>
-      <div fxFlexOrder.lt-md="1" fxFlexOrder.gt-sm="2">
-        <!--<div class="responsive full-width">
-          <lib-ngx-image-zoom [thumbImage]=selectedImage
-                              [magnification]="1"></lib-ngx-image-zoom>
-        </div>-->
+      <div fxFlex="center" fxFlexOrder.lt-md="1" fxFlexOrder.gt-sm="2">
           <img class="responsive full-width" [src]="selectedImage" [@fade]="state" (@fade.done)="onDone($event)" />
       </div>
     </div>
