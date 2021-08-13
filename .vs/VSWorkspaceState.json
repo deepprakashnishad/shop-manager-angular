@@ -4,11 +4,9 @@
     "\\src",
     "\\src\\app",
     "\\src\\app\\shoppin",
-    "\\src\\app\\shoppin\\cart",
-    "\\src\\app\\shoppin\\delivery",
-    "\\src\\app\\shoppin\\delivery\\tracker-view",
-    "\\src\\app\\shoppin\\order\\order-detail"
+    "\\src\\app\\shoppin\\order\\order-list",
+    "\\src\\app\\shoppin\\product\\product-detail"
   ],
-  "SelectedNode": "\\src\\app\\shoppin\\delivery\\tracker-view\\tracker-view.component.html",
+  "SelectedNode": "\\src\\app\\shoppin\\shoppin.module.ts",
   "PreviewInSolutionExplorer": false
 }

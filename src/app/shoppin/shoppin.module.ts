@@ -31,7 +31,6 @@ import { ProductByCategoryComponent } from './product/product-by-category/produc
 import { PincodeCheckerComponent } from './delivery/pincode-checker/pincode-checker.component';
 import { ComingSoonComponent } from './coming-soon/coming-soon.component';
 import { ProductGridViewComponent } from './product/product-grid-view/product-grid-view.component';
-import { LightboxModule } from 'ngx-lightbox';
 
 @NgModule({
   declarations: [
@@ -69,7 +68,6 @@ import { LightboxModule } from 'ngx-lightbox';
     ShoppinRoutingModule,
     SwiperModule,
     PaymentModule,
-    LightboxModule
   ],
   exports: [
     CategoryBarComponent,

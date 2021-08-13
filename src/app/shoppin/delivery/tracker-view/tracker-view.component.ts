@@ -19,7 +19,7 @@ export class TrackerViewComponent implements OnInit {
   steps: Array<any> = [
     { status: "New", isCompleted: false },
     { status: "In Progress", isCompleted: false },
-    { status: "In transit", isCompleted: false },
+    { status: "In Transit", isCompleted: false },
     { status: "Delivered", isCompleted: false }
   ];
 
@@ -37,7 +37,7 @@ export class TrackerViewComponent implements OnInit {
         this.steps[i]['isCompleted'] = true;
         this.completedStepsCnt++;
         //this.trackerStepper.next();
-        if (element.status === this.orderStatus) {          
+        if (element.status.toLowerCase() === this.orderStatus.toLowerCase()) {
           //this.cd.detectChanges();
           return;
         }

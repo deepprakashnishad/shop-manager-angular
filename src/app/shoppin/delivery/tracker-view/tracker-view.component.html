@@ -5,7 +5,7 @@
         <ng-template matStepLabel>{{step.status}}</ng-template>
       </mat-step>
     </mat-vertical-stepper>-->
-    <div class="stepper" fxLayout="column" fxLayoutGap="32px">
+    <div *ngIf="orderStatus!=='Cancelled'" class="stepper" fxLayout="column" fxLayoutGap="32px">
       <div fxLayout fxLayoutGap="16px" fxLayoutAlign="start center" *ngFor="let step of steps; index as i">
         <mat-icon *ngIf="step.isCompleted && i<completedStepsCnt-1">check</mat-icon>
         <mat-icon *ngIf="step.isCompleted && i===completedStepsCnt-1">label_important</mat-icon>
