@@ -111,6 +111,8 @@ export class LoginComponent implements OnInit{
       this.authService.login(
         { username: username, password: password }
       ).subscribe((authResponse) => {
+
+        console.log("In success path");
         this.authResponse = authResponse;
         if (this.authResponse) {
           this.openSnackBar('Login successful', 'Dismiss');
@@ -119,8 +121,8 @@ export class LoginComponent implements OnInit{
           let redirectUrl = this.authService.redirectUrl ? this.authService.redirectUrl : ''
           this.router.navigate([redirectUrl]);
         }
-      }, error => {
-        this.notifier.notify("error", error.error.msg);
+      }, (error) => {
+        this.notifier.notify("error", "Login failed");
         this.errors.push(error.error.msg);
       });
     } else {

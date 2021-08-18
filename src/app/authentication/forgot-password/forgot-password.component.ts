@@ -36,7 +36,9 @@ export class ForgotPasswordComponent implements OnInit{
   constructor(
     private authService: AuthenticationService,
     public snackBar: MatSnackBar,
-    private notifier: NotifierService) {
+    private notifier: NotifierService,
+    private router: Router
+  ) {
     
   }
 
@@ -63,7 +65,6 @@ export class ForgotPasswordComponent implements OnInit{
   validateEmail(email) {
     const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     var result = re.test(String(email).toLowerCase());
-    console.log(result);
     return result;
   }
 
@@ -79,10 +80,10 @@ export class ForgotPasswordComponent implements OnInit{
     this.authService.resetPassword(this.useremail, this.newPassword, this.otp).subscribe(result => {
       if (result["success"]) {
         this.notifier.notify("success", result["msg"]);
+        this.router.navigate(["/login"]);
       } else {
         this.notifier.notify("error", result["msg"]);
       }
-      
     });
   }
 }
